@@ -32,6 +32,7 @@ Language models write fluent analysis, and they also invent, round and misquote 
 | `tools/fixtures/` | The recorded challenge data for Wichita, Kansas City and Chicago, before (`pre/`) and after (`post/`) each curveball |
 | `tools/` (other files) | Static checks, page scans, deployment and run-check scripts |
 | `examples/wichita-2026-04-18-block1/` | The four pages from a live Block 1 run on November 23, 2026 |
+| `examples/wichita-2026-04-18-block2/` | The four pages from a live Block 2 run on December 2, 2026, made by a later version of the code |
 | `*/test_local.py` | Each harness's local tests |
 
 The project's larger acceptance and regression suites ran in a separate build environment, and they are not part of this repository.
@@ -67,7 +68,11 @@ The default folder paths in `pipeline.py` are the author's Windows layout, so pa
 
 ## The example pages
 
-`examples/wichita-2026-04-18-block1/` holds the four pages of the live Block 1 run of November 23, 2026, before the curveball. Open `hub/index.html` first. The hub's links point to the published sites.
+`examples/wichita-2026-04-18-block1/` holds the four pages of the live Block 1 run of November 23, 2026, before the curveball.
+
+`examples/wichita-2026-04-18-block2/` holds the four pages of a later run's Block 2, on December 2, 2026, after the curveball. A later version of the pipeline than the code in this repository made them.
+
+In either folder, open `hub/index.html` first. The hub's links point to the published sites.
 
 ## Data and third-party code
 

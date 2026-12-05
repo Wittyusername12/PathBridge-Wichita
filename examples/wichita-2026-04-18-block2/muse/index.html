@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Keystone Transitions — Community Outreach Campaign</title>
+<meta property="og:title" content="Keystone Transitions — Launch Campaign"/>
+<meta name="description" content="Wichita is in emergency mode: 8 emergency-shelter beds are free and Open Door is closed. We reroute every door to a real next step.">
+<meta property="og:description" content="Wichita is in emergency mode: 8 emergency-shelter beds are free and Open Door is closed. We reroute every door to a real next step.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="Wichita is in emergency mode: 8 emergency-shelter beds are free and Open Door is closed. We reroute every door to a real next step.">
+
+<meta name="naipc-build" content="IC-10.1">
+<meta name="naipc-challenge" content="wichita-2026-04-18">
+<meta name="naipc-run" content="20261202T200902Z">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ═══ Design System — Glassmorphism (matches Oracle + Architect) ═══ */
+:root{
+  --bg:#0a0a1a;--bg-alt:#12122a;
+  --text:#f0f0f5;--text-sec:#a0a0b8;--muted:#6b6b80;
+  --accent:#8b5cf6;
+  --accent-soft:color-mix(in srgb,var(--accent) 15%,transparent);
+  --surface:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.10);
+  --glass-blur:12px;--radius:16px;
+  --bad:#ef4444;--warn:#f59e0b;--good:#22c55e;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;
+  background-image:radial-gradient(ellipse at 20% 50%,color-mix(in srgb,var(--accent) 8%,transparent) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 20%,rgba(236,72,153,.06) 0%,transparent 50%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Glass card */
+.glass{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%);
+  box-shadow:0 8px 32px rgba(0,0,0,.35);position:relative;overflow:hidden}
+@supports not (backdrop-filter:blur(1px)){.glass{background:rgba(18,18,42,.92)}}
+
+/* Layout */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{margin-bottom:40px}
+.sec-label{text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px}
+.sec-title{font-size:28px;font-weight:800;margin-bottom:16px;line-height:1.2}
+
+/* ═══ Header ═══ */
+header{padding:28px 0 20px;border-bottom:1px solid var(--border);margin-bottom:32px}
+header .inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header h1{font-size:22px;font-weight:800}
+header h1 em{font-style:normal;color:var(--accent)}
+.badge{background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+
+/* ═══ Hero ═══ */
+.hero{padding:48px 32px;text-align:center;margin-bottom:32px}
+.hero h2{font-size:36px;font-weight:800;line-height:1.15;max-width:800px;margin:0 auto 16px}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:16px;color:var(--text-sec);max-width:640px;margin:0 auto 24px}
+.hero .stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.hero .stat{text-align:center}
+.hero .stat .n{font-size:28px;font-weight:800;color:var(--accent)}
+.hero .stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ═══ Persona Cards ═══ */
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.persona{border-left:4px solid var(--accent);padding:20px}
+.persona .icon{font-size:2.5rem;margin-bottom:8px}
+.persona h3{font-size:18px;font-weight:700;margin-bottom:2px}
+.persona .subtitle{color:var(--text-sec);font-size:13px;margin-bottom:12px}
+.persona .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.persona .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
+.persona .pill.barrier{background:rgba(239,68,68,.15);color:#fca5a5}
+.persona .pill.channel{background:var(--accent-soft);color:var(--accent)}
+.persona blockquote{border-left:none;padding:0;margin:10px 0 0;font-style:italic;color:var(--text-sec);font-size:13px;position:relative;padding-left:20px}
+.persona blockquote::before{content:'\201C';position:absolute;left:0;top:-6px;font-size:2rem;color:var(--accent);opacity:.3;font-style:normal}
+/* Persona data evidence */
+.persona-evidence{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.persona-evidence .ev-title{text-transform:uppercase;letter-spacing:.5px;font-weight:700;font-size:10px;margin-bottom:6px;color:var(--text-sec)}
+.persona-evidence .ev-row{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.persona-evidence .ev-label{color:var(--text-sec)}
+.persona-evidence .ev-stat{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.persona-evidence .ev-src{font-size:10px;color:var(--muted);opacity:.7}
+
+/* ═══ Channel Matrix ═══ */
+.matrix-table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix-table thead{position:sticky;top:0}
+.matrix-table th{background:rgba(255,255,255,.08);padding:10px 12px;text-align:left;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.matrix-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.matrix-table tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+.matrix-table th[scope="col"]{border-bottom:2px solid var(--accent)}
+
+/* ═══ Accordion Timeline ═══ */
+/* Single outer glass container — prevents backdrop-filter seam artifacts (research: all 3 sources) */
+.timeline{border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.04);box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04)}
+.phase+.phase{border-top:1px solid rgba(255,255,255,.06)}
+/* Phase header: <button> inside <h3> — WAI-ARIA accordion pattern */
+.phase-heading{margin:0}
+.phase-trigger{width:100%;border:0;background:transparent;color:var(--text);
+  padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;gap:12px;text-align:left;cursor:pointer;font-family:var(--font);
+  transition:background-color .2s ease}
+.phase-trigger:hover{background:rgba(255,255,255,.04)}
+.phase-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.phase.is-open .phase-trigger{background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 var(--accent)}
+/* Badge circle */
+.phase-badge{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;font-size:14px;color:#fff;flex-shrink:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,white),var(--accent));
+  box-shadow:0 4px 14px rgba(139,92,246,.3)}
+/* Title + month group */
+.phase-copy{min-width:0;display:grid;gap:2px}
+.phase-title{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.phase-month{font-size:13px;color:var(--muted)}
+/* Milestone count pill */
+.phase-count{white-space:nowrap;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  color:var(--muted);font-size:12px;font-weight:600;flex-shrink:0}
+/* CSS chevron — border-right + border-bottom rotated */
+.phase-chevron{width:10px;height:10px;flex-shrink:0;
+  border-right:2px solid rgba(255,255,255,.6);border-bottom:2px solid rgba(255,255,255,.6);
+  transform:rotate(45deg);transition:transform .28s cubic-bezier(.33,1,.68,1)}
+.phase.is-open .phase-chevron{transform:rotate(225deg)}
+/* Panel: CSS Grid 0fr→1fr for smooth height transition (research: best technique for Chrome 146+) */
+.phase-panel{display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .34s cubic-bezier(.33,1,.68,1)}
+.phase.is-open .phase-panel{grid-template-rows:1fr}
+/* Inner wrapper: min-height:0 is CRITICAL (all 3 sources emphasize this) */
+.phase-panel-inner{min-height:0;overflow:hidden}
+/* Padding on inner content, NOT on the grid child (prevents collapsed gap) */
+.phase-milestones{padding:0 16px 14px 60px;opacity:0;transform:translateY(-4px);
+  transition:opacity .16s ease,transform .22s ease}
+.phase.is-open .phase-milestones{opacity:1;transform:translateY(0);transition-delay:.04s}
+.phase-milestones ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.phase-milestones li{padding:3px 0 3px 22px;position:relative;font-size:13px;color:var(--text-sec);line-height:1.45}
+.phase-milestones li::before{content:'✓';position:absolute;left:0;color:color-mix(in srgb,var(--accent) 70%,white);font-weight:700}
+.deliverables{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.deliverables li::before{content:'📄';color:var(--accent)}
+@media(max-width:640px){
+  .phase-trigger{grid-template-columns:auto minmax(0,1fr) auto}
+  .phase-count{display:none}
+}
+
+/* ═══ Social Media Mockups ═══ */
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+/* Photo-sharing (Instagram-like) */
+.social-card{border-radius:12px;overflow:hidden;max-width:480px}
+.social-card.photo{background:#fff;color:#1a1a1a;border:1px solid #dbdbdb}
+.social-card.micro{background:#fff;color:#0f1419;border:1px solid #e1e8ed;border-radius:16px}
+.social-card.feed{background:#fff;color:#1c1e21;border:1px solid #e4e6eb;border-top:3px solid #1877f2}
+.sc-head{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.sc-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ec4899);flex-shrink:0}
+.sc-name{font-weight:700;font-size:14px}
+.sc-meta{font-size:12px;color:#8e8e8e}
+.sc-dots{margin-left:auto;color:#8e8e8e;font-size:18px}
+/* Base media area — shared layout for all card types */
+.sc-media{height:200px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;
+  border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05)}
+/* Instagram hero card — gradient campaign graphic (most authentic for photo-sharing platforms) */
+.sc-media.media--hero{
+  background:
+    radial-gradient(circle at 16% 18%,rgba(255,255,255,.16) 0 9%,transparent 10% 100%),
+    radial-gradient(circle at 86% 16%,rgba(255,255,255,.12) 0 10%,transparent 11% 100%),
+    radial-gradient(circle at 72% 76%,rgba(255,255,255,.12) 0 14%,transparent 15% 100%),
+    linear-gradient(135deg,hsl(278 83% 68%) 0%,hsl(262 90% 60%) 38%,hsl(232 90% 62%) 72%,hsl(198 82% 54%) 100%);
+  align-items:center;justify-content:center}
+.sc-media.media--hero::before{content:"";position:absolute;inset:-12% -8% auto auto;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  filter:blur(18px);mix-blend-mode:screen;opacity:.55;pointer-events:none}
+/* Facebook stat card — dark data tile with accent stripe (authentic for community feeds) */
+.sc-media.media--stat{
+  background:
+    linear-gradient(180deg,rgba(16,18,34,.92),rgba(11,16,32,.98)),
+    radial-gradient(circle at 85% 18%,rgba(139,92,246,.35),transparent 30%),
+    radial-gradient(circle at 20% 100%,rgba(56,189,248,.18),transparent 32%);
+  flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:18px}
+.sc-media.media--stat::before{content:"";position:absolute;left:0;top:0;width:6px;height:100%;
+  background:linear-gradient(180deg,hsl(272 88% 74%),hsl(222 92% 66%))}
+.sc-media-stat-value{font-size:40px;font-weight:900;color:#fff;letter-spacing:-.04em;line-height:.9;margin-bottom:6px}
+.sc-media-stat-label{font-size:12px;font-weight:600;color:rgba(255,255,255,.78);text-transform:uppercase;letter-spacing:.04em}
+.sc-media-text{background:rgba(0,0,0,.55);border-radius:10px;padding:10px;color:#fff;width:100%;font-size:13px}
+.sc-media-text strong{display:block;margin-bottom:4px}
+.sc-body{padding:10px 14px;font-size:14px;line-height:1.5}
+.sc-tags{color:#00376b;margin-top:6px;font-size:13px}
+.social-card.micro .sc-tags{color:#1d9bf0}
+.social-card.feed .sc-tags{color:#1877f2}
+.sc-actions{padding:8px 14px;display:flex;gap:20px;font-size:14px;color:#8e8e8e;border-top:1px solid rgba(0,0,0,.08)}
+.sc-metrics{padding:6px 14px 12px;font-size:12px;color:#8e8e8e;display:flex;gap:16px}
+.sc-label{display:block;text-align:center;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+
+/* ═══ Phone Mockup Frames ═══ */
+.social-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.phone-frame{background:#111;border:3px solid #222;border-radius:36px;padding:10px;
+  box-shadow:0 8px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);position:relative;max-width:380px;margin:0 auto}
+.phone-screen{position:relative;border-radius:26px;overflow:hidden;background:#1a1a1a;min-height:420px}
+.phone-screen::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  width:80px;height:22px;background:#111;border-radius:12px;z-index:5}
+.phone-screen-inner{padding-top:32px}
+.phone-frame .social-card{border-radius:0;max-width:none;border-left:0;border-right:0}
+.phone-frame .social-card:last-child{border-bottom:0}
+.phone-frame .sc-label{color:var(--text-sec);margin-bottom:0;padding:6px 0 2px;background:var(--surface)}
+
+/* ═══ Bilingual Flyer ═══ */
+.flyer-section{background:#fff;color:#111;border-radius:var(--radius);padding:28px;max-width:700px;margin:0 auto}
+.flyer-header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:16px;text-align:center}
+.flyer-brand{font-size:24px;font-weight:800;color:#111}
+.flyer-tagline{color:#444;margin-top:4px;font-size:14px}
+.flyer-cta{text-align:center;margin:16px 0;padding:16px;background:color-mix(in srgb,var(--accent) 10%,#fff);border-radius:12px}
+.flyer-cta h3{font-size:20px;font-weight:800;color:#111}
+.flyer-cta p{color:#333;margin-top:4px}
+.flyer-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+.flyer-col h4{font-size:14px;font-weight:700;margin-bottom:6px;color:#111;text-transform:uppercase;letter-spacing:.5px}
+.flyer-col p{font-size:13px;color:#333;line-height:1.6}
+.flyer-col ul{list-style:disc;padding-left:18px;font-size:13px;color:#333}
+.flyer-col ul li{margin-bottom:4px}
+.flyer-footer{margin-top:16px;border-top:2px solid #eee;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.flyer-footer .contact{font-size:12px;color:#444}
+.flyer-qr{width:100px;height:100px}
+.flyer-qr svg{width:100%;height:100%;display:block}
+
+/* ═══ Campaign Reach Calculator ═══ */
+.calc-panel{padding:24px;margin-top:20px}
+.calc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.calc-head h3{font-size:18px;font-weight:700;margin:0}
+.calc-reset{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 12px;border-radius:6px;font-size:11px;cursor:pointer;font-family:var(--font);opacity:0;transition:opacity .3s}
+.calc-reset.show{opacity:1}
+.calc-reset:hover{color:var(--text);border-color:var(--accent)}
+.calc-sliders{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+@media(max-width:600px){.calc-sliders{grid-template-columns:1fr}}
+.calc-slider-group label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.calc-slider-val{float:right;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.calc-slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;outline:none;cursor:pointer;background:rgba(255,255,255,.08);background-image:linear-gradient(135deg,var(--accent),#ec4899);background-size:50% 100%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.08);margin-top:4px}
+.calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d0d0e0);border:2px solid var(--accent);box-shadow:0 0 8px rgba(139,92,246,.4);cursor:pointer;margin-top:-6px}
+.calc-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d0d0e0);border:2px solid var(--accent);box-shadow:0 0 8px rgba(139,92,246,.4);cursor:pointer}
+.calc-slider::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:transparent}
+.calc-slider::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.08)}
+.calc-slider::-moz-range-progress{height:8px;border-radius:4px 0 0 4px;background:linear-gradient(135deg,var(--accent),#ec4899)}
+.calc-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.calc-metrics{grid-template-columns:repeat(2,1fr)}}
+.calc-metric{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 12px;text-align:center;transition:border-color .3s}
+.calc-metric.modified{border-color:rgba(139,92,246,.35);box-shadow:0 0 10px rgba(139,92,246,.08)}
+.calc-metric-label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.calc-metric-value{font-size:1.5rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;
+  transition:color .3s ease}
+.calc-metric-value.cpa-good{color:#4ade80}
+.calc-metric-value.cpa-warn{color:#f59e0b}
+.calc-metric-value.cpa-high{color:#ef4444}
+.calc-metric-sub{font-size:10px;color:var(--muted);margin-top:4px}
+/* Delta indicators: % change from baseline */
+.calc-metric-delta{font-size:11px;font-weight:600;height:16px;margin-top:2px;
+  font-variant-numeric:tabular-nums;transition:opacity .2s}
+.calc-metric-delta.delta-up{color:#4ade80}
+.calc-metric-delta.delta-down{color:#f87171}
+.calc-metric-delta.delta-neutral{color:var(--muted)}
+/* Note explaining digital amplification */
+.calc-note{font-size:11px;color:var(--muted);margin:-8px 0 10px;padding:0 4px}
+/* Hint text: fades after first interaction */
+.calc-hint{text-align:center;font-size:12px;color:var(--accent);margin:8px 0;opacity:0.8;
+  transition:opacity .5s ease}
+.calc-hint.hidden{opacity:0;pointer-events:none}
+/* Methodology disclosure */
+.calc-methodology{margin-top:12px;font-size:12px;border-top:1px solid var(--border);padding-top:10px}
+.calc-methodology summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:12px}
+.calc-methodology summary:hover{text-decoration:underline}
+.calc-methodology-body{margin-top:8px;color:var(--text-sec);line-height:1.6}
+.calc-methodology-body p{margin:4px 0}
+.calc-methodology-body strong{color:var(--text)}
+
+/* ═══ Inline Cross-Track CTA ═══ */
+.inline-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;margin-top:12px}
+.inline-cta:hover{background:var(--accent);color:#000;text-decoration:none;transform:translateY(-1px)}
+
+/* Print button */
+/* Tear-off strip — removed from stylesheet entirely; markup is dead in the DOM but hidden by default */
+
+
+/* ═══ Partner Pitch ═══ */
+.pitch{padding:24px}
+.pitch-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.pitch h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.pitch-narrative p{color:var(--text-sec);font-size:14px;margin-bottom:12px;line-height:1.6}
+.pitch-benefits{list-style:none;padding:0}
+.pitch-benefits li{padding:8px 0 8px 24px;position:relative;font-size:14px;color:var(--text-sec);border-bottom:1px solid var(--border)}
+.pitch-benefits li::before{content:'✦';position:absolute;left:0;color:var(--accent)}
+.pitch-stats{display:grid;gap:12px}
+.pitch-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.pitch-stat .num{font-size:24px;font-weight:800;color:var(--accent)}
+.pitch-stat .label{font-size:12px;color:var(--muted);margin-top:4px}
+.pitch-cta{margin-top:20px;text-align:center}
+.pitch-cta a{display:inline-block;background:var(--accent);color:#000;padding:12px 32px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none}
+.pitch-cta a:hover{opacity:.9;text-decoration:none}
+
+/* ═══ KPI Cards ═══ */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.kpi-card{padding:20px;text-align:center}
+.kpi-card .emoji{font-size:1.8rem;margin-bottom:6px}
+.kpi-card .target{font-size:28px;font-weight:800;color:var(--accent)}
+.kpi-card .metric{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi-card .timeframe{font-size:11px;color:var(--text-sec);margin-top:2px}
+
+/* ═══ Cross-Track Links ═══ */
+.cross-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.cross-link{padding:20px;display:flex;align-items:center;gap:14px;transition:transform .2s}
+.cross-link:hover{transform:translateY(-2px)}
+.cross-link .icon{font-size:2rem}
+.cross-link h4{font-size:14px;font-weight:700}
+.cross-link p{font-size:12px;color:var(--text-sec);margin-top:2px}
+
+/* ═══ Footer ═══ */
+footer{text-align:center;padding:32px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+.qr-wrap{display:block;width:140px;height:140px;border-radius:10px;overflow:hidden;background:#fff;padding:6px;margin:12px auto 0}
+.qr-wrap svg{width:100%;height:100%;display:block}
+
+/* ═══ Details/Accordion ═══ */
+details{margin-top:16px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+details .inn{padding:16px;font-size:13px;color:var(--text-sec);line-height:1.7}
+
+/* ═══ Chatbot (Atlas AI — matches Oracle/Architect) ═══ */
+.chatbot{position:fixed;bottom:16px;right:24px;z-index:100;width:360px;max-height:480px;display:flex;flex-direction:column;
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.chatbot .chat-head{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);cursor:pointer}
+.chatbot .chat-head h3{margin:0;font-size:14px;font-weight:700}
+.chatbot .chat-body{flex:1;overflow-y:auto;padding:12px;font-size:13px;min-height:200px}
+.chatbot .chat-msg{margin-bottom:10px;padding:8px 12px;border-radius:10px;line-height:1.5;max-width:90%}
+.chatbot .chat-msg.user{background:rgba(139,92,246,.15);margin-left:auto;border:1px solid rgba(139,92,246,.2)}
+.chatbot .chat-msg.ai{background:rgba(255,255,255,.04);border:1px solid var(--border)}
+.chatbot .chat-input{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--border)}
+.chatbot .chat-input input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;outline:none}
+.chatbot .chat-input button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+.chat-toggle{position:fixed;bottom:24px;right:24px;z-index:99;width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;
+  border:2px solid rgba(255,255,255,.15);font-size:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(139,92,246,.5);transition:all .2s;
+  animation:chatPulse 2.5s ease-in-out infinite}
+.chat-toggle:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(139,92,246,.7)}
+@keyframes chatPulse{0%{box-shadow:0 4px 20px rgba(139,92,246,.4)}50%{box-shadow:0 4px 24px rgba(236,72,153,.55)}100%{box-shadow:0 4px 20px rgba(139,92,246,.4)}}
+.chat-tip{position:fixed;bottom:36px;right:90px;z-index:99;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:8px 14px;font-size:12px;color:var(--text);white-space:nowrap;opacity:1;transition:opacity .5s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.chat-tip.hide{opacity:0}
+
+/* ═══ Animations ═══ */
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.flyer-cols{grid-template-columns:1fr}.pitch-grid{grid-template-columns:1fr}.chatbot{width:calc(100vw - 32px);right:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="inner">
+      <h1>Keystone <em>Transitions</em></h1>
+      <div>
+        <span class="badge">🎨 Muse Track</span>
+        <span class="badge" style="margin-left:6px" title="Domain label from the Oracle track&#39;s analysis of the same data (Claude)">Housing transition services</span>
+      </div>
+    </div>
+    <div style="color:var(--text-sec);font-size:13px;margin-top:6px">Connecting people in housing crisis to a clear, caring way home.</div>
+  </header>
+
+  <!-- ═══ CAMPAIGN HERO ═══ -->
+  <section class="hero glass" id="sec-hero" data-sec="hero" style="animation:fadeSlide .5s ease both">
+    <div class="sec-label" data-cov-skip>Community Outreach Campaign</div>
+    <h2><em><span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span></em> emergency beds are free tonight. <a href="#sd-note-1" id="sd-ref-1-1" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-1" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a> CrossRoads has <em><span class="prov" data-prov="q.a3f1b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “CrossRoads at Youthville is down to 1 of 12 beds available after accepting 3 youth displaced by the overnight storm.”">1 of 12</span></em> youth beds open.</h2>
+    <p class="lead">Wichita counted <span class="prov" data-prov="community-snapshot.shelteredAndUnshelteredTotal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless on the 2025 Point-in-Time night">736</span> people homeless in 2025. Then an overnight storm displaced <span class="prov" data-prov="q.e8c7d" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Overnight Tornado — Red Cross Activation (summary) · “Red Cross has activated an emergency shelter at Century II for roughly 60 displaced apartment residents.”">roughly 60</span> residents, closed Open Door, and filled the youth beds. Keystone Transitions reroutes every door, puts foster youth first in line, and keeps families, veterans, and landlords moving.</p>
+    <div class="stats">
+      
+      <div class="stat"><div class="n"><span class="prov" data-prov="community-snapshot.shelteredAndUnshelteredTotal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless on the 2025 Point-in-Time night">736</span></div><div class="l">People homeless on the 2025 count night</div></div>
+      
+      <div class="stat"><div class="n"><span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span> <a href="#sd-note-1" id="sd-ref-1-2" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-2" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a></div><div class="l">Emergency-shelter beds free now</div></div>
+      
+      <div class="stat"><div class="n"><span class="prov" data-prov="dcf-youth-disrupted" data-kind="MEASURED" title="MEASURED — measured in the data · foster youth DCF expects to need shelter within 72 hours">4</span></div><div class="l">Foster youth DCF expects to need shelter</div></div>
+      
+      <div class="stat"><div class="n"><span class="prov" data-prov="q.e33ce" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “The highest-volume walk-in intake in the system (80-120 contacts/day) is offline during the exact window the curveball surge is hitting.”">80-120</span></div><div class="l">Daily walk-in contacts offline while Open Door is closed</div></div>
+      
+    </div>
+  </section>
+
+  
+  
+  <style>.cb-sec{padding:18px 22px;margin:0 0 18px;font-size:14px}.cb-sec ul{margin:6px 0 6px 18px;color:var(--text-sec);line-height:1.55}.cb-sec p{margin:6px 0;line-height:1.55}.cb-sec .src{font-size:12px;color:var(--muted);font-style:italic}.cb-sec .note{color:var(--warn)}.cb-sec{overflow-wrap:anywhere}</style>
+  <section class="glass cb-sec" id="sec-curveball" data-cov-skip aria-label="What changed at the curveball">
+    <div class="sec-label">What changed at the curveball</div>
+    <p><strong>At 1:00 PM, Teams Learn <span class="prov" data-prov="q.0f628" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the announcement&#x27;s own words · the announcement · “At 1:00 PM, Teams Learn Three Things.”">Three</span> Things.</strong></p>
+    <p class="src">The campaign below is Block 1&#39;s, reviewed item by item by one call over it. 29 Block 1 items reviewed: 13 kept, 16 updated. 5 new items added, including 3 crisis posts. 11 notes on what changed. Python applied only the lines that check, each replacement, removal and addition with a reason that names a real change, crisis-response posts first.</p>
+    <p>The campaign's parts at the curveball:</p><ul><li>the personas: revised at the curveball (3 replaced)</li><li>the channel plan: revised at the curveball (2 kept, 4 replaced)</li><li>the calendar: revised at the curveball (1 added, 2 kept, 1 replaced)</li><li>the KPIs: revised at the curveball (1 added, 6 kept)</li><li>the campaign headline: revised at the curveball (1 replaced)</li><li>the campaign lead: revised at the curveball (1 replaced)</li><li>the headline figures: revised at the curveball (1 replaced)</li><li>who the campaign serves: reviewed, unchanged (1 kept)</li><li>the tagline: reviewed, unchanged (1 kept)</li><li>the social preview: revised at the curveball (1 replaced)</li><li>the social posts: revised at the curveball (3 added, 1 kept, 2 replaced)</li><li>the flyer: revised at the curveball (1 replaced)</li><li>the partner pitch: revised at the curveball (1 replaced)</li></ul>
+    
+    <ul><li>shelter inventory: 10 changed record(s)</li><li>system status: 3 added, 1 removed, 1 changed record(s); status strained → emergency</li><li>5 endpoint(s) unchanged</li></ul>
+    <p>Alerts at the curveball:</p><ul><li>added: BREAKING: Overnight Tornado — Red Cross Activation (system status)</li><li>added: BREAKING: Open Door Closed for Emergency Roof Repair (system status)</li><li>added: BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (system status)</li><li>removed: Second Light Automated Bed-Matching Still Coming Online (system status)</li><li>changed: <span data-num-exempt="a record's name">Effective Bed Availability Under 20%</span> — its summary changed (system status)</li></ul>
+    <p>What changed for the campaign:</p><ul><li><strong>announcement</strong>: The organizers moved the system into a storm surge: 211 overloaded, Open Door closed, and the youth pipeline full. The campaign now reroutes every front door and adds a youth-first triage that stays open to families and veterans.</li><li><strong>BREAKING: Open Door Closed for Emergency Roof Repair</strong>: Open Door, the busiest walk-in hub, is closed for 48-72 hours, so every poster, card, flyer, and post that named it now points to Center of Hope at reduced hours.</li><li><strong>BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge</strong>: CrossRoads has 1 of 12 beds open and DCF expects 4 foster youth within 72 hours, so the youth text line becomes a surge triage channel and a new KPI tracks a safe place for each flagged youth.</li><li><strong>BRIDGES (Wichita Children&#39;s Home)</strong>: BRIDGES has no vacancy, so Maya&#39;s persona and the youth posts no longer promise a transitional bed after CrossRoads.</li><li><strong>BREAKING: Overnight Tornado — Red Cross Activation</strong>: The storm displaced roughly 60 residents and overloaded 211, so the campaign adds walk-in alternatives to every 211 message and a crisis post for people at the Red Cross shelter at Century II.</li><li><strong>shelter inventory</strong>: Storm-surge intakes left 8 emergency-shelter beds free by the facility records, while the status alert counts 17 reachable; the two sources disagree, so headline figures now use the records&#39; count.</li><li><strong>Union Rescue Mission</strong>: The men&#39;s shelter rose to 96% occupancy with its intake gate unchanged, so Robert&#39;s persona reflects fewer beds that fit him.</li><li><strong>St. Anthony Family Shelter (Catholic Charities)</strong>: Family shelter reached 97% occupancy, so Denise&#39;s persona and family messages stress the navigator over a quick bed.</li><li><strong>The Salvation Army - Wichita</strong>: Emergency financial assistance faces heavy demand from households whose apartments were declared uninhabitable, so the partner pitch and the Century II post connect displaced renters to navigators and landlords.</li><li><strong>Second Light (formerly Multi-Agency Center)</strong>: Coordinated entry is still phone-based while staff absorb Open Door&#39;s overflow, so the provider toolkit adds a daily emergency-mode bed and reroute bulletin.</li><li><strong>Second Light Automated Bed-Matching Still Coming Online</strong>: The bed-matching alert left the feed, but nothing says real-time matching is live, so the campaign still promises a daily bulletin rather than live bed matching.</li></ul>
+    <p>What the update changed in Block 1's campaign: the campaign headline (because shelter inventory, BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge, CrossRoads at Youthville (Wichita Children&#39;s Home)); the campaign lead (because announcement, BREAKING: Overnight Tornado — Red Cross Activation, BREAKING: Open Door Closed for Emergency Roof Repair, BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge); the headline figures (because shelter inventory, BREAKING: Open Door Closed for Emergency Roof Repair, BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge); the social preview (because system status, shelter inventory, BREAKING: Open Door Closed for Emergency Roof Repair); the flyer (because BREAKING: Open Door Closed for Emergency Roof Repair, United Methodist Open Door, BREAKING: Overnight Tornado — Red Cross Activation, BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge); the partner pitch (because announcement, BREAKING: Overnight Tornado — Red Cross Activation, BREAKING: Open Door Closed for Emergency Roof Repair, BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge, shelter inventory, The Salvation Army - Wichita); the personas (because CrossRoads at Youthville (Wichita Children&#39;s Home), BRIDGES (Wichita Children&#39;s Home), BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge, announcement, BREAKING: Overnight Tornado — Red Cross Activation, BREAKING: Open Door Closed for Emergency Roof Repair, United Methodist Open Door, St. Anthony Family Shelter (Catholic Charities), Union Rescue Mission); the channel plan (because BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge, CrossRoads at Youthville (Wichita Children&#39;s Home), BRIDGES (Wichita Children&#39;s Home), BREAKING: Open Door Closed for Emergency Roof Repair, United Methodist Open Door, BREAKING: Overnight Tornado — Red Cross Activation, system status, shelter inventory, Second Light (formerly Multi-Agency Center)); the calendar (because BREAKING: Open Door Closed for Emergency Roof Repair, United Methodist Open Door, announcement, BREAKING: Overnight Tornado — Red Cross Activation, BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge); the KPIs (because BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge, CrossRoads at Youthville (Wichita Children&#39;s Home), BRIDGES (Wichita Children&#39;s Home)); the social posts (because BREAKING: Overnight Tornado — Red Cross Activation, BREAKING: Open Door Closed for Emergency Roof Repair, announcement, United Methodist Open Door, Union Rescue Mission, shelter inventory).</p>
+    <details class="src" data-zone="provenance" data-zone-name="sources"><summary>Sources</summary><ul><li>announcement</li><li>status-011</li><li>status-012</li><li>shelter-004</li><li>status-010</li><li>shelter-inventory</li><li>shelter-001</li><li>shelter-005</li><li>shelter-007</li><li>shelter-008</li><li>status-002</li><li>the campaign headline: shelter-inventory, status-012, shelter-003</li><li>the campaign lead: announcement, status-010, status-011, status-012</li><li>the headline figures: shelter-inventory, status-011, status-012</li><li>the social preview: system-status, shelter-inventory, status-011</li><li>the flyer: status-011, shelter-002, status-010, status-012</li><li>the partner pitch: announcement, status-010, status-011, status-012, shelter-inventory, shelter-007</li><li>the personas: shelter-003, shelter-004, status-012, announcement, status-010, status-011, shelter-002, shelter-005, shelter-001</li><li>the channel plan: status-012, shelter-003, shelter-004, status-011, shelter-002, status-010, system-status, shelter-inventory, shelter-008</li><li>the calendar: status-011, shelter-002, announcement, status-010, status-012</li><li>the KPIs: status-012, shelter-003, shelter-004</li><li>the social posts: status-010, status-011, announcement, shelter-002, shelter-001, shelter-inventory</li></ul></details>
+    <p>3 crisis-response post(s) added — the first in the social posts below.</p>
+    
+    <p class="src">Computed by Python from the API data: every endpoint compared record by record with Block 1's snapshot.</p>
+  </section>
+  
+
+  
+  
+  <style>@media (max-width:600px){ #brief table,#brief thead,#brief tbody,#brief tr,#brief td{display:block;width:auto!important;min-width:0!important}#brief thead{display:none}#brief tr{padding:10px 0;border-bottom:1px solid rgba(127,127,127,.25)}#brief td{padding:3px 0!important;border:0!important}}</style>
+  <section id="brief" class="glass" data-brief-panel style="padding:20px">
+    <div class="sec-label">How this answers the brief</div>
+    <div style="font-weight:800;font-size:20px;margin-bottom:6px" data-verbatim="the brief's own words">The Muse — BUILD THE TRUST AND ADOPTION SYSTEM</div>
+    <p style="color:var(--text-sec);font-size:13px;margin-bottom:12px" data-verbatim="the brief's own words">You have $100K for marketing. Build messaging, trust, and adoption that makes a no-wrong-door pathway usable by people in crisis and credible to landlords and providers.</p>
+    <div style="overflow-x:auto">
+      <table class="matrix-table">
+        <thead><tr><th scope="col">The brief asks</th><th scope="col">Our answer</th><th scope="col">Where on this page</th></tr></thead>
+        <tbody>
+        
+        <tr data-brief-row="youth-outreach-kit" data-brief-answer="model">
+          <td data-brief-cell="q" data-verbatim="the brief's own words" style="vertical-align:top;font-weight:700;min-width:9rem">Youth-friendly outreach kit</td>
+          <td data-brief-cell="a" style="vertical-align:top">The youth kit is built with CrossRoads and DCF IL for youth ages 18-24, since 29% of foster youth are homeless by age 19. It includes a text line, short videos, peer ambassadors, and a document checklist for City ID, KanCare, and ETV. The goal is 60 youth starting a document plan by the end of the pilot.</td>
+          <td data-brief-cell="l" data-num-exempt="the page's section numbers" style="vertical-align:top;min-width:8rem"><a href="#sec-deliverables" data-brief-link="deliverables">07 Campaign Deliverables</a></td>
+        </tr>
+        
+        <tr data-brief-row="landlord-trust-campaign" data-brief-answer="model">
+          <td data-brief-cell="q" data-verbatim="the brief's own words" style="vertical-align:top;font-weight:700;min-width:9rem">Landlord trust campaign</td>
+          <td data-brief-cell="a" style="vertical-align:top">Through NEXTenant, landlords get one named contact, a risk-backstop fact sheet, and breakfast briefings that show Housing First and rapid rehousing support stays in place. We share that 80% of people placed stay housed. The target is 15 new landlords by pilot end.</td>
+          <td data-brief-cell="l" data-num-exempt="the page's section numbers" style="vertical-align:top;min-width:8rem"><a href="#sec-deliverables" data-brief-link="deliverables">07 Campaign Deliverables</a></td>
+        </tr>
+        
+        <tr data-brief-row="bilingual-pathway-messaging" data-brief-answer="model">
+          <td data-brief-cell="q" data-verbatim="the brief's own words" style="vertical-align:top;font-weight:700;min-width:9rem">Bilingual pathway messaging</td>
+          <td data-brief-cell="a" style="vertical-align:top">All front-door materials at 211 and Open Door are in English and Spanish, using plain US Spanish such as &#39;Llame al 211&#39; and &#39;carro&#39;. Scripts are tested with Spanish-speaking residents before launch. We aim for 20% of pathway contacts served in Spanish.</td>
+          <td data-brief-cell="l" data-num-exempt="the page's section numbers" style="vertical-align:top;min-width:8rem"><a href="#print-flyer" data-brief-link="flyer">Bilingual flyer</a></td>
+        </tr>
+        
+        <tr data-brief-row="anti-stigma-comms" data-brief-answer="model">
+          <td data-brief-cell="q" data-verbatim="the brief's own words" style="vertical-align:top;font-weight:700;min-width:9rem">Anti-stigma comms</td>
+          <td data-brief-cell="a" style="vertical-align:top">Weekly stories, shared with consent, show that 69% of people served were newly homeless, so this can happen to any neighbor. Stories run on local radio, at libraries, and through faith and coalition partners. They speak to employers and landlords as much as to the public.</td>
+          <td data-brief-cell="l" data-num-exempt="the page's section numbers" style="vertical-align:top;min-width:8rem"><a href="#sec-deliverables" data-brief-link="deliverables">07 Campaign Deliverables</a></td>
+        </tr>
+        
+        <tr data-brief-row="brand-system" data-brief-answer="model">
+          <td data-brief-cell="q" data-verbatim="the brief's own words" style="vertical-align:top;font-weight:700;min-width:9rem">Brand system</td>
+          <td data-brief-cell="a" style="vertical-align:top">Keystone Transitions uses one look and message across Second Light, Open Door, H.O.T., CrossRoads, BRIDGES, and DCF IL: every door leads somewhere. Partners get a shared kit with logo, colors, bilingual phrases, and card templates. This helps people trust that a referral from any partner is real.</td>
+          <td data-brief-cell="l" data-num-exempt="the page's section numbers" style="vertical-align:top;min-width:8rem"><a href="#sec-creative" data-brief-link="creative">04 Creative Assets</a><br><a href="#print-flyer" data-brief-link="flyer">Bilingual flyer</a></td>
+        </tr>
+        
+        <tr data-brief-row="channel-plan-and-budget" data-brief-answer="model">
+          <td data-brief-cell="q" data-verbatim="the brief's own words" style="vertical-align:top;font-weight:700;min-width:9rem">Channel plan and budget</td>
+          <td data-brief-cell="a" style="vertical-align:top">The $100K marketing reserve is split across the youth kit at 25,000 dollars, the landlord campaign at 25,000 dollars, bilingual messaging at 15,000 dollars, anti-stigma stories at 15,000 dollars, the brand system at 10,000 dollars, and tracking and partner training at 10,000 dollars. Channels are chosen for people without a carro or steady internet, so street outreach, intake sites, and texts come first. Success is measured against 300 people connected in Year 1.</td>
+          <td data-brief-cell="l" data-num-exempt="the page's section numbers" style="vertical-align:top;min-width:8rem"><a href="#sec-channels" data-brief-link="channels">02 Channel Strategy</a><br><a href="#sec-calculator" data-brief-link="calculator">06 Reach Calculator</a></td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script>
+  /* === BRIEF PANEL (P0.3): a panel link opens a closed <details> around its target, then scrolls to it === */
+  (function(){
+    var panel=document.getElementById("brief");if(!panel)return;
+    panel.addEventListener("click",function(ev){
+      var a=ev.target.closest?ev.target.closest("a[data-brief-link]"):null;if(!a)return;
+      var t=document.getElementById((a.getAttribute("href")||"").slice(1));if(!t)return;
+      ev.preventDefault();ev.stopPropagation();
+      for(var n=t;n&&n!==document.body;n=n.parentElement){if(n.tagName==="DETAILS"&&!n.open)n.open=true;}
+      setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"});},50);
+    });
+  })();
+  </script>
+  
+
+  <!-- ═══ AUDIENCE PERSONAS ═══ -->
+  <section id="sec-audiences" data-sec="audiences">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">01</span> &middot; Target Audiences</div>
+    <div class="sec-title" data-cov-skip>Who We're Reaching</div>
+    <div class="personas">
+      
+      <div class="persona glass" style="animation:fadeSlide .4s ease both;animation-delay:0ms">
+        <div class="icon">🎒</div>
+        <h3>Maya, <span class="prov" data-prov="q.4f218" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the brief&#x27;s own words · the brief · “- maya: Maya, 19 — Recently exited foster care: &quot;I can maybe find somewhere to sleep this week, but I still don&#x27;t know how I&#x27;m supposed to get my ID, keep my health coverage, and start school.&quot;”">19</span></h3>
+        <div class="subtitle">Recently exited foster care; looking for entry-level work and hoping to start school · Couch-surfing near the CrossRoads Drop-In Center, north-central Wichita</div>
+        
+        <div class="pills">
+          <span class="pill barrier">Youth beds are nearly gone after the storm: CrossRoads has <span class="prov" data-prov="q.a3f1b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “CrossRoads at Youthville is down to 1 of 12 beds available after accepting 3 youth displaced by the overnight storm.”">1 of 12</span> beds open, and BRIDGES transitional housing has no vacancy</span> <span class="pill barrier">No ID papers: the fastest path to a Kansas state ID from no documents takes <span class="prov" data-prov="state_id_days" data-kind="DERIVED" title="DERIVED — computed by Python from the data · fewest days to a Kansas state ID from no documents">31</span> days, and it starts with a birth certificate</span> <span class="pill barrier">Health coverage can slip away, since the KanCare aged-out extension has a <span class="prov" data-prov="transition-programs.prog-003.transitionDropoutRate" data-kind="MEASURED" title="MEASURED — measured in the data · transition dropout rate — Aged-Out Medical (KanCare Extension)">42%</span> dropout rate</span> <span class="pill barrier">Entry jobs pay <span class="prov" data-prov="q.43a8c" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Employment Verification Letter (doc notes) · “Kansas minimum wage is $7.25/hr and typical entry-level positions run $12-15/hr.”">$12-15/hr</span>, but a market 1-bedroom runs <span class="prov" data-prov="q.1a1e7" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Employment Verification Letter (doc notes) · “Qualifying for a market-rate 1-bedroom ($750-900/mo) requires documented income close to the top of that range, which is the inflection point where most stabilization plans stall.”">$750-900/mo</span> under a <span class="prov" data-prov="q.10f55" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Employment Verification Letter (doc notes) · “Most private Wichita landlords use a 3x-rent income rule.”">3x</span>-rent income rule</span> <span class="pill barrier">DCF Independent Living benefits stop the day she turns <span class="prov" data-prov="q.cc62b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · DCF Independent Living Program (program notes) · “Benefits stop the day the youth turns 21, regardless of whether housing or income is stable.”">21</span></span>
+        </div>
+        <div class="pills">
+          <span class="pill channel">Text line and Instagram run with CrossRoads youth staff</span> <span class="pill channel">DCF Independent Living worker check-ins</span> <span class="pill channel">Peer ambassadors at the drop-in center</span>
+        </div>
+        <blockquote>"I can find a couch this week, but the youth beds are full. I need someone to hold a safe place for me, get my ID, and keep my health coverage."</blockquote>
+        
+        <div class="persona-evidence">
+          <div class="ev-title" data-cov-skip>📊 Figures Claude cited</div>
+          
+          <div class="ev-row"><span class="ev-label">Youth from foster care homeless by age 19 (data: community snapshot)</span> <span class="ev-stat"><span class="prov" data-prov="community-snapshot.fosterHomelessnessAge19" data-kind="MEASURED" title="MEASURED — measured in the data · share of youth from foster care homeless by 19">29%</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Transition-age foster youth DCF expects to need shelter within the status window (data: system status)</span> <span class="ev-stat"><span class="prov" data-prov="dcf-youth-disrupted" data-kind="MEASURED" title="MEASURED — measured in the data · foster youth DCF expects to need shelter within 72 hours">4</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Flagged foster youth expected with no youth bed free (data: shelter inventory)</span> <span class="ev-stat"><span class="prov" data-prov="youth_bed_shortfall" data-kind="DERIVED" title="DERIVED — computed by Python from the data · foster youth expected with no youth bed free">3</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Dropout rate in the KanCare aged-out extension (data: transition programs)</span> <span class="ev-stat"><span class="prov" data-prov="transition-programs.prog-003.transitionDropoutRate" data-kind="MEASURED" title="MEASURED — measured in the data · transition dropout rate — Aged-Out Medical (KanCare Extension)">42%</span></span></div>
+          
+        </div>
+        
+      </div>
+      
+      <div class="persona glass" style="animation:fadeSlide .4s ease both;animation-delay:100ms">
+        <div class="icon">👩‍👧‍👦</div>
+        <h3>Denise, <span class="prov" data-prov="q.1ec79" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the brief&#x27;s own words · the brief · “- denise: Denise, 42 — Mother of two: &quot;I don&#x27;t know whether I should call 211, the city, Family Promise, or somebody else.”">42</span></h3>
+        <div class="subtitle">Mother of <span class="prov" data-prov="q.f561f" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the brief&#x27;s own words · the brief · “- denise: Denise, 42 — Mother of two: &quot;I don&#x27;t know whether I should call 211, the city, Family Promise, or somebody else.”">two</span> children, working hourly shifts · Doubled up with relatives in south Wichita</div>
+        
+        <div class="pills">
+          <span class="pill barrier">211 Kansas is overloaded after the overnight storm; even before it, <span class="prov" data-prov="q.08402" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · 211 Kansas / United Way (operator notes) · “Roughly every third caller ends up in a loop because downstream beds or case managers are unavailable and there is no way to hold a live warm-handoff across agencies after hours.”">roughly every third</span> caller ended up in a loop</span> <span class="pill barrier">Open Door, the walk-in door she knows, is closed for <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> hours; Center of Hope covers walk-ins at reduced hours</span> <span class="pill barrier">The family intake queue runs <span class="prov" data-prov="q.970ad" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Family Promise Intake Line (operator notes) · “Current intake queue typically runs 2-4 weeks, long enough to be effectively blocked for crisis families.”">2-4</span> weeks and now backs up behind the emergency caseload</span> <span class="pill barrier">Family shelter is near capacity, and only <span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span> emergency-shelter beds are free across the network</span> <span class="pill barrier">Spanish-speaking neighbors in her circle find few Spanish materials outside 211 and the walk-in sites</span> <a href="#sd-note-1" id="sd-ref-1-3" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-3" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a>
+        </div>
+        <div class="pills">
+          <span class="pill channel">211 Kansas phone line with a warm handoff</span> <span class="pill channel">Center of Hope walk-in intake while Open Door is closed</span> <span class="pill channel">Bilingual flyers at schools and laundromats</span>
+        </div>
+        <blockquote>"211 is busy and Open Door is closed. Just tell me which door is open today and who will stay with my family."</blockquote>
+        
+        <div class="persona-evidence">
+          <div class="ev-title" data-cov-skip>📊 Figures Claude cited</div>
+          
+          <div class="ev-row"><span class="ev-label">211 callers who end up in a loop (data: intake network)</span> <span class="ev-stat"><span class="prov" data-prov="q.08402" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · 211 Kansas / United Way (operator notes) · “Roughly every third caller ends up in a loop because downstream beds or case managers are unavailable and there is no way to hold a live warm-handoff across agencies after hours.”">Roughly every third</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Weeks in the family intake queue (data: intake network)</span> <span class="ev-stat"><span class="prov" data-prov="q.970ad" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Family Promise Intake Line (operator notes) · “Current intake queue typically runs 2-4 weeks, long enough to be effectively blocked for crisis families.”">2-4</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Family shelter occupancy after storm-surge intakes (data: shelter inventory)</span> <span class="ev-stat"><span class="prov" data-prov="shelter-inventory.shelter-005.utilizationPct" data-kind="MEASURED" title="MEASURED — measured in the data · utilization percent — St. Anthony Family Shelter (Catholic Charities)">97%</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Emergency-shelter beds free now, by the facility records (data: shelter inventory)</span> <span class="ev-stat"><span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span></span> <a href="#sd-note-1" id="sd-ref-1-4" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-4" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a></div>
+          
+        </div>
+        
+      </div>
+      
+      <div class="persona glass" style="animation:fadeSlide .4s ease both;animation-delay:200ms">
+        <div class="icon">🎖️</div>
+        <h3>Robert, <span class="prov" data-prov="q.a680e" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the brief&#x27;s own words · the brief · “- robert: Robert, 58 — Veteran: &quot;People keep telling me there are beds somewhere, but that doesn&#x27;t help if none of them fit my situation tonight.&quot;”">58</span></h3>
+        <div class="subtitle">Veteran living on a small fixed income · Sleeping outside near downtown Wichita</div>
+        
+        <div class="pills">
+          <span class="pill barrier">Most beds don't fit him: shelter sobriety screening filters out <span class="prov" data-prov="q.1f31c" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Union Rescue Mission (operator notes) · “Intake gate includes breathalyzer screening at the door and chapel attendance expected during stay — in practice this filters out roughly a third of would-be intakes with active substance use.”">roughly a third</span> of would-be intakes</span> <span class="pill barrier">The men's shelter is at <span class="prov" data-prov="shelter-inventory.shelter-001.utilizationPct" data-kind="MEASURED" title="MEASURED — measured in the data · utilization percent — Union Rescue Mission">96%</span> occupancy after the storm surge, and only <span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span> emergency-shelter beds are free</span> <span class="pill barrier">His daytime base, Open Door, is closed for <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> hours; Center of Hope covers at reduced hours</span> <span class="pill barrier">Permanent housing waitlists run <span class="prov" data-prov="q.b44dd" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · HumanKind Villas (screening barriers) · “Waitlist runs 8-12 weeks · Coordinated-entry referral required · VI-SPDAT vulnerability score threshold applied”">8-12</span> weeks and require a coordinated-entry referral</span> <a href="#sd-note-1" id="sd-ref-1-5" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-5" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a>
+        </div>
+        <div class="pills">
+          <span class="pill channel">H.O.T. street outreach with wallet cards</span> <span class="pill channel">VA and VASH partner referrals</span> <span class="pill channel">Center of Hope day services while Open Door is closed</span>
+        </div>
+        <blockquote>"People tell me there are beds somewhere. Today even the day center is shut, so tell me exactly where to go."</blockquote>
+        
+        <div class="persona-evidence">
+          <div class="ev-title" data-cov-skip>📊 Figures Claude cited</div>
+          
+          <div class="ev-row"><span class="ev-label">People unsheltered on the 2025 Point-in-Time night (data: community snapshot)</span> <span class="ev-stat"><span class="prov" data-prov="community-snapshot.unshelteredHeadcount" data-kind="MEASURED" title="MEASURED — measured in the data · people unsheltered on the Point-in-Time night">195</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">VASH placements of veterans in a year (data: community snapshot)</span> <span class="ev-stat"><span class="prov" data-prov="community-snapshot.vashPlacementsAnnual" data-kind="MEASURED" title="MEASURED — measured in the data · VASH placements of veterans in a year">52</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Men's shelter occupancy after the storm surge (data: shelter inventory)</span> <span class="ev-stat"><span class="prov" data-prov="shelter-inventory.shelter-001.utilizationPct" data-kind="MEASURED" title="MEASURED — measured in the data · utilization percent — Union Rescue Mission">96%</span></span></div>
+          
+          <div class="ev-row"><span class="ev-label">Weeks on the waitlist for HumanKind Villas (data: rehousing options)</span> <span class="ev-stat"><span class="prov" data-prov="q.b44dd" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · HumanKind Villas (screening barriers) · “Waitlist runs 8-12 weeks · Coordinated-entry referral required · VI-SPDAT vulnerability score threshold applied”">8-12</span></span></div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ═══ CHANNEL STRATEGY MATRIX ═══ -->
+  <section id="sec-channels" data-sec="channels" data-req="channel-plan-and-budget">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">02</span> &middot; Channel Strategy</div>
+    <div class="sec-title" data-cov-skip>How We Reach Them</div>
+    <div class="glass" style="padding:20px;overflow-x:auto">
+      <table class="matrix-table">
+        <thead><tr>
+          <th scope="col">Channel</th>
+          <th scope="col">Audience</th>
+          <th scope="col">Content Type</th>
+          <th scope="col">Frequency</th>
+          <th scope="col">KPI</th>
+          <th scope="col">Est. Reach</th>
+        </tr></thead>
+        <tbody>
+        
+        <tr>
+          <td style="font-weight:700">Youth text line and Instagram with CrossRoads peer ambassadors</td>
+          <td>Youth aging out of foster care, ages <span class="prov" data-prov="q.d3152" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · CrossRoads at Youthville (Wichita Children&#x27;s Home) (served ages) · “18-24”">18-24</span>, including youth DCF flagged after the storm</td>
+          <td>Short videos and a document checklist (ID, KanCare, ETV, DCF IL), plus a surge triage thread that lines up a safe place for DCF-flagged youth before CrossRoads overflows</td>
+          <td><span class="prov prov-m" data-prov="model.e43a09" data-kind="MODELED" title="MODELED — an assumption · youth posts per week">3</span> posts a week plus same-day text replies; check-ins through the day during emergency mode</td>
+          <td><span class="prov prov-m" data-prov="model.a7a3de" data-kind="MODELED" title="MODELED — an assumption · youth starting a document plan">60</span> youth start a document plan; <span class="prov prov-m" data-prov="model.4eab2b" data-kind="MODELED" title="MODELED — an assumption · share of DCF-flagged youth contacted the same day">100%</span> of DCF-flagged youth contacted the same day</td>
+          <td style="color:var(--accent);font-weight:700"><span class="prov prov-m" data-prov="model.c8bbc0" data-kind="MODELED" title="MODELED — an assumption · youth reached through text and social">400</span> youth</td>
+        </tr>
+        
+        <tr>
+          <td style="font-weight:700">211 and Center of Hope front-door kit (bilingual)</td>
+          <td>Families, single adults, and storm-displaced residents, English and Spanish speakers</td>
+          <td>Bilingual posters, scripts, and warm-handoff cards that say 'Llame al 211', plus a reroute sign at Open Door's door pointing to Center of Hope and its reduced hours</td>
+          <td>Daily at intake sites; reroute signs checked every day until Open Door reopens, then posters refreshed every <span class="prov prov-m" data-prov="model.5ffdcf" data-kind="MODELED" title="MODELED — an assumption · weeks between poster refreshes">2</span> weeks</td>
+          <td><span class="prov prov-m" data-prov="model.9ca6ee" data-kind="MODELED" title="MODELED — an assumption · share of contacts with a warm handoff">75%</span> of contacts get a warm handoff</td>
+          <td style="color:var(--accent);font-weight:700"><span class="prov prov-m" data-prov="model.c3daa7" data-kind="MODELED" title="MODELED — an assumption · people seeing front-door materials">1,500</span> people</td>
+        </tr>
+        
+        <tr>
+          <td style="font-weight:700">H.O.T. street outreach wallet cards</td>
+          <td>Unsheltered adults and veterans downtown</td>
+          <td>Waterproof cards with a bed-fit guide and Center of Hope as the daytime stop while Open Door is closed</td>
+          <td>Every outreach shift, Monday to Friday; cards updated when Open Door reopens</td>
+          <td><span class="prov prov-m" data-prov="model.452904" data-kind="MODELED" title="MODELED — an assumption · unsheltered contacts given a card and a next step">150</span> contacts given a next step</td>
+          <td style="color:var(--accent);font-weight:700"><span class="prov" data-prov="community-snapshot.unshelteredHeadcount" data-kind="MEASURED" title="MEASURED — measured in the data · people unsheltered on the Point-in-Time night">195</span> people counted unsheltered</td>
+        </tr>
+        
+        <tr>
+          <td style="font-weight:700">NEXTenant landlord trust campaign</td>
+          <td>Private landlords and property managers</td>
+          <td>Landlord one-pager, risk-backstop fact sheet, breakfast briefings</td>
+          <td><span class="prov prov-m" data-prov="model.f36a2b" data-kind="MODELED" title="MODELED — an assumption · landlord briefings per month">2</span> briefings a month</td>
+          <td><span class="prov prov-m" data-prov="model.6e4f34" data-kind="MODELED" title="MODELED — an assumption · new landlords signed on">15</span> new landlords sign on</td>
+          <td style="color:var(--accent);font-weight:700"><span class="prov prov-m" data-prov="model.58113b" data-kind="MODELED" title="MODELED — an assumption · landlords contacted">120</span> landlords</td>
+        </tr>
+        
+        <tr>
+          <td style="font-weight:700">Anti-stigma community voices (local radio, library, faith partners)</td>
+          <td>Neighbors, employers, and coalition members</td>
+          <td>Real stories with consent, radio spots, library displays</td>
+          <td><span class="prov prov-m" data-prov="model.097a02" data-kind="MODELED" title="MODELED — an assumption · community story per week">1</span> story a week</td>
+          <td><span class="prov prov-m" data-prov="model.14879f" data-kind="MODELED" title="MODELED — an assumption · partners sharing the stories">20</span> partners share stories</td>
+          <td style="color:var(--accent);font-weight:700"><span class="prov prov-m" data-prov="model.c7bb7a" data-kind="MODELED" title="MODELED — an assumption · residents reached by community stories">5,000</span> residents</td>
+        </tr>
+        
+        <tr>
+          <td style="font-weight:700">Provider and case manager toolkit</td>
+          <td>Case managers at the <span class="prov" data-prov="community-snapshot.coalitionMemberOrgs" data-kind="MEASURED" title="MEASURED — measured in the data · coalition member orgs — community snapshot">170</span> coalition member organizations</td>
+          <td>Shared referral guide and brand kit, plus an emergency-mode bulletin with free beds by site, the Open Door reroute, and the youth bed shortfall</td>
+          <td>Daily bulletin during emergency mode; monthly huddle and email update after</td>
+          <td><span class="prov prov-m" data-prov="model.3aa5de" data-kind="MODELED" title="MODELED — an assumption · case managers trained on the pathway">40</span> case managers trained</td>
+          <td style="color:var(--accent);font-weight:700"><span class="prov prov-m" data-prov="model.39464b" data-kind="MODELED" title="MODELED — an assumption · front-line staff reached">200</span> staff</td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+    <a class="inline-cta" data-cov-skip href="https://ctrl-alt-defeat-arch.netlify.app" target="_blank" style="margin-top:16px">🔍 Explore the Interactive Resource Finder →</a>
+  </section>
+  <section id="sec-calendar" data-sec="calendar">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">03</span> &middot; Launch Timeline</div>
+    <div class="sec-title" data-cov-skip>90-Day Campaign Calendar</div>
+    <div class="timeline" aria-label="Campaign rollout phases">
+      
+      <div class="phase is-open" style="animation:fadeSlide .4s ease both;animation-delay:0ms">
+        <h3 class="phase-heading">
+          <button
+            id="phase-trigger-1"
+            class="phase-trigger"
+            type="button"
+            aria-expanded="true"
+            aria-controls="phase-panel-1">
+            <span class="phase-badge" data-num-exempt="the list's own numbering (a position)">1</span>
+            <span class="phase-copy">
+              <span class="phase-title">Partner Onboarding</span>
+              <span class="phase-month">Days 1-30</span>
+              
+            </span>
+            <span class="phase-count">4 milestones</span>
+            <span class="phase-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div id="phase-panel-1" class="phase-panel" role="region" aria-labelledby="phase-trigger-1">
+          <div class="phase-panel-inner">
+            <div class="phase-milestones">
+              <ul>
+                <li>Brand system approved with CrossRoads, Open Door, H.O.T., and Second Light</li><li>Bilingual scripts tested with <span class="prov prov-m" data-prov="model.446630" data-kind="MODELED" title="MODELED — an assumption · Spanish-speaking residents testing scripts">10</span> Spanish-speaking residents</li><li><span class="prov prov-m" data-prov="model.a34006" data-kind="MODELED" title="MODELED — an assumption · youth peer ambassadors hired">6</span> youth peer ambassadors hired and trained</li><li>NEXTenant landlord list cleaned and first briefing held</li>
+              </ul>
+              
+              <ul class="deliverables">
+                <li>Brand kit and bilingual message guide</li><li>Youth outreach kit and wallet cards printed</li>
+              </ul>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phase" style="animation:fadeSlide .4s ease both;animation-delay:120ms">
+        <h3 class="phase-heading">
+          <button
+            id="phase-trigger-2"
+            class="phase-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="phase-panel-2">
+            <span class="phase-badge" data-num-exempt="the list's own numbering (a position)">2</span>
+            <span class="phase-copy">
+              <span class="phase-title">Soft Launch</span>
+              <span class="phase-month">Days 31-60</span>
+              
+            </span>
+            <span class="phase-count">5 milestones</span>
+            <span class="phase-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div id="phase-panel-2" class="phase-panel" role="region" aria-labelledby="phase-trigger-2">
+          <div class="phase-panel-inner">
+            <div class="phase-milestones">
+              <ul>
+                <li>Text line goes live at CrossRoads and DCF IL</li><li>Front-door posters up at 211, Center of Hope, and City ID desk, with a reroute sign at Open Door while it is closed</li><li>H.O.T. teams carry wallet cards every shift</li><li><span class="prov prov-m" data-prov="model.a17b20" data-kind="MODELED" title="MODELED — an assumption · landlords signed on by mid-pilot">5</span> landlords signed on</li><li>First anti-stigma story airs</li>
+              </ul>
+              
+              <ul class="deliverables">
+                <li>Landlord one-pager and risk-backstop fact sheet</li><li>Mid-pilot report on warm handoffs, including the storm surge</li>
+              </ul>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phase" style="animation:fadeSlide .4s ease both;animation-delay:240ms">
+        <h3 class="phase-heading">
+          <button
+            id="phase-trigger-3"
+            class="phase-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="phase-panel-3">
+            <span class="phase-badge" data-num-exempt="the list's own numbering (a position)">3</span>
+            <span class="phase-copy">
+              <span class="phase-title">Full Campaign</span>
+              <span class="phase-month">Days 61-90</span>
+              
+            </span>
+            <span class="phase-count">5 milestones</span>
+            <span class="phase-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div id="phase-panel-3" class="phase-panel" role="region" aria-labelledby="phase-trigger-3">
+          <div class="phase-panel-inner">
+            <div class="phase-milestones">
+              <ul>
+                <li>All channels running at full pace</li><li><span class="prov prov-m" data-prov="model.bbbceb" data-kind="MODELED" title="MODELED — an assumption · landlords signed on by pilot end">15</span> landlords signed on</li><li><span class="prov prov-m" data-prov="model.94860a" data-kind="MODELED" title="MODELED — an assumption · youth with a document plan by pilot end">60</span> youth start a document plan</li><li>Story series shared by coalition partners</li><li>Renewal results shared with the city</li>
+              </ul>
+              
+              <ul class="deliverables">
+                <li>Pilot results dashboard</li><li>Renewal brief with KPI results</li>
+              </ul>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phase" style="animation:fadeSlide .4s ease both;animation-delay:360ms">
+        <h3 class="phase-heading">
+          <button
+            id="phase-trigger-4"
+            class="phase-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="phase-panel-4">
+            <span class="phase-badge" data-num-exempt="the list's own numbering (a position)">4</span>
+            <span class="phase-copy">
+              <span class="phase-title">Storm Surge Response</span>
+              <span class="phase-month">Emergency window, alongside the pilot</span>
+              
+            </span>
+            <span class="phase-count">5 milestones</span>
+            <span class="phase-chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div id="phase-panel-4" class="phase-panel" role="region" aria-labelledby="phase-trigger-4">
+          <div class="phase-panel-inner">
+            <div class="phase-milestones">
+              <ul>
+                <li>Within <span class="prov" data-prov="q.64fcc" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “DCF reports 4 transition-age foster youth whose planned placements were disrupted by the same weather event and who are expected to present for shelter within 72 hours.”">72</span> hours, every DCF-flagged youth has a named navigator and a safe place lined up</li><li>Reroute signs and posts send Open Door walk-ins to Center of Hope for the <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> hours it is closed</li><li>Daily free-bed bulletin goes to case managers and H.O.T. teams</li><li>Storm-displaced residents at the Red Cross shelter at Century II get bilingual next-step cards</li><li>Open Door reopening announced on every channel</li>
+              </ul>
+              
+              <ul class="deliverables">
+                <li>Crisis posts and reroute signs</li><li>Daily emergency-mode bed bulletin</li><li>After-action note for the renewal brief</li>
+              </ul>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ═══ PRODUCED CREATIVE ASSETS ═══ -->
+  <section id="sec-creative" data-sec="creative" data-req="brand-system">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">04</span> &middot; Creative Assets</div>
+    <div class="sec-title" data-cov-skip>Produced Marketing Materials</div>
+
+    <!-- Social Media Post Mockups -->
+    <h3 style="font-size:16px;font-weight:700;margin:20px 0 12px">Social Media Posts <span style="font-weight:400;font-size:12px;color:var(--muted)">— mockups; the engagement numbers are illustrative</span></h3>
+    <div class="social-grid">
+      
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="sc-label">Microblog Platform · <span style="color:var(--warn)">Curveball response</span></div>
+            
+            <div class="social-card micro">
+              <div class="sc-head">
+                <div class="sc-avatar"></div>
+                <div>
+                  <div class="sc-name">@KeystoneTransitions</div>
+                  <div class="sc-meta">Downtown Wichita · Bilingual EN/ES</div>
+                </div>
+                <div class="sc-dots">⋯</div>
+              </div>
+              
+              
+              
+              
+              <div class="sc-body">
+                🚧 Storm damage closed Open Door's daytime hub for <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> hours. Walk-in services have moved to Center of Hope at reduced hours. Can't get through to <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span>? Walk in there and ask for Keystone Transitions.
+
+🚧 Por daños de la tormenta, Open Door cerró su centro de día por <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> horas. Los servicios sin cita están en Center of Hope con horario reducido. ¿No logra comunicarse al <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span>? Venga y pida Keystone Transitions.
+                <div class="sc-tags">#KeystoneTransitions #ICTStorm #AyudaEnEspañol #ICT</div>
+              </div>
+              <div class="sc-actions" data-cov-skip>
+                <span>♡</span><span>💬</span><span>🔄</span><span>⌁</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="sc-label">Photo-Sharing Platform · <span style="color:var(--warn)">Curveball response</span></div>
+            
+            <div class="social-card photo">
+              <div class="sc-head">
+                <div class="sc-avatar"></div>
+                <div>
+                  <div class="sc-name">@KeystoneTransitions</div>
+                  <div class="sc-meta">CrossRoads Drop-In Center, north-central Wichita · English</div>
+                </div>
+                <div class="sc-dots">⋯</div>
+              </div>
+              
+              
+              
+              <div class="sc-media media--hero">
+                <div class="sc-media-text">
+                  <strong>Placement fell through in the storm? Text us first.</strong>
+                  <span>Calm, candid photo of a peer ambassador on the phone at the CrossRoads Drop-In Center, a backpack on the chair beside her. White overlay text reads the headline; @KeystoneTransitions in the corner.</span>
+                </div>
+              </div>
+              
+              
+              
+              <div class="sc-body">
+                🎒 Aging out of foster care and your placement fell through in last night's storm? Text the Keystone line first.
+
+CrossRoads has <span class="prov" data-prov="q.a3f1b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “CrossRoads at Youthville is down to 1 of 12 beds available after accepting 3 youth displaced by the overnight storm.”">1 of 12</span> beds open and BRIDGES is full, so our peer ambassadors are working with DCF Independent Living to line up a safe place for the <span class="prov" data-prov="dcf-youth-disrupted" data-kind="MEASURED" title="MEASURED — measured in the data · foster youth DCF expects to need shelter within 72 hours">4</span> youth DCF flagged, before anyone has to show up at a full shelter.
+
+🪪 Lost your papers in the move? We still start with your birth certificate and walk every step to a state ID.
+
+💙 Families, veterans, and everyone else: Keystone navigators are still here for you too.
+                <div class="sc-tags">#KeystoneTransitions #AgingOut #WichitaYouth #ICT</div>
+              </div>
+              <div class="sc-actions" data-cov-skip>
+                <span>♡</span><span>💬</span><span>🔄</span><span>⌁</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="sc-label">Community Feed · <span style="color:var(--warn)">Curveball response</span></div>
+            
+            <div class="social-card feed">
+              <div class="sc-head">
+                <div class="sc-avatar"></div>
+                <div>
+                  <div class="sc-name">@KeystoneTransitions</div>
+                  <div class="sc-meta">Century II, downtown Wichita · English</div>
+                </div>
+                <div class="sc-dots">⋯</div>
+              </div>
+              
+              
+              
+              <div class="sc-media media--stat">
+                <div class="sc-media-stat-value"><span class="prov" data-prov="community-snapshot.shelteredAndUnshelteredTotal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless on the 2025 Point-in-Time night">736</span></div>
+                <div class="sc-media-stat-label">People homeless on the 2025 count night</div>
+              </div>
+              
+              
+              <div class="sc-body">
+                🌪️ Red Cross has opened an emergency shelter at Century II for <span class="prov" data-prov="q.e8c7d" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Overnight Tornado — Red Cross Activation (summary) · “Red Cross has activated an emergency shelter at Century II for roughly 60 displaced apartment residents.”">roughly 60</span> displaced apartment residents.
+
+If your landlord declared your apartment unsafe, Keystone navigators can connect you with emergency financial assistance, food help, and replacement ID papers, and stay with you until the handoff is done.
+
+📞 <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span> Kansas lines are busy right now. If you can't get through, walk in at Center of Hope or ask a Red Cross volunteer for a Keystone card. Ayuda en español disponible.
+                <div class="sc-tags">#KeystoneTransitions #ICTStorm #WichitaStrong #ICT</div>
+              </div>
+              <div class="sc-actions" data-cov-skip>
+                <span>♡</span><span>💬</span><span>🔄</span><span>⌁</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="sc-label">Photo-Sharing Platform</div>
+            
+            <div class="social-card photo">
+              <div class="sc-head">
+                <div class="sc-avatar"></div>
+                <div>
+                  <div class="sc-name">@KeystoneTransitions</div>
+                  <div class="sc-meta">CrossRoads Drop-In Center, north-central Wichita · English</div>
+                </div>
+                <div class="sc-dots">⋯</div>
+              </div>
+              
+              
+              
+              <div class="sc-media media--hero">
+                <div class="sc-media-text">
+                  <strong>No ID? No problem. We start with your birth certificate.</strong>
+                  <span>Warm, candid photo inside the CrossRoads Drop-In Center: a young woman in a hoodie sits at a table with a peer ambassador who points to a simple checklist titled 'Birth certificate → Social Security card → State ID.' Bold white overlay text across the top reads the headline. The @KeystoneTransitions handle sits in the bottom corner.</span>
+                </div>
+              </div>
+              
+              
+              
+              <div class="sc-body">
+                🪪 Aged out of foster care and starting from zero papers? You're not alone, and you're not stuck.
+
+In Kansas, the fastest path from no documents to a state ID takes <span class="prov" data-prov="state_id_days" data-kind="DERIVED" title="DERIVED — computed by Python from the data · fewest days to a Kansas state ID from no documents">31</span> days, and it starts with a birth certificate (Kansas vital records charges <span class="prov" data-prov="q.4bc9a" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Certified Birth Certificate (doc notes) · “Kansas vital records charges $15 per copy;”">$15 per copy</span>). Then comes the Social Security card, then the DMV (<span class="prov" data-prov="q.986c6" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Kansas State ID / Driver&#x27;s License (known blockers) · “Requires a birth certificate plus Social Security card plus proof of residency · Residency requirement is the core circular barrier for anyone unsheltered · DMV wait 1-3 hours · Fee: $22 for ID, $23 for license”">$22</span> for the ID).
+
+🤝 Keystone Transitions peer ambassadors at CrossRoads walk every step with you: the forms, the fees, the bus rides, the follow-up texts.
+
+⏰ Heads up: DCF Independent Living benefits stop the day you turn <span class="prov" data-prov="q.cc62b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · DCF Independent Living Program (program notes) · “Benefits stop the day the youth turns 21, regardless of whether housing or income is stable.”">21</span>. Statewide, <span class="prov" data-prov="community-snapshot.fosterHomelessnessAge21" data-kind="MEASURED" title="MEASURED — measured in the data · share of youth from foster care homeless by 21">42%</span> of youth from foster care are homeless by age 21. We want to change that story, starting with your paperwork.
+
+🎓 Once your ID is in hand, education funding of <span class="prov" data-prov="q.0c10d" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · School Enrollment / GED Registration (doc notes) · “ETV covers up to $5,000/year but only with proof of active enrollment, which is the specific thing unstable housing makes hard to sustain.”">up to $5,000/year</span> can open up for school.
+
+📲 DM us or ask CrossRoads youth staff for the Keystone text line.
+                <div class="sc-tags">#KeystoneTransitions #AgingOut #WichitaYouth #FosterCareAlumni #ICT</div>
+              </div>
+              <div class="sc-actions" data-cov-skip>
+                <span>♡</span><span>💬</span><span>🔄</span><span>⌁</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="sc-label">Microblog Platform</div>
+            
+            <div class="social-card micro">
+              <div class="sc-head">
+                <div class="sc-avatar"></div>
+                <div>
+                  <div class="sc-name">@KeystoneTransitions</div>
+                  <div class="sc-meta">South Wichita · Bilingual EN/ES</div>
+                </div>
+                <div class="sc-dots">⋯</div>
+              </div>
+              
+              
+              
+              
+              <div class="sc-body">
+                📞 <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span> Kansas is overloaded after the storm. If you can't get through, walk in at Center of Hope while Open Door is closed, or ask an H.O.T. outreach worker. When you reach <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span>, ask for Keystone Transitions: you get <span class="prov" data-prov="q.847f2" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the brief&#x27;s own words · the brief · “I need one clear contact, reduced risk, and confidence that the support won&#x27;t disappear.&quot;”">one</span> clear contact who stays with your family. 🏠
+
+📞 <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span> Kansas está saturado después de la tormenta. Si no puede comunicarse, visite Center of Hope mientras Open Door está cerrado, o pregunte a un trabajador de H.O.T. Cuando hable con el <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span>, pida Keystone Transitions: tendrá <span class="prov" data-prov="q.847f2" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the brief&#x27;s own words · the brief · “I need one clear contact, reduced risk, and confidence that the support won&#x27;t disappear.&quot;”">one</span> persona de contacto que acompaña a su familia. 🏠
+                <div class="sc-tags">#KeystoneTransitions #WichitaFamilies #AyudaEnEspañol #ICT</div>
+              </div>
+              <div class="sc-actions" data-cov-skip>
+                <span>♡</span><span>💬</span><span>🔄</span><span>⌁</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-screen-inner">
+            <div class="sc-label">Community Feed</div>
+            
+            <div class="social-card feed">
+              <div class="sc-head">
+                <div class="sc-avatar"></div>
+                <div>
+                  <div class="sc-name">@KeystoneTransitions</div>
+                  <div class="sc-meta">Center of Hope, downtown Wichita · English</div>
+                </div>
+                <div class="sc-dots">⋯</div>
+              </div>
+              
+              
+              
+              <div class="sc-media media--stat">
+                <div class="sc-media-stat-value"><span class="prov" data-prov="community-snapshot.shelteredAndUnshelteredTotal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless on the 2025 Point-in-Time night">736</span></div>
+                <div class="sc-media-stat-label">People homeless on the 2025 count night</div>
+              </div>
+              
+              
+              <div class="sc-body">
+                🌟 PARTNER SPOTLIGHT: Center of Hope and Wichita's H.O.T. street outreach team
+
+Storm damage closed Open Door's daytime hub for <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> hours, taking <span class="prov" data-prov="q.e33ce" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “The highest-volume walk-in intake in the system (80-120 contacts/day) is offline during the exact window the curveball surge is hitting.”">80-120</span> walk-in contacts a day offline. Center of Hope stepped in at reduced hours, and H.O.T. outreach workers now carry Keystone wallet cards that point there.
+
+For a veteran sleeping outside downtown, tonight is tighter too: the facility records show <span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span> emergency-shelter beds free, while the status alert counts <span class="prov" data-prov="status001-reachable" data-kind="MEASURED" title="MEASURED — measured in the data · reachable emergency beds, by alert Effective Bed Availability Under 20%">17</span> reachable; the two sources disagree, so we plan for the lower figure. <a href="#sd-note-1" id="sd-ref-1-6" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-6" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a> Sobriety screening at the men's shelter still filters out <span class="prov" data-prov="q.1f31c" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Union Rescue Mission (operator notes) · “Intake gate includes breathalyzer screening at the door and chapel attendance expected during stay — in practice this filters out roughly a third of would-be intakes with active substance use.”">roughly a third</span> of would-be intakes.
+
+With VA and VASH partners we still line up the coordinated-entry referral that permanent housing requires, so the <span class="prov" data-prov="q.b44dd" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · HumanKind Villas (screening barriers) · “Waitlist runs 8-12 weeks · Coordinated-entry referral required · VI-SPDAT vulnerability score threshold applied”">8-12</span>-week waitlist clock starts sooner. 🇺🇸 VASH placed <span class="prov" data-prov="community-snapshot.vashPlacementsAnnual" data-kind="MEASURED" title="MEASURED — measured in the data · VASH placements of veterans in a year">52</span> veterans in a year.
+
+Thank you, Center of Hope and H.O.T. See you soon, Open Door. 💙
+                <div class="sc-tags">#KeystoneTransitions #VeteransHousing #CenterOfHope #EndHomelessnessICT</div>
+              </div>
+              <div class="sc-actions" data-cov-skip>
+                <span>♡</span><span>💬</span><span>🔄</span><span>⌁</span>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Bilingual Community Flyer -->
+  <section id="print-flyer" data-sec="flyer" data-req="bilingual-pathway-messaging brand-system">
+    <h3 style="font-size:16px;font-weight:700;margin:0 0 12px">📋 Bilingual Community Flyer</h3>
+    <div class="flyer-section">
+      <div class="flyer-header">
+        <div class="flyer-brand">Keystone Transitions</div>
+        <div class="flyer-tagline">Connecting people in housing crisis to a clear, caring way home.</div>
+      </div>
+      <div class="flyer-cta">
+        <h3>Not sure which door is open? Start here.</h3>
+        <p>Free help for Wichita families, youth, veterans, and storm-displaced residents, in English and Spanish.</p>
+        <h3 style="margin-top:10px;color:#555" lang="es">¿No sabe qué puerta está abierta? Empiece aquí.</h3>
+        <p style="color:#666" lang="es">Ayuda gratis para familias, jóvenes, veteranos y personas desplazadas por la tormenta en Wichita, en inglés y en español.</p>
+      </div>
+      <div class="flyer-cols">
+        <div class="flyer-col" lang="en">
+          <h4>English</h4>
+          <p>Keystone Transitions gives you one person who knows the whole system. We connect you to shelter, food help, ID papers, and housing, and we stay with you until the handoff is done.</p>
+          
+          <ul><li>Open Door is closed for storm repairs: walk in at Center of Hope (reduced hours) until it reopens</li><li>211 Kansas lines are busy: if you can't get through, walk in or ask an H.O.T. outreach worker</li><li>Foster youth whose placement fell through: text the Keystone line for a safe place</li><li>Help getting a birth certificate, Social Security card, and state ID</li><li>Homeless households can get food assistance in <span class="prov" data-prov="q.f7827" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · SNAP (Food Assistance) Enrollment (doc notes) · “Expedited 7-day processing exists for homeless applicants and is consistently underused because front-line intake staff do not flag eligibility.”">7</span> days. We make sure you're flagged</li><li>Spanish-speaking staff and materials</li></ul>
+          
+        </div>
+        <div class="flyer-col" lang="es">
+          <h4>Español</h4>
+          <p>Keystone Transitions le da una persona que conoce todo el sistema. Le conectamos con albergue, ayuda con comida, documentos de identidad y vivienda, y le acompañamos hasta completar cada paso.</p>
+          
+          <ul><li>Open Door está cerrado por reparaciones: visite Center of Hope (horario reducido) hasta que reabra</li><li>Las líneas de 211 Kansas están ocupadas: si no puede comunicarse, venga en persona o pregunte a un trabajador de H.O.T.</li><li>Jóvenes de crianza temporal cuya colocación se cayó: escriban a la línea de Keystone para un lugar seguro</li><li>Ayuda para obtener acta de nacimiento, tarjeta de Seguro Social e identificación estatal</li><li>Las familias sin hogar pueden recibir ayuda con comida en <span class="prov" data-prov="q.f7827" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · SNAP (Food Assistance) Enrollment (doc notes) · “Expedited 7-day processing exists for homeless applicants and is consistently underused because front-line intake staff do not flag eligibility.”">7</span> días. Nos aseguramos de que le marquen como elegible</li><li>Personal y materiales en español</li></ul>
+          
+        </div>
+      </div>
+      <div class="flyer-footer">
+        <div class="contact">
+          <strong>Call 211 Kansas and say "Keystone Transitions." Or walk in at Center of Hope today.</strong><br/>
+          <strong lang="es">Llame al 211 Kansas y diga "Keystone Transitions." O visite Center of Hope hoy.</strong><br/>
+          Phone: <span class="nf" data-num-exempt="declared by the writer: a phone or service number" title="Not a figure — declared by the writer: a phone or service number">211</span> Kansas (ask for Keystone Transitions) · Walk-in: Center of Hope while Open Door is closed, then Open Door day center, downtown Wichita · Instagram: @KeystoneTransitions
+        </div>
+        
+        <div class="flyer-qr"><svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h45v45h-45z"/><path class="qrline" stroke="#1a1a2e" d="M4 4.5h7m5 0h1m3 0h3m1 0h1m1 0h2m2 0h2m2 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h2m3 0h2m2 0h1m4 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m2 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m5 0h1m1 0h4m1 0h1m1 0h7m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m1 0h1m5 0h1m1 0h7m1 0h2m-29 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-35 1h2m2 0h1m1 0h1m4 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h2m4 0h4m3 0h2m7 0h4m1 0h2m-36 1h1m1 0h1m4 0h3m1 0h3m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m4 0h1m-36 1h3m2 0h2m7 0h2m1 0h1m2 0h2m1 0h3m1 0h4m2 0h1m1 0h2m-37 1h1m2 0h3m4 0h1m3 0h1m1 0h1m1 0h1m1 0h2m6 0h1m1 0h1m-31 1h1m1 0h5m5 0h3m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h3m-33 1h1m2 0h3m1 0h2m3 0h1m2 0h9m4 0h1m-33 1h4m1 0h3m2 0h2m2 0h2m5 0h1m2 0h2m3 0h2m2 0h1m1 0h1m-36 1h1m4 0h1m2 0h3m1 0h2m1 0h1m4 0h2m2 0h2m1 0h4m2 0h1m2 0h1m-36 1h2m3 0h2m1 0h1m1 0h3m4 0h1m2 0h2m1 0h1m4 0h3m1 0h1m1 0h2m-33 1h1m6 0h1m1 0h3m1 0h9m1 0h3m1 0h1m3 0h1m-35 1h6m2 0h2m1 0h1m4 0h3m1 0h1m3 0h1m2 0h3m-31 1h3m2 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h2m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h1m1 0h1m10 0h1m1 0h1m2 0h3m-37 1h2m1 0h2m3 0h1m3 0h1m1 0h2m1 0h5m1 0h1m1 0h4m3 0h1m2 0h1m-35 1h2m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h4m2 0h1m1 0h2m-35 1h2m1 0h1m2 0h3m2 0h1m1 0h2m1 0h1m5 0h3m1 0h1m1 0h1m3 0h3m-37 1h1m2 0h4m2 0h1m1 0h1m3 0h3m4 0h1m7 0h1m2 0h1m1 0h2m-36 1h3m4 0h1m1 0h1m2 0h2m1 0h2m1 0h3m1 0h4m2 0h3m3 0h1m-36 1h1m4 0h7m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h6m1 0h1m-28 1h3m2 0h2m1 0h1m3 0h1m3 0h2m1 0h2m3 0h2m2 0h1m-37 1h7m2 0h2m1 0h3m1 0h2m2 0h1m1 0h1m2 0h4m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m3 0h1m2 0h1m1 0h1m4 0h6m1 0h2m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h5m4 0h3m3 0h2m1 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h2m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h4m1 0h2m3 0h1m2 0h1m2 0h2m1 0h1m4 0h5m-37 1h1m5 0h1m3 0h2m1 0h3m1 0h5m2 0h2m2 0h1m2 0h2m2 0h1m-36 1h7m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m2 0h2m1 0h4m2 0h1m1 0h2"/></g></svg>
+</div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Pitch One-Pager -->
+  <section id="sec-pitch" data-sec="pitch">
+    <h3 style="font-size:16px;font-weight:700;margin:0 0 12px">🤝 Partner Recruitment Pitch</h3>
+    <div class="pitch glass">
+      <div class="pitch-grid">
+        <div class="pitch-narrative">
+          <h3>Help Wichita reroute every door through the storm, and fill your units with tenants who have backup.</h3>
+          <p>An overnight storm displaced <span class="prov" data-prov="q.e8c7d" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Overnight Tornado — Red Cross Activation (summary) · “Red Cross has activated an emergency shelter at Century II for roughly 60 displaced apartment residents.”">roughly 60</span> apartment residents, and Wichita's system is in emergency mode. The facility records show <span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span> emergency-shelter beds free, while the status alert counts <span class="prov" data-prov="status001-reachable" data-kind="MEASURED" title="MEASURED — measured in the data · reachable emergency beds, by alert Effective Bed Availability Under 20%">17</span> of <span class="prov" data-prov="status001-total" data-kind="MEASURED" title="MEASURED — measured in the data · emergency shelter beds, by alert Effective Bed Availability Under 20%">87</span> reachable; the two sources disagree. <a href="#sd-note-1" id="sd-ref-1-7" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-7" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a> Open Door, the highest-volume walk-in hub at <span class="prov" data-prov="q.e33ce" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “The highest-volume walk-in intake in the system (80-120 contacts/day) is offline during the exact window the curveball surge is hitting.”">80-120</span> contacts a day, is closed for <span class="prov" data-prov="q.df8d8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “Storm damage forced United Methodist Open Door to close its daytime hub for 48-72 hours.”">48-72</span> hours, and 211 Kansas is overloaded. CrossRoads has <span class="prov" data-prov="q.a3f1b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “CrossRoads at Youthville is down to 1 of 12 beds available after accepting 3 youth displaced by the overnight storm.”">1 of 12</span> youth beds open and BRIDGES has none, with <span class="prov" data-prov="dcf-youth-disrupted" data-kind="MEASURED" title="MEASURED — measured in the data · foster youth DCF expects to need shelter within 72 hours">4</span> DCF-flagged foster youth expected within <span class="prov" data-prov="q.64fcc" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “DCF reports 4 transition-age foster youth whose planned placements were disrupted by the same weather event and who are expected to present for shelter within 72 hours.”">72</span> hours. Even before the storm, <span class="prov" data-prov="q.08402" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · 211 Kansas / United Way (operator notes) · “Roughly every third caller ends up in a loop because downstream beds or case managers are unavailable and there is no way to hold a live warm-handoff across agencies after hours.”">roughly every third</span> caller to 211 ended up in a loop, and permanent housing waitlists ran <span class="prov" data-prov="q.b44dd" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · HumanKind Villas (screening barriers) · “Waitlist runs 8-12 weeks · Coordinated-entry referral required · VI-SPDAT vulnerability score threshold applied”">8-12</span> weeks.</p>
+          <p>Keystone Transitions runs a <span class="prov" data-prov="pilot_days" data-kind="MEASURED" title="MEASURED — measured in the data · the pilot&#x27;s length">90</span>-day pilot with <span class="prov prov-m" data-prov="staff_count" data-kind="MODELED" title="MODELED — an assumption · staff in the plan">2.5</span> staff who act as named navigators across 211 Kansas, Center of Hope, Open Door once it reopens, CrossRoads, DCF Independent Living, H.O.T. outreach, and VA/VASH. During the surge, navigators reroute walk-ins, put DCF-flagged youth first in line without closing the door to families and veterans, and send partners a daily free-bed bulletin. Every landlord partner gets <span class="prov prov-m" data-prov="model.e0f1b3" data-kind="MODELED" title="MODELED — an assumption · named Keystone contact per landlord partner">1</span> named contact who answers when issues come up.</p>
+          <h4 style="font-size:14px;margin:12px 0 8px">Partnership Benefits</h4>
+          <ul class="pitch-benefits">
+            <li>A single named Keystone contact for your property, reachable when a tenant issue arises</li><li>Storm-displaced households get a navigator alongside emergency financial assistance, so they reach your units ready to sign</li><li>Referred tenants arrive with identity documents and benefits already in process</li><li>Warm handoffs replace cold referrals, easing the load on overloaded intake lines</li><li>Bilingual EN/ES outreach materials for your lobby, school, or laundromat</li><li>A daily free-bed bulletin during emergency mode so you know what's open before you refer</li><li>Wichita's permanent placements hold: <span class="prov" data-prov="community-snapshot.permanentRetention2yr" data-kind="MEASURED" title="MEASURED — measured in the data · share still housed two years after placement">80%</span> of people placed were still housed at the retention measure's horizon</li>
+          </ul>
+          <div class="pitch-cta" data-cov-skip>
+            <a href="https://ctrl-alt-defeat-arch.netlify.app" target="_blank">🔍 Explore the Interactive Tool →</a>
+          </div>
+          <div class="pitch-cta" data-cov-skip style="margin-top:8px">
+            <a href="https://ctrl-alt-defeat.netlify.app#financials" target="_blank">📊 See the Full Business Case →</a>
+          </div>
+        </div>
+        <div class="pitch-stats">
+          
+          <div class="pitch-stat">
+            <div class="num"><span class="prov" data-prov="community-snapshot.shelteredAndUnshelteredTotal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless on the 2025 Point-in-Time night">736</span></div>
+            <div class="label">people homeless in Wichita on the 2025 Point-in-Time night</div>
+          </div>
+          
+          <div class="pitch-stat">
+            <div class="num"><span class="prov" data-prov="es_free_beds" data-kind="DERIVED" title="DERIVED — computed by Python from the data · free beds now in the four emergency-type shelters">8</span> <a href="#sd-note-1" id="sd-ref-1-8" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 1]</a> <a href="#sd-note-2" id="sd-ref-2-8" role="doc-noteref" class="sd-ref" data-num-exempt="marker">[note 2]</a></div>
+            <div class="label">emergency-shelter beds free now, by the facility records</div>
+          </div>
+          
+          <div class="pitch-stat">
+            <div class="num"><span class="prov" data-prov="dcf-youth-disrupted" data-kind="MEASURED" title="MEASURED — measured in the data · foster youth DCF expects to need shelter within 72 hours">4</span></div>
+            <div class="label">transition-age foster youth DCF expects to need shelter</div>
+          </div>
+          
+          <div class="pitch-stat">
+            <div class="num"><span class="prov" data-prov="q.e33ce" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: Open Door Closed for Emergency Roof Repair (summary) · “The highest-volume walk-in intake in the system (80-120 contacts/day) is offline during the exact window the curveball surge is hitting.”">80-120</span></div>
+            <div class="label">daily walk-in contacts offline while Open Door is closed</div>
+          </div>
+          
+          <div class="pitch-stat">
+            <div class="num"><span class="prov" data-prov="community-snapshot.avgDaysToHousing" data-kind="MEASURED" title="MEASURED — measured in the data · average days to housing in Wichita">45</span> vs. <span class="prov" data-prov="community-snapshot.nationalDaysToHousing" data-kind="MEASURED" title="MEASURED — measured in the data · average days to housing nationally">176</span></div>
+            <div class="label">average days to housing: Wichita vs. national</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CAMPAIGN KPIs ═══ -->
+  <section id="sec-kpis" data-sec="kpis">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">05</span> &middot; Success Metrics</div>
+    <div class="sec-title" data-cov-skip>Campaign KPI Targets (Year 1)</div>
+    <div class="kpis">
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:0ms">
+        <div class="emoji">🚪</div>
+        <div class="target"><span class="prov prov-m" data-prov="beneficiaries_y1" data-kind="MODELED" title="MODELED — an assumption · people served in Year 1">300</span></div>
+        <div class="metric">People connected to a next step through the pathway</div>
+        <div class="timeframe">Year 1</div>
+        
+      </div>
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:80ms">
+        <div class="emoji">🤝</div>
+        <div class="target"><span class="prov prov-m" data-prov="model.65379a" data-kind="MODELED" title="MODELED — an assumption · share of front-door contacts with a warm handoff">75%</span></div>
+        <div class="metric">Front-door contacts that get a live warm handoff</div>
+        <div class="timeframe">By end of pilot</div>
+        
+      </div>
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:160ms">
+        <div class="emoji">🪪</div>
+        <div class="target"><span class="prov prov-m" data-prov="model.0681bf" data-kind="MODELED" title="MODELED — an assumption · aging-out youth starting a document plan">60</span></div>
+        <div class="metric">Aging-out youth who start an ID, KanCare, or ETV plan</div>
+        <div class="timeframe">By end of pilot</div>
+        
+      </div>
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:240ms">
+        <div class="emoji">🏠</div>
+        <div class="target"><span class="prov prov-m" data-prov="model.0f1b3d" data-kind="MODELED" title="MODELED — an assumption · new landlords signed on through NEXTenant">15</span></div>
+        <div class="metric">New landlords signed on through NEXTenant</div>
+        <div class="timeframe">By end of pilot</div>
+        
+      </div>
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:320ms">
+        <div class="emoji">🗣️</div>
+        <div class="target"><span class="prov prov-m" data-prov="model.785321" data-kind="MODELED" title="MODELED — an assumption · share of pathway contacts served in Spanish">20%</span></div>
+        <div class="metric">Pathway contacts served in Spanish</div>
+        <div class="timeframe">By end of pilot</div>
+        
+      </div>
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:400ms">
+        <div class="emoji">🔑</div>
+        <div class="target"><span class="prov" data-prov="community-snapshot.permanentRetention2yr" data-kind="MEASURED" title="MEASURED — measured in the data · share still housed two years after placement">80%</span></div>
+        <div class="metric">Share of placed people still housed (hold at or above baseline)</div>
+        <div class="timeframe">Ongoing after placement</div>
+        
+      </div>
+      
+      <div class="kpi-card glass" style="animation:fadeSlide .3s ease both;animation-delay:480ms">
+        <div class="emoji">🛏️</div>
+        <div class="target"><span class="prov prov-m" data-prov="model.c076c7" data-kind="MODELED" title="MODELED — an assumption · share of DCF-flagged youth with a safe place within the window">100%</span></div>
+        <div class="metric">DCF-flagged youth with a safe place lined up before they present for shelter</div>
+        <div class="timeframe">Within <span class="prov" data-prov="q.64fcc" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · BREAKING: CrossRoads Near Capacity as DCF Flags Aging-Out Surge (summary) · “DCF reports 4 transition-age foster youth whose planned placements were disrupted by the same weather event and who are expected to present for shelter within 72 hours.”">72</span> hours</div>
+        
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ═══ CAMPAIGN REACH CALCULATOR ═══ -->
+  <section id="sec-calculator" data-sec="calculator" data-sec-items="4" data-req="channel-plan-and-budget">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">06</span> &middot; What-If Scenarios</div>
+    <div class="sec-title" data-cov-skip>Campaign Reach Calculator</div>
+    <div class="calc-panel glass">
+      <div class="calc-head">
+        <h3>📈 Explore Investment Scenarios</h3>
+        <button class="calc-reset" id="calcReset">↺ Reset</button>
+      </div>
+      <p class="calc-note">Budget drives paid digital amplification of community channels</p>
+      <div class="calc-sliders">
+        <div class="calc-slider-group">
+          <label for="calcBudget">Monthly Budget <span class="calc-slider-val" id="calcBudgetVal">$1,000</span></label>
+          <input type="range" id="calcBudget" class="calc-slider" min="500" max="5000" step="100" value="1000"
+                 aria-label="Monthly campaign budget" aria-valuemin="500" aria-valuemax="5000">
+        </div>
+        <div class="calc-slider-group">
+          <label for="calcPartners">Community Partners <span class="calc-slider-val" id="calcPartnerVal">5</span></label>
+          <input type="range" id="calcPartners" class="calc-slider" min="2" max="15" step="1" value="5"
+                 aria-label="Number of community partners" aria-valuemin="2" aria-valuemax="15">
+        </div>
+      </div>
+      <div class="calc-hint" id="calcHint">📊 Drag the sliders to explore scenarios</div>
+      <div class="calc-metrics" aria-live="polite">
+        <div class="calc-metric" id="calcImpCard">
+          <div class="calc-metric-label">Monthly Impressions</div>
+          <div class="calc-metric-value" id="calcImpVal">0</div>
+          <div class="calc-metric-delta" id="calcImpDelta"></div>
+          <div class="calc-metric-sub">across all channels</div>
+        </div>
+        <div class="calc-metric" id="calcQRCard">
+          <div class="calc-metric-label">QR Code Scans</div>
+          <div class="calc-metric-value" id="calcQRVal">0</div>
+          <div class="calc-metric-delta" id="calcQRDelta"></div>
+          <div class="calc-metric-sub">from printed materials</div>
+        </div>
+        <div class="calc-metric" id="calcEnrollCard">
+          <div class="calc-metric-label">New Enrollments</div>
+          <div class="calc-metric-value" id="calcEnrollVal">0</div>
+          <div class="calc-metric-delta" id="calcEnrollDelta"></div>
+          <div class="calc-metric-sub">per month</div>
+        </div>
+        <div class="calc-metric" id="calcCPACard">
+          <div class="calc-metric-label">Cost per Enrollment</div>
+          <div class="calc-metric-value" id="calcCPAVal">$0</div>
+          <div class="calc-metric-delta" id="calcCPADelta"></div>
+          <div class="calc-metric-sub" id="calcCPANote">acquisition cost</div>
+        </div>
+      </div>
+      <details class="calc-methodology">
+        <summary>📊 Model Methodology &amp; Formulas</summary>
+        <div class="calc-methodology-body">
+          <p>A scenario tool: its settings are assumptions you can move, not measured figures. Channel weights from the campaign's plan (the model's); every output is arithmetic in your browser on these settings — no model call.</p>
+          <p><strong>Digital Reach</strong> = base × (budget / $1,000)<sup>0.6</sup> — diminishing returns on ad spend</p>
+          <p><strong>Community Reach</strong> = base × (partners / 5) — linear partner scaling</p>
+          <p><strong>QR Scans</strong> = community × 3% × awareness — the 3% a setting of this tool</p>
+          <p><strong>Enrollments</strong> = digital × 0.03% + community × 0.10% + partners × 1 — split rates reflect higher trust in community channels</p>
+          <p><strong>CPA</strong> = budget / enrollments — not bounded: a result far from the base case shows, labelled</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  
+  
+  <section id="sec-deliverables" data-sec="deliverables" data-sec-items="3" data-req="youth-outreach-kit landlord-trust-campaign anti-stigma-comms" data-user="luis">
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">07</span> &middot; Campaign Deliverables</div>
+    <div class="sec-title" data-cov-skip>The brief's campaign items, delivered</div>
+    <p class="deliv-note" style="font-size:.82rem;font-style:italic;color:var(--muted);margin:0 0 14px">Kept from the first build: the curveball update did not review these deliverables.</p>
+    
+    <article class="deliverable glass" data-deliverable="youth-outreach-kit" style="padding:20px;margin:0 0 18px">
+      
+      <p class="deliv-brief" data-cov-skip style="font-size:.78rem;color:var(--muted);margin:0 0 6px">The brief's item: <span data-verbatim="the brief's own words">Youth-friendly outreach kit</span></p>
+      <h3 style="font-size:17px;margin:0 0 8px" data-asset-field="title">Keystone Papers Kit: ID, KanCare, and School for Youth Leaving Foster Care</h3>
+      <p style="margin:0 0 10px;font-size:.9rem"><strong data-cov-skip>For:</strong> <span data-asset-field="audience">Maya and other youth leaving foster care in Wichita who need an ID, health coverage, and a path to school</span>
+        · <strong data-cov-skip>Channel:</strong> <span data-asset-field="channel">Keystone text line and Instagram run with CrossRoads youth staff, DCF Independent Living worker check-ins, and peer ambassadors at the drop-in center</span>
+        · <strong data-cov-skip>Owner:</strong> <span data-asset-field="owner">CrossRoads youth staff with Keystone peer ambassadors</span>
+        · <strong data-cov-skip>Cost:</strong> <span data-asset-field="cost"><span class="prov prov-m" data-prov="model.97adde" data-kind="MODELED" title="MODELED — an assumption · youth outreach kit share of the marketing reserve">$30,000</span> of the <span class="prov" data-prov="reserve" data-kind="MEASURED" title="MEASURED — measured in the data · the brief&#x27;s marketing reserve">$100K</span> marketing reserve, covering peer ambassador stipends, short videos, and printed checklists</span></p>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">You asked: how do I get my ID, keep my coverage, and start school? <span style="font-weight:400;color:var(--muted)">(Instagram post and text-line welcome message)</span></h4>
+        <p style="margin:0;white-space:pre-line">Somewhere to sleep this week is step one. Your papers are step two, and you don't have to figure them out alone. Text the Keystone line or DM us, and a CrossRoads peer ambassador who has been through the system will reply the same day. We help with three things: your ID, keeping KanCare, and money for school. Ask CrossRoads youth staff or your DCF Independent Living worker for the Keystone text line.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">Your ID path, step by step <span style="font-weight:400;color:var(--muted)">(Document checklist card)</span></h4>
+        <p style="margin:0;white-space:pre-line">From zero documents, the fastest path to a Kansas state ID takes <span class="prov" data-prov="state_id_days" data-kind="DERIVED" title="DERIVED — computed by Python from the data · fewest days to a Kansas state ID from no documents">31</span> days. Start now. Step one: your birth certificate. Kansas vital records charges <span class="prov" data-prov="q.4bc9a" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Certified Birth Certificate (doc notes) · “Kansas vital records charges $15 per copy;”">$15 per copy</span>. You need to know the county and state where you were born. If your foster-care records show a different name or birth date, tell us, because that can block the request and we will help fix it. Step two: your Social Security card. You need your birth certificate first. Offices are open weekdays only, so plan your bus trip. Step three: your state ID at the DMV. The fee is <span class="prov" data-prov="q.986c6" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Kansas State ID / Driver&#x27;s License (known blockers) · “Requires a birth certificate plus Social Security card plus proof of residency · Residency requirement is the core circular barrier for anyone unsheltered · DMV wait 1-3 hours · Fee: $22 for ID, $23 for license”">$22</span>. You also need proof of where you live, and your peer ambassador will help you work out what counts. Buses run every <span class="prov" data-prov="q.2bfae" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Wichita Transit Bus Pass (doc notes) · “Wichita Transit runs 30-60 minute headways and no Sunday service.”">30-60</span> minutes with no Sunday service, and a monthly pass costs <span class="prov" data-prov="q.c9ad8" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Wichita Transit Bus Pass (known blockers) · “Monthly pass costs $50 which is prohibitive for a zero-income client · Purchase channels limited to the transit center or online · Reduced fare requires a separate application and supporting documentation”">$50</span>. Your ambassador will help you plan rides and ask about reduced fare.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">Keep your health coverage <span style="font-weight:400;color:var(--muted)">(Message card)</span></h4>
+        <p style="margin:0;white-space:pre-line">The KanCare extension for youth who aged out has a <span class="prov" data-prov="transition-programs.prog-003.transitionDropoutRate" data-kind="MEASURED" title="MEASURED — measured in the data · transition dropout rate — Aged-Out Medical (KanCare Extension)">42%</span> dropout rate. You can stay covered. Watch out for one thing: any change of address can drop you automatically, and then you have to apply again. Every time you move, text the Keystone line first. Your peer ambassador will help you update your address and keep your coverage active.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">School money and the age-21 deadline <span style="font-weight:400;color:var(--muted)">(Message card)</span></h4>
+        <p style="margin:0;white-space:pre-line">Once your ID is in hand, education funding of <span class="prov" data-prov="q.0c10d" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · School Enrollment / GED Registration (doc notes) · “ETV covers up to $5,000/year but only with proof of active enrollment, which is the specific thing unstable housing makes hard to sustain.”">up to $5,000/year</span> can help pay for tuition, books, and school costs. You need proof that you are actively enrolled, and we will help you keep that paperwork current. Heads up: DCF Independent Living benefits stop the day you turn <span class="prov" data-prov="q.cc62b" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · DCF Independent Living Program (program notes) · “Benefits stop the day the youth turns 21, regardless of whether housing or income is stable.”">21</span>, even if your housing or income is not stable yet. Statewide, <span class="prov" data-prov="community-snapshot.fosterHomelessnessAge21" data-kind="MEASURED" title="MEASURED — measured in the data · share of youth from foster care homeless by 21">42%</span> of youth from foster care are homeless by age 21. Start your plan now so you get the help while you still qualify.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">First reply on the text line <span style="font-weight:400;color:var(--muted)">(Peer ambassador text script)</span></h4>
+        <p style="margin:0;white-space:pre-line">Hey, thanks for reaching out. I'm a Keystone peer ambassador at CrossRoads. No judgment, and no wrong questions. Which of these do you want to start with today: your ID, keeping KanCare, or money for school? If you don't have any papers yet, that's okay. We start with your birth certificate, and I'll walk every step with you, including the forms, the fees, and the bus rides. I'll text you to check in until it's done.</p>
+      </div>
+      
+      <p style="margin:10px 0 0;font-size:.9rem"><strong data-cov-skip>How it is measured:</strong> <span data-asset-field="measure">Youth who start a document plan (target <span class="prov prov-m" data-prov="model.280e11" data-kind="MODELED" title="MODELED — an assumption · youth who start an ID, KanCare, or ETV plan by end of pilot">60</span>), youth reached (target <span class="prov prov-m" data-prov="model.441e43" data-kind="MODELED" title="MODELED — an assumption · youth reached by the kit">400</span>), and same-day reply rate on the text line</span></p>
+    </article>
+    
+    <article class="deliverable glass" data-deliverable="landlord-trust-campaign" style="padding:20px;margin:0 0 18px">
+      
+      <p class="deliv-brief" data-cov-skip style="font-size:.78rem;color:var(--muted);margin:0 0 6px">The brief's item: <span data-verbatim="the brief's own words">Landlord trust campaign</span></p>
+      <h3 style="font-size:17px;margin:0 0 8px" data-asset-field="title">NEXTenant: Rent With Backup</h3>
+      <p style="margin:0 0 10px;font-size:.9rem"><strong data-cov-skip>For:</strong> <span data-asset-field="audience">Luis and other private landlords and property managers in Wichita</span>
+        · <strong data-cov-skip>Channel:</strong> <span data-asset-field="channel">NEXTenant landlord breakfast briefings, landlord one-pager, and risk-backstop fact sheet delivered by email and in person</span>
+        · <strong data-cov-skip>Owner:</strong> <span data-asset-field="owner">Keystone Transitions landlord liaison with NEXTenant</span>
+        · <strong data-cov-skip>Cost:</strong> <span data-asset-field="cost"><span class="prov prov-m" data-prov="model.890084" data-kind="MODELED" title="MODELED — an assumption · landlord trust campaign share of the marketing reserve">$25,000</span> of the <span class="prov" data-prov="reserve" data-kind="MEASURED" title="MEASURED — measured in the data · the brief&#x27;s marketing reserve">$100K</span> marketing reserve, covering breakfast briefings, printed one-pagers, and liaison outreach time</span></p>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">You asked for three things. Here's how we deliver. <span style="font-weight:400;color:var(--muted)">(Landlord one-page sheet)</span></h4>
+        <p style="margin:0;white-space:pre-line">You told us you're not against renting to someone in transition. You need one clear contact, less risk, and confidence that the support won't disappear. One clear contact: every NEXTenant property gets <span class="prov prov-m" data-prov="model.86fc6d" data-kind="MODELED" title="MODELED — an assumption · named Keystone contact per property">1</span> named Keystone contact who answers when a tenant issue comes up. No phone trees, no loops. Less risk: tenants we refer arrive with identity documents and benefits already in process, and our team keeps working with them after move-in. Support that stays: Keystone is a city-backed pilot, and our case managers stay with each tenant after the lease is signed. The track record: <span class="prov" data-prov="community-snapshot.permanentRetention2yr" data-kind="MEASURED" title="MEASURED — measured in the data · share still housed two years after placement">80%</span> of people placed in permanent housing in Wichita were still housed at the retention measure's horizon.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">What happens when something goes wrong <span style="font-weight:400;color:var(--muted)">(Risk-backstop fact sheet)</span></h4>
+        <p style="margin:0;white-space:pre-line">If rent is late: call your named Keystone contact. We check in with the tenant, look at benefits and income, and work with you on a plan before it becomes an eviction. If there's a property or neighbor issue: your contact responds and follows up, and the tenant's case manager is part of the fix. If the tenant's income changes: we know that most Wichita landlords use a <span class="prov" data-prov="q.10f55" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Employment Verification Letter (doc notes) · “Most private Wichita landlords use a 3x-rent income rule.”">3x</span> rent income rule, and that entry jobs pay <span class="prov" data-prov="q.43a8c" data-kind="MEASURED" title="QUOTED — the organizers&#x27; own words, found by Python where the writer said · in the record&#x27;s own words · Employment Verification Letter (doc notes) · “Kansas minimum wage is $7.25/hr and typical entry-level positions run $12-15/hr.”">$12-15/hr</span>. We help tenants keep benefits current and keep employment verification up to date so you're not left guessing. If you can't reach anyone: you will always have a named person to call, and we will tell you if that person changes.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">Join a NEXTenant landlord breakfast <span style="font-weight:400;color:var(--muted)">(Breakfast briefing invitation)</span></h4>
+        <p style="margin:0;white-space:pre-line">Wichita housed people in an average of <span class="prov" data-prov="community-snapshot.avgDaysToHousing" data-kind="MEASURED" title="MEASURED — measured in the data · average days to housing in Wichita">45</span> days, compared with <span class="prov" data-prov="community-snapshot.nationalDaysToHousing" data-kind="MEASURED" title="MEASURED — measured in the data · average days to housing nationally">176</span> nationally. Landlords like you are a big reason why. Join us for breakfast to hear how Keystone Transitions supports tenants and owners after move-in, meet your named contact, and ask the hard questions. Come with your vacancies, your concerns, and your screening rules. We'll walk through each one with you.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">What the liaison says at the table <span style="font-weight:400;color:var(--muted)">(Briefing talking points script)</span></h4>
+        <p style="margin:0;white-space:pre-line">Thank you for coming. We know your screening rules exist for a reason, and we're not asking you to drop them. We're asking you to rent with backup. Here's what that means. You get one named contact for your property. Every tenant we refer has a case manager and their documents and benefits in process. We share what we know about openings so we don't send you cold referrals. And we stay after move-in. Sign the NEXTenant card today, and your contact will call you this week to walk your units with you.</p>
+      </div>
+      
+      <p style="margin:10px 0 0;font-size:.9rem"><strong data-cov-skip>How it is measured:</strong> <span data-asset-field="measure">New landlords signed on (target <span class="prov prov-m" data-prov="model.85923f" data-kind="MODELED" title="MODELED — an assumption · new landlords signed on through NEXTenant by end of pilot">15</span>), landlords reached (target <span class="prov prov-m" data-prov="model.f14981" data-kind="MODELED" title="MODELED — an assumption · landlords reached">120</span>), briefings held (target <span class="prov prov-m" data-prov="model.08ca4a" data-kind="MODELED" title="MODELED — an assumption · breakfast briefings a month">2</span> a month), and placed tenants still housed held at or above the <span class="prov" data-prov="community-snapshot.permanentRetention2yr" data-kind="MEASURED" title="MEASURED — measured in the data · share still housed two years after placement">80%</span> baseline</span></p>
+    </article>
+    
+    <article class="deliverable glass" data-deliverable="anti-stigma-comms" style="padding:20px;margin:0 0 18px">
+      
+      <p class="deliv-brief" data-cov-skip style="font-size:.78rem;color:var(--muted);margin:0 0 6px">The brief's item: <span data-verbatim="the brief's own words">Anti-stigma comms</span></p>
+      <h3 style="font-size:17px;margin:0 0 8px" data-asset-field="title">Wichita Neighbors: Real Stories, Real Doors</h3>
+      <p style="margin:0 0 10px;font-size:.9rem"><strong data-cov-skip>For:</strong> <span data-asset-field="audience">Wichita neighbors, employers, faith communities, and coalition members</span>
+        · <strong data-cov-skip>Channel:</strong> <span data-asset-field="channel">Local radio spots, library displays, and faith partner bulletins</span>
+        · <strong data-cov-skip>Owner:</strong> <span data-asset-field="owner">Keystone Transitions communications lead with coalition faith and library partners</span>
+        · <strong data-cov-skip>Cost:</strong> <span data-asset-field="cost"><span class="prov prov-m" data-prov="model.1d111d" data-kind="MODELED" title="MODELED — an assumption · anti-stigma comms share of the marketing reserve">$20,000</span> of the <span class="prov" data-prov="reserve" data-kind="MEASURED" title="MEASURED — measured in the data · the brief&#x27;s marketing reserve">$100K</span> marketing reserve, covering radio airtime, library display printing, and story production with consent</span></p>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">Every door leads somewhere <span style="font-weight:400;color:var(--muted)">(Radio spot script)</span></h4>
+        <p style="margin:0;white-space:pre-line">Announcer: On one night in 2025, Wichita counted <span class="prov" data-prov="community-snapshot.shelteredAndUnshelteredTotal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless on the 2025 Point-in-Time night">736</span> people experiencing homelessness. They are our neighbors. A young woman who just left foster care and is trying to get her ID so she can start school. A mother working hourly shifts who doesn't know which number to call. A veteran who keeps hearing there are beds somewhere, but none that fit him tonight. Keystone Transitions connects people in housing crisis to a clear, caring way home. Want to help? Employers, landlords, and congregations can learn more through the Keystone Transitions coalition.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">Who is homeless in Wichita? <span style="font-weight:400;color:var(--muted)">(Library display panel)</span></h4>
+        <p style="margin:0;white-space:pre-line">Most people who need help are new to it. In one year, the system served <span class="prov" data-prov="community-snapshot.peopleServedAnnual" data-kind="MEASURED" title="MEASURED — measured in the data · people the system served in FY 2023–24">3,257</span> people, and <span class="prov" data-prov="community-snapshot.newlyHomelessShare" data-kind="MEASURED" title="MEASURED — measured in the data · newly homeless share — community snapshot">69%</span> of them were homeless for the first time. Wichita's rate is <span class="prov" data-prov="community-snapshot.perCapitaRateLocal" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless per 10,000 residents in Wichita">14 per 10,000 residents</span>, compared with <span class="prov" data-prov="community-snapshot.perCapitaRateNational" data-kind="MEASURED" title="MEASURED — measured in the data · people homeless per 10,000 residents nationally">23 per 10,000 residents</span> nationally. Help works here: Wichita housed people in an average of <span class="prov" data-prov="community-snapshot.avgDaysToHousing" data-kind="MEASURED" title="MEASURED — measured in the data · average days to housing in Wichita">45</span> days, compared with <span class="prov" data-prov="community-snapshot.nationalDaysToHousing" data-kind="MEASURED" title="MEASURED — measured in the data · average days to housing nationally">176</span> nationally, and <span class="prov" data-prov="community-snapshot.permanentRetention2yr" data-kind="MEASURED" title="MEASURED — measured in the data · share still housed two years after placement">80%</span> of people placed were still housed at the retention measure's horizon. Youth from foster care face the steepest odds: <span class="prov" data-prov="community-snapshot.fosterHomelessnessAge19" data-kind="MEASURED" title="MEASURED — measured in the data · share of youth from foster care homeless by 19">29%</span> are homeless by age 19.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">Be a door that leads somewhere <span style="font-weight:400;color:var(--muted)">(Faith partner bulletin insert)</span></h4>
+        <p style="margin:0;white-space:pre-line">Our neighbors in housing crisis often hear that help is somewhere else. You can change that. Know where to send people: Open Door for walk-in help, and the Keystone text line through CrossRoads for youth leaving foster care. Welcome a story: invite a Keystone speaker to share a neighbor's journey, told with their permission. Open a door: if your members rent property, invite them to a NEXTenant landlord breakfast. Hire with heart: employers can talk to Keystone about entry jobs for youth who are building their first paycheck.</p>
+      </div>
+      
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">How we tell stories with consent <span style="font-weight:400;color:var(--muted)">(Rule list)</span></h4>
+        <p style="margin:0;white-space:pre-line">Every story is shared only with the person's written consent. The person chooses their own words, whether to use their real name, and whether to show their face. The person reviews the final story before anyone hears it. The person can withdraw their story at any time, and we will take it down. We never share where someone sleeps, their health details, or their case information. We describe people by who they are, not by their crisis.</p>
+      </div>
+      
+      <p style="margin:10px 0 0;font-size:.9rem"><strong data-cov-skip>How it is measured:</strong> <span data-asset-field="measure">Partners who share stories (target <span class="prov prov-m" data-prov="model.0e9ed9" data-kind="MODELED" title="MODELED — an assumption · coalition partners sharing stories by end of pilot">20</span>), residents reached (target <span class="prov prov-m" data-prov="model.1bcfe2" data-kind="MODELED" title="MODELED — an assumption · residents reached">5,000</span>), and stories released (target <span class="prov prov-m" data-prov="model.373b98" data-kind="MODELED" title="MODELED — an assumption · consented story released a week">1</span> a week)</span></p>
+    </article>
+    
+  </section>
+  
+
+  <!-- ═══ CROSS-TRACK LINKS ═══ -->
+  <section id="sec-synergy" data-sec="synergy">
+    <div class="sec-label" data-cov-skip>Full Stack Synergy</div>
+    <div class="sec-title" data-cov-skip>One Venture, Three Artifacts</div>
+    <div class="cross-links">
+      <a class="cross-link glass" href="https://ctrl-alt-defeat.netlify.app" target="_blank">
+        <div class="icon">📊</div>
+        <div><h4>Business Case (Oracle)</h4><p><span class="prov" data-prov="budget" data-kind="MEASURED" title="MEASURED — measured in the data · Contract (the brief)">$500K</span> contract, 3-year plan</p></div>
+      </a>
+      <a class="cross-link glass" href="https://ctrl-alt-defeat-arch.netlify.app" target="_blank">
+        <div class="icon">🔍</div>
+        <div><h4>Resident Tool (Architect)</h4><p>Interactive resource finder built from the same challenge data</p></div>
+      </a>
+      <a class="cross-link glass" href="#" style="border:2px solid var(--accent)">
+        <div class="icon">🎨</div>
+        <div><h4>Launch Campaign (Muse)</h4><p>You are here — outreach strategy + creative assets</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ AI PROCESS ═══ -->
+  <details open id="sec-how-built" data-sec="how-built">
+    <summary>🤖 How This Campaign Was Built — AI Process</summary>
+    <div class="inn">
+      <p id="sec-who-serves" data-sec="who-serves"><strong data-cov-skip>Who this serves:</strong> Keystone Transitions serves youth leaving foster care, families in crisis, unsheltered veterans, and the landlords and case managers who help them find a home.</p>
+      <p>Built by a Python harness that fetches the challenge data and made two structured calls to <strong>Claude</strong> (Anthropic API) in Block 1 and, at the curveball, one update call over that campaign; Python checks each answer against a schema, builds this page and computes the reach calculator.</p>
+      <p><strong><span data-num-exempt="the list's own numbering (a position)">1.</span> Data Ingestion</strong> — 7 challenge API endpoint(s) fetched at run time; a summary goes to the model, trimmed to a fixed length: each endpoint's record count and first three records by one rule for every shape (a list under “data”, “alerts” or another record key, a bare list, an object as one record), with the envelope's own fields such as an alert feed's status.</p>
+      <p><strong><span data-num-exempt="the list's own numbering (a position)">2.</span> Audience Research</strong> — The first call (strategy) drafts the personas, each with the figures it cites, plus the channel plan, the calendar and the KPIs.</p>
+      <p><strong><span data-num-exempt="the list's own numbering (a position)">3.</span> Creative Generation</strong> — The second call writes the bilingual copy (English + Spanish), the social posts and the partner pitch as structured output.</p>
+      <p><strong><span data-num-exempt="the list's own numbering (a position)">4.</span> Channel Strategy</strong> — The prompt asks the model to match each channel to the personas' barriers (for example, digital and community partners rather than print where people lack a car).</p>
+      <p><strong><span data-num-exempt="the list's own numbering (a position)">5.</span> Curveball Adaptation</strong> — One update call at the curveball reviewed Block 1&#39;s campaign item by item, with the announcement and Python&#39;s change list. 29 Block 1 items reviewed: 13 kept, 16 updated. 5 new items added, including 3 crisis posts. 11 notes on what changed. Each change was applied only with a reason that names a real change, crisis-response posts first; everything else is Block 1&#39;s.</p>
+      <p><strong><span data-num-exempt="the list's own numbering (a position)">6.</span> Ask Atlas AI</strong> — Claude answers questions about this campaign from a context file built from it, through a server-side proxy; no key is on the page.</p>
+    </div>
+  </details>
+
+  <!-- ═══ ABOUT ═══ -->
+  <details>
+    <summary>ℹ️ About This Playbook</summary>
+    <div class="inn">
+      <p>7 API endpoints (51 records): community snapshot (1), shelter inventory (10), intake network (8), transition programs (8), stabilization docs (10), rehousing options (10), system status (4). Marketing content generated by Claude (Anthropic API) with Pydantic validation.</p>
+      <p><strong>Ctrl Alt Defeat</strong> · NAIPC Wichita Regional · April 18, 2026</p>
+    </div>
+  </details>
+
+  <section role="doc-endnotes" class="sd-notes" aria-labelledby="sd-notes-h" data-cov-skip data-num-exempt="the notes repeat figures shown above, each with both sources&#39; values"><h2 id="sd-notes-h">Notes on figures whose sources disagree</h2><ol><li id="sd-note-1">Sources disagree: 8 (free beds now in the four emergency-type shelters, fetched in this run, 2026-12-02 20:09 UTC) against 17 (emergency beds available now, by the snapshot, as of 2026-04-18 09:00, UTC-05:00) — no source is named over the other. <a href="#sd-ref-1-1" class="sd-back">Back to the statement</a></li><li id="sd-note-2">Sources disagree: 8 (free beds now in the four emergency-type shelters, fetched in this run, 2026-12-02 20:09 UTC) against 17 (reachable emergency beds, by alert Effective Bed Availability Under 20%, as of 2026-04-18 13:00, UTC-05:00) — no source is named over the other. <a href="#sd-ref-2-1" class="sd-back">Back to the statement</a></li></ol></section>
+  <style>.sd-ref{font-size:inherit;vertical-align:baseline;line-height:inherit;white-space:nowrap;color:inherit;text-decoration:underline dotted}.sd-notes{margin:28px 0 12px;font-size:.92em;line-height:1.55}.sd-notes h2{font-size:1.05em;margin:0 0 8px}.sd-notes ol{margin:0 0 0 1.4em;padding:0}.sd-notes li{margin:4px 0}.sd-notes .sd-back{margin-left:6px;white-space:nowrap;color:inherit}</style>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="integrity-line" data-integrity-line data-num-exempt="the integrity line's own counts">Data integrity: of 443 numbers read on this page, 106 from the data; 1 from the announcement; 45 the writer&#39;s assumption; 100 computed by Python; 3 the program&#39;s own design; 2 a scenario&#39;s starting point; 10 sources disagree; 31 no source found; 145 not a quantity. 1 more could not be read as a number or a name.</div>
+    <div>Ctrl Alt Defeat · Muse Track · NAIPC Wichita Regional · April 18, 2026</div>
+    
+    <div class="qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h45v45h-45z"/><path class="qrline" stroke="#1a1a2e" d="M4 4.5h7m5 0h1m3 0h3m1 0h1m1 0h2m2 0h2m2 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m2 0h2m3 0h2m2 0h1m4 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m2 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m5 0h1m1 0h4m1 0h1m1 0h7m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m1 0h1m5 0h1m1 0h7m1 0h2m-29 1h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-35 1h2m2 0h1m1 0h1m4 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m-35 1h1m1 0h3m1 0h2m4 0h4m3 0h2m7 0h4m1 0h2m-36 1h1m1 0h1m4 0h3m1 0h3m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m4 0h1m-36 1h3m2 0h2m7 0h2m1 0h1m2 0h2m1 0h3m1 0h4m2 0h1m1 0h2m-37 1h1m2 0h3m4 0h1m3 0h1m1 0h1m1 0h1m1 0h2m6 0h1m1 0h1m-31 1h1m1 0h5m5 0h3m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h3m-33 1h1m2 0h3m1 0h2m3 0h1m2 0h9m4 0h1m-33 1h4m1 0h3m2 0h2m2 0h2m5 0h1m2 0h2m3 0h2m2 0h1m1 0h1m-36 1h1m4 0h1m2 0h3m1 0h2m1 0h1m4 0h2m2 0h2m1 0h4m2 0h1m2 0h1m-36 1h2m3 0h2m1 0h1m1 0h3m4 0h1m2 0h2m1 0h1m4 0h3m1 0h1m1 0h2m-33 1h1m6 0h1m1 0h3m1 0h9m1 0h3m1 0h1m3 0h1m-35 1h6m2 0h2m1 0h1m4 0h3m1 0h1m3 0h1m2 0h3m-31 1h3m2 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h2m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m-36 1h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h1m1 0h1m10 0h1m1 0h1m2 0h3m-37 1h2m1 0h2m3 0h1m3 0h1m1 0h2m1 0h5m1 0h1m1 0h4m3 0h1m2 0h1m-35 1h2m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h4m2 0h1m1 0h2m-35 1h2m1 0h1m2 0h3m2 0h1m1 0h2m1 0h1m5 0h3m1 0h1m1 0h1m3 0h3m-37 1h1m2 0h4m2 0h1m1 0h1m3 0h3m4 0h1m7 0h1m2 0h1m1 0h2m-36 1h3m4 0h1m1 0h1m2 0h2m1 0h2m1 0h3m1 0h4m2 0h3m3 0h1m-36 1h1m4 0h7m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h6m1 0h1m-28 1h3m2 0h2m1 0h1m3 0h1m3 0h2m1 0h2m3 0h2m2 0h1m-37 1h7m2 0h2m1 0h3m1 0h2m2 0h1m1 0h1m2 0h4m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m3 0h1m2 0h1m1 0h1m4 0h6m1 0h2m3 0h2m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h5m4 0h3m3 0h2m1 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h2m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h4m1 0h2m3 0h1m2 0h1m2 0h2m1 0h1m4 0h5m-37 1h1m5 0h1m3 0h2m1 0h3m1 0h5m2 0h2m2 0h1m2 0h2m2 0h1m-36 1h7m1 0h1m1 0h2m1 0h1m3 0h1m2 0h2m2 0h2m1 0h4m2 0h1m1 0h2"/></g></svg>
+</div>
+    <div style="font-size:11px;margin-top:4px;color:var(--muted)">Scan to open on mobile</div>
+    
+  </footer>
+
+</div>
+
+
+<!-- Atlas AI Chatbot -->
+<button class="chat-toggle" id="chat-toggle" title="Ask Atlas AI about marketing strategy">💬</button>
+<div class="chat-tip" id="chat-tip">Ask about the campaign, personas, or channels</div>
+<div class="chatbot" id="chatbot" style="display:none">
+  <div class="chat-head" id="chat-head">
+    <h3>💬 Atlas AI</h3>
+    <span style="color:var(--muted);font-size:12px">Powered by Claude · Marketing strategy assistant</span>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="chat-msg ai">I can answer questions about this campaign's strategy, personas, channels, and creative assets. Try: "Which channels reach each persona?" or "Draft a social post for the launch."</div>
+  </div>
+  <div class="chat-msg error" id="chatUnavailable" hidden>Chat is unavailable right now. The quick answers below cover the common questions.</div>
+  <details class="chat-faq" id="chatFaq" style="padding:6px 12px;font-size:12px"><summary style="cursor:pointer;font-weight:600">Quick answers (no AI)</summary><p style="margin:6px 0"><strong>Who is this campaign for?</strong><br>Its personas: Maya, Denise, Robert.</p><p style="margin:6px 0"><strong>Which channels does it use?</strong><br>Youth text line and Instagram with CrossRoads peer ambassadors, 211 and Center of Hope front-door kit (bilingual), H.O.T. street outreach wallet cards, NEXTenant landlord trust campaign, Anti-stigma community voices (local radio, library, faith partners), Provider and case manager toolkit.</p><p style="margin:6px 0"><strong>How is success measured?</strong><br>People connected to a next step through the pathway (<span class="prov prov-m" data-prov="beneficiaries_y1" data-kind="MODELED" title="MODELED — an assumption · people served in Year 1">300</span>, Year 1); Front-door contacts that get a live warm handoff (<span class="prov prov-m" data-prov="model.65379a" data-kind="MODELED" title="MODELED — an assumption · share of front-door contacts with a warm handoff">75%</span>, By end of pilot); Aging-out youth who start an ID, KanCare, or ETV plan (<span class="prov prov-m" data-prov="model.0681bf" data-kind="MODELED" title="MODELED — an assumption · aging-out youth starting a document plan">60</span>, By end of pilot); New landlords signed on through NEXTenant (<span class="prov prov-m" data-prov="model.0f1b3d" data-kind="MODELED" title="MODELED — an assumption · new landlords signed on through NEXTenant">15</span>, By end of pilot).</p><p style="margin:6px 0"><strong>Where is the business case?</strong><br>On the Oracle page; the resource finder is on the Architect page.</p></details>
+  <div class="chat-input">
+    <input id="chat-q" placeholder="Ask about the campaign…" autocomplete="off"/>
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+<script>window.CHAT={"proxy":"https://naipc-chat.swaldrop2.workers.dev","track":"muse","context_id":"f2681e925dfc4a89d92e0e4b6778bb42beb663280abe7831f824662823deb390","tags":{"any": "\\[\\[\\s*(?\u003cw\u003echallenge[\\s_-]*data|estimated?|benchmark|source)\\b(?\u003cc\u003e[^\\[\\]]*)\\]\\]|(?:\\[|\u3010|\uff3b)\\s*(?\u003cwb\u003echallenge[\\s_-]*data|estimated?|benchmark|source)\\b(?\u003ccb\u003e[^\\[\\]\u3010\u3011\uff3b\uff3d]*)(?:\\]|\u3011|\uff3d)", "confidence": "\\b(low|medium|high)\\b(?:\\s*[\u2013\u2014-]\\s*(low|medium|high)\\b)?(?!\\s*[\u2013\u2014-]\\s*\\w)", "hold": 60, "kinds": {"challengedata": "data", "estimated": "estimate"}, "version": 1}};</script>
+
+
+<script>
+/* ═══ Print: auto-scale flyer to fit exactly one letter page ═══ */
+
+</script>
+
+<script>
+/* ═══ Campaign Reach Calculator — slider-driven reach model ═══ */
+var CALC_MODEL = {"base_budget": 1000, "base_partners": 5, "budget_exp": 0.6, "community_base": 5057, "community_enroll_rate": 0.001, "defaults": {"budget": 1000, "partners": 5}, "digital_base": 19943, "digital_enroll_rate": 0.0003, "qr_rate": 0.03, "ranges": {"budget_max": 5000, "budget_min": 500, "budget_step": 100, "partner_max": 15, "partner_min": 2, "partner_step": 1}, "referrals_per_partner": 1};
+if(CALC_MODEL && CALC_MODEL.digital_base){(function(){
+  var M=CALC_MODEL;
+  var sBudget=document.getElementById("calcBudget");
+  var sPartner=document.getElementById("calcPartners");
+  if(!sBudget||!sPartner)return;
+
+  /* Configure sliders from Python-injected ranges */
+  sBudget.min=M.ranges.budget_min;sBudget.max=M.ranges.budget_max;
+  sBudget.step=M.ranges.budget_step;sBudget.value=M.defaults.budget;
+  sPartner.min=M.ranges.partner_min;sPartner.max=M.ranges.partner_max;
+  sPartner.step=M.ranges.partner_step;sPartner.value=M.defaults.partners;
+
+  /* AnimNum — animated number with shared rAF loop + interrupt support
+     (Adapted from Oracle template's proven AnimatedNumber pattern) */
+  var animSet=new Set(),animRaf=null;
+  function animTick(ts){animSet.forEach(function(a){a._frame(ts)});
+    animRaf=animSet.size>0?requestAnimationFrame(animTick):null}
+  function AnimNum(el,opts){
+    opts=opts||{};this.el=el;this.dur=opts.duration||280;
+    this.prefix=opts.prefix||"";this.suffix=opts.suffix||"";
+    this.dec=opts.decimals||0;this.cur=opts.initial||0;
+    this.start=this.cur;this.end=this.cur;this.t0=null;this.active=false;
+    this._render(this.cur)
+  }
+  AnimNum.prototype.set=function(v){
+    if(v===this.end&&!this.active)return;
+    this.start=this.cur;this.end=v;this.t0=null;
+    if(!this.active){this.active=true;animSet.add(this);
+      if(!animRaf)animRaf=requestAnimationFrame(animTick)}
+  };
+  AnimNum.prototype._frame=function(ts){
+    if(!this.t0)this.t0=ts;
+    var p=Math.min((ts-this.t0)/this.dur,1);
+    var e=1-Math.pow(1-p,3); /* ease-out-cubic */
+    this.cur=this.start+(this.end-this.start)*e;
+    this._render(this.cur);
+    if(p>=1){this.cur=this.end;this._render(this.end);
+      this.active=false;animSet.delete(this)}
+  };
+  AnimNum.prototype._render=function(v){
+    var a=Math.abs(v).toFixed(this.dec);
+    var parts=a.split(".");
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+    this.el.textContent=this.prefix+(v<0?"-":"")+parts.join(".")+this.suffix
+  };
+
+  
+  function computeReach(budget,partners){
+    var dReach=M.digital_base*Math.pow(budget/M.base_budget,M.budget_exp);
+    var cReach=M.community_base*(partners/M.base_partners);
+    var imp=Math.round(dReach+cReach);
+    /* Awareness: digital ads amplify offline actions (a setting of this tool).
+       Floor at 1.0: below-baseline spend removes boost, doesn't penalize organic reach. */
+    var awareness=Math.max(1.0,1+0.3*(budget/M.base_budget-1));
+    var qr=Math.round(cReach*M.qr_rate*awareness);
+    /* Split conversion: community impressions convert 3.3× better than digital (trusted context) */
+    var enroll=Math.round(dReach*M.digital_enroll_rate+cReach*M.community_enroll_rate+partners*M.referrals_per_partner);
+    enroll=Math.max(enroll,1);
+    var cpa=budget/enroll;
+    return {imp:imp,qr:qr,enroll:enroll,cpa:Math.round(cpa)}
+  }
+
+  /* Initialize animated numbers with base-case values */
+  var initR=computeReach(M.defaults.budget,M.defaults.partners);
+  var baseR=initR; /* Store baseline for delta calculations */
+  var animImp=new AnimNum(document.getElementById("calcImpVal"),{initial:initR.imp});
+  var animQR=new AnimNum(document.getElementById("calcQRVal"),{initial:initR.qr});
+  var animEnroll=new AnimNum(document.getElementById("calcEnrollVal"),{initial:initR.enroll});
+  var animCPA=new AnimNum(document.getElementById("calcCPAVal"),{prefix:"$",initial:initR.cpa});
+  var calcHint=document.getElementById("calcHint");
+
+  /* Delta display helper: shows "▲ +34% vs base" or "▼ -18% vs base" */
+  function showDelta(elId,current,baseline,invert){
+    var el=document.getElementById(elId);
+    if(!el||current===baseline){el.textContent="";el.className="calc-metric-delta";return}
+    var pct=Math.round((current-baseline)/Math.max(baseline,1)*100);
+    var arrow=pct>0?"▲":"▼";var sign=pct>0?"+":"";
+    /* For CPA, lower is better: invert the color logic */
+    var cls=invert?(pct<0?"delta-up":"delta-down"):(pct>0?"delta-up":"delta-down");
+    if(pct===0)cls="delta-neutral";
+    el.textContent=arrow+" "+sign+pct+"% vs base";
+    el.className="calc-metric-delta "+cls
+  }
+
+  /* Slider fill gradient — accent color fills from left to thumb position */
+  function updateFill(slider){
+    var pct=((slider.value-slider.min)/(slider.max-slider.min))*100;
+    slider.style.backgroundSize=pct+"% 100%"
+  }
+  updateFill(sBudget);updateFill(sPartner);
+
+  /* Format helpers for slider value labels */
+  function fmtBudget(v){return "$"+Number(v).toLocaleString("en-US")}
+  function fmtPartner(v){return v}
+
+  /* Display initial value labels */
+  document.getElementById("calcBudgetVal").textContent=fmtBudget(M.defaults.budget);
+  document.getElementById("calcPartnerVal").textContent=fmtPartner(M.defaults.partners);
+
+  /* Unified input handler — called on every slider tick */
+  function onInput(){
+    var budget=parseInt(sBudget.value);
+    var partners=parseInt(sPartner.value);
+    updateFill(sBudget);updateFill(sPartner);
+    document.getElementById("calcBudgetVal").textContent=fmtBudget(budget);
+    document.getElementById("calcPartnerVal").textContent=fmtPartner(partners);
+
+    var r=computeReach(budget,partners);
+    animImp.set(r.imp);animQR.set(r.qr);animEnroll.set(r.enroll);animCPA.set(r.cpa);
+    
+    var cpaNote=document.getElementById("calcCPANote");
+    if(cpaNote){var far=baseR.cpa>0&&(r.cpa>5*baseR.cpa||r.cpa<baseR.cpa/5);
+      cpaNote.textContent=far?"far from the base case — a result of these settings, not a measured cost":"acquisition cost"}
+
+    /* Delta indicators: % change from baseline (research: all 4 sources recommend) */
+    var modified=budget!==M.defaults.budget||partners!==M.defaults.partners;
+    if(modified){
+      showDelta("calcImpDelta",r.imp,baseR.imp,false);
+      showDelta("calcQRDelta",r.qr,baseR.qr,false);
+      showDelta("calcEnrollDelta",r.enroll,baseR.enroll,false);
+      showDelta("calcCPADelta",r.cpa,baseR.cpa,true); /* CPA inverted: lower=better=green */
+    } else {
+      ["calcImpDelta","calcQRDelta","calcEnrollDelta","calcCPADelta"].forEach(function(id){
+        var el=document.getElementById(id);if(el){el.textContent="";el.className="calc-metric-delta"}});
+    }
+
+    /* Hide hint text after first interaction */
+    if(calcHint&&modified)calcHint.classList.add("hidden");
+
+    var cpaEl=document.getElementById("calcCPAVal");
+    cpaEl.classList.remove("cpa-good","cpa-warn","cpa-high");     /* no colour band: a fixed cut-off of no source would judge the result */
+
+    /* ARIA: update valuetext so screen readers announce meaningful labels */
+    sBudget.setAttribute("aria-valuetext",fmtBudget(budget)+" monthly budget");
+    sPartner.setAttribute("aria-valuetext",partners+" community partners");
+
+    /* Modified border glow when sliders differ from defaults */
+    document.querySelectorAll(".calc-metric").forEach(function(c){
+      c.classList.toggle("modified",modified)});
+    document.getElementById("calcReset").classList.toggle("show",modified);
+  }
+  sBudget.addEventListener("input",onInput);
+  sPartner.addEventListener("input",onInput);
+
+  /* Reset button */
+  document.getElementById("calcReset").addEventListener("click",function(){
+    sBudget.value=M.defaults.budget;sPartner.value=M.defaults.partners;
+    onInput();
+  });
+})()}
+</script>
+
+<script>
+/* ═══ Accordion Timeline — true accordion, always-one-open ═══ */
+(function(){
+  var tl=document.querySelector('.timeline');
+  if(!tl)return;
+  function getTriggers(){return[].slice.call(tl.querySelectorAll('.phase-trigger'))}
+  function togglePhase(trigger){
+    if(trigger.getAttribute('aria-expanded')==='true')return;
+    getTriggers().forEach(function(t){
+      var phase=t.closest('.phase');
+      var isTarget=t===trigger;
+      phase.classList.toggle('is-open',isTarget);
+      t.setAttribute('aria-expanded',String(isTarget));
+    });
+  }
+  tl.addEventListener('click',function(e){
+    var trigger=e.target.closest('.phase-trigger');
+    if(trigger&&tl.contains(trigger))togglePhase(trigger);
+  });
+  tl.addEventListener('keydown',function(e){
+    var trigger=e.target.closest('.phase-trigger');
+    if(!trigger||!tl.contains(trigger))return;
+    var list=getTriggers();var idx=list.indexOf(trigger);
+    switch(e.key){
+      case'ArrowDown':e.preventDefault();list[(idx+1)%list.length].focus();break;
+      case'ArrowUp':e.preventDefault();list[(idx-1+list.length)%list.length].focus();break;
+      case'Home':e.preventDefault();list[0].focus();break;
+      case'End':e.preventDefault();list[list.length-1].focus();break;
+    }
+  });
+})();
+</script>
+
+<script>
+/* === CHAT READER (P0.11b) — byte-identical in the Oracle, Architect and Muse pages === */
+(function () {
+  var C = window.CHAT;
+  if (!C || !C.proxy || !C.context_id) return;
+  function $(id) { return document.getElementById(id); }
+  var box = $("chatMessages") || $("chat-body"), input = $("chatInput") || $("chat-q"), send = $("chatSend") || $("chat-send");
+  var fab = $("chatFab"), panel = $("chatPanel") || $("chatbot"), closeBtn = $("chatClose"), toggle = $("chat-toggle"), head = $("chat-head"), tip = $("chat-tip");
+  var note = $("chatUnavailable"), faq = $("chatFaq");
+  if (!box || !input || !send || !panel) return;
+  var RELOAD = "That message couldn't be sent. Please reload the page and try again.";
+  var CUT = "The answer was interrupted. Please try again.";
+  var DATA = "This page's chat data didn't load. Please reload the page.";
+  var NOTHERE = "Chat isn't available on this copy of the page.";
+  var MSG = {
+    chat_disabled: "Chat is switched off right now. The quick answers below cover the common questions.",
+    chat_budget_unavailable: "Chat has reached its usage limit for now. The quick answers below cover the common questions.",
+    chat_configuration_error: "Chat isn't available right now. The quick answers below cover the common questions.",
+    chat_busy: "Chat is busy right now.",
+    chat_upstream_unavailable: "The AI service is temporarily unavailable.",
+    chat_timeout: "The answer took too long. Please try again.",
+    client_identity_unavailable: "Chat isn't available right now.",
+    origin_not_allowed: NOTHERE, preflight_denied: NOTHERE, method_not_allowed: NOTHERE, not_found: NOTHERE,
+    context_unavailable: DATA, context_invalid: DATA, context_too_large: DATA,
+    empty_message: "Type a question first.",
+    message_too_long: "That question is too long (2,000 characters at most).",
+    conversation_too_long: "This conversation is too long. Reload the page to start a new one.",
+    body_too_large: "This conversation is too long. Reload the page to start a new one.",
+    invalid_json: RELOAD, empty_body: RELOAD, json_required: RELOAD, invalid_request: RELOAD, invalid_context_id: RELOAD,
+    invalid_message_count: RELOAD, invalid_message: RELOAD, invalid_turn_order: RELOAD,
+    incomplete_stream: CUT, interrupted_stream: CUT, upstream_stream_error: CUT, invalid_upstream_stream: CUT,
+    _http: "Chat isn't available right now.",
+    _unreachable: "Chat is busy or unreachable. Please try again in a moment.",
+    _cut: "The answer was cut off. Try asking a narrower question.",
+    _refusal: "I can't help with that one. Try a question about the data on this page.",
+    _empty: "No answer came back. Please try again."
+  };
+  var OFF = { chat_disabled: 1, chat_budget_unavailable: 1, chat_configuration_error: 1 };
+  var history = [], busy = false;
+  function openPanel() {
+    if (fab) panel.classList.add("open"); else { panel.style.display = "flex"; if (toggle) toggle.style.display = "none"; }
+    if (tip && tip.parentNode) tip.parentNode.removeChild(tip);
+    input.focus();
+  }
+  function closePanel() {
+    if (fab) panel.classList.remove("open"); else { panel.style.display = "none"; if (toggle) toggle.style.display = "flex"; }
+  }
+  if (fab) fab.addEventListener("click", openPanel);
+  if (closeBtn) closeBtn.addEventListener("click", closePanel);
+  if (toggle) toggle.addEventListener("click", openPanel);
+  if (head && !fab) head.addEventListener("click", closePanel);
+  if (tip) setTimeout(function () { tip.classList.add("hide"); setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 600); }, 6000);
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  
+  var TT = C.tags || null, TAG = null, TAGP = null, TAGO = null, CONF = null;
+  try {
+    if (TT && TT.any) {
+      TAG = new RegExp(TT.any, "gi"); TAGP = new RegExp("\\(\\s*(?:" + TT.any + ")\\s*\\)", "gi");
+      TAGO = new RegExp("\\(\\s*(?:" + TT.any + ")", "gi"); CONF = new RegExp(TT.confidence, "i");
+    }
+  } catch (e) { TAG = null; }
+  function tagWords(g) {
+    var w = g.w || g.wb, c = String((g.w ? g.c : g.cb) || "").trim().replace(/^[:\uff1a,\-\u2013\u2014]+/, "").trim();
+    var k = String(w || "").toLowerCase().replace(/[\s_-]+/g, ""); k = (TT.kinds && TT.kinds[k]) || k;
+    if (k === "data") {
+      var n = c.split(/[,;]/).map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+      return n.length ? "data: " + n.join(", ") : "data";
+    }
+    if (k === "estimate") {
+      var m = CONF ? c.match(CONF) : null;
+      return m ? "estimate, " + m[1].toLowerCase() + (m[2] ? "\u2013" + m[2].toLowerCase() : "") + " confidence" : "estimate";
+    }
+    return c ? k + ": " + c : k;
+  }
+  function untag(s) {
+    if (!TAG) return s;
+    function one(open, close) { return function () { var a = arguments, g = a[a.length - 1]; return open + tagWords(g) + close; }; }
+    return s.replace(TAGP, one("(", ")")).replace(TAGO, one("(", "")).replace(TAG, one("(", ")"));
+  }
+  /* while streaming, the words after an unclosed bracket wait for its close, or for TT.hold characters (no tag is shown half-written) */
+  var HOLD = new RegExp("[\\[\u3010\uff3b][^\\]\u3011\uff3d]{0," + ((TT && TT.hold ? TT.hold : 60) - 1) + "}$");
+  function held(t) { var m = HOLD.exec(t); return m ? t.slice(0, m.index) : t; }
+  function md(t) {
+    return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/^- (.+)$/gm, "\u2022 $1").replace(/\n/g, "<br>");
+  }
+  
+  function add(role, text) {
+    var d = document.createElement("div");
+    d.className = "chat-msg " + role;
+    d.textContent = text;
+    box.appendChild(d); box.scrollTop = box.scrollHeight;
+    return d;
+  }
+  function showError(bubble, text, partial) {
+    bubble.className = "chat-msg error";
+    bubble.innerHTML = (partial ? md(untag(partial)) + "<br>" : "") + esc(text);
+  }
+  /* The proxy accepts 1, 3 or 5 messages that start and end with a user turn: trim whole pairs from the front. */
+  function trimHistory() { while (history.length > 5) history.splice(0, 2); }
+  function ask(q) {
+    q = String(q == null ? "" : q).trim();
+    if (!q || busy) return Promise.resolve(false);
+    if (q.length > 2000) { showError(add("ai", ""), MSG.message_too_long); return Promise.resolve(false); }
+    busy = true; send.disabled = true;
+    add("user", q); input.value = "";
+    history.push({ role: "user", content: q }); trimHistory();
+    var bubble = add("ai", "\u2026"), text = "", stop = null, state = "open", code = "";
+    function end(ok) {
+      if (!ok && history.length && history[history.length - 1].role === "user") history.pop();   /* never leave an unanswered turn */
+      busy = false; send.disabled = false;
+      return ok;
+    }
+    return fetch(String(C.proxy).replace(/\/+$/, "") + "/chat", {
+      method: "POST", credentials: "omit", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ context_id: C.context_id, messages: history })
+    }).then(function (r) {
+      if (!r.ok) {
+        var ra = r.headers.get("Retry-After");
+        return r.json().catch(function () { return null; }).then(function (j) {
+          var c = j && j.error && j.error.code ? String(j.error.code) : "";
+          if (OFF[c]) { if (note) note.hidden = false; if (faq) faq.open = true; }
+          showError(bubble, (MSG[c] || MSG._http) + (ra && /^\d+$/.test(ra) ? " Try again in " + ra + " s." : ""));
+          return end(false);
+        });
+      }
+      var rd = r.body.getReader(), dec = new TextDecoder("utf-8"), buf = "";
+      function frame(f) {
+        var ev = "", data = [], lines = f.split("\n");
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].indexOf("event:") === 0) ev = lines[i].slice(6).trim();
+          else if (lines[i].indexOf("data:") === 0) data.push(lines[i].slice(5).replace(/^ /, ""));
+        }
+        if (!data.length) return;
+        var o;
+        try { o = JSON.parse(data.join("\n")); } catch (e) { return; }
+        var t = o && o.type;
+        if (ev === "error" || t === "error") { state = "error"; code = o && o.error && o.error.code ? String(o.error.code) : ""; return; }
+        if (t === "content_block_delta" && o.delta && o.delta.type === "text_delta" && typeof o.delta.text === "string") {
+          text += o.delta.text; bubble.innerHTML = md(untag(held(text))); box.scrollTop = box.scrollHeight;
+        } else if (t === "message_delta" && o.delta && o.delta.stop_reason) {
+          stop = o.delta.stop_reason;
+        } else if (t === "message_stop") {
+          state = "stopped";
+        }
+      }
+      /* Frames end at a blank line; lines end with LF, CRLF or CR. A trailing lone CR waits for the next chunk. */
+      function drain(final) {
+        var keep = !final && buf.charAt(buf.length - 1) === "\r";
+        var s = (keep ? buf.slice(0, -1) : buf).replace(/\r\n?/g, "\n");
+        var parts = s.split("\n\n"), rest = parts.pop();
+        buf = rest + (keep ? "\r" : "");
+        for (var i = 0; i < parts.length && state === "open"; i++) frame(parts[i]);
+        if (final && state === "open" && rest.trim()) frame(rest);
+      }
+      function finish() {
+        if (state === "stopped" && stop === "end_turn") {
+          if (!text.trim()) { showError(bubble, MSG._empty); return end(false); }
+          bubble.innerHTML = md(untag(text));             
+          history.push({ role: "assistant", content: text }); trimHistory();
+          busy = false; send.disabled = false;
+          return true;
+        }
+        if (state === "stopped" && stop === "max_tokens") { showError(bubble, MSG._cut, text); return end(false); }
+        if (state === "stopped" && stop === "refusal") {
+          bubble.className = "chat-msg ai"; bubble.innerHTML = esc(MSG._refusal);
+          history = []; busy = false; send.disabled = false;
+          return false;
+        }
+        showError(bubble, MSG[code] || CUT, text);
+        return end(false);
+      }
+      function pump() {
+        return rd.read().then(function (res) {
+          if (res.done) { buf += dec.decode(); drain(true); return finish(); }
+          buf += dec.decode(res.value, { stream: true }); drain(false);
+          if (state !== "open") { rd.cancel().catch(function () {}); return finish(); }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function () { showError(bubble, MSG._unreachable, text); return end(false); });
+  }
+  send.addEventListener("click", function () { ask(input.value); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
+  var chips = document.querySelectorAll(".chat-chip[data-q]");
+  for (var i = 0; i < chips.length; i++) chips[i].addEventListener("click", function () {
+    var q = this.getAttribute("data-q");
+    if (q) { ask(q); if (this.parentElement) this.parentElement.style.display = "none"; }
+  });
+  window.openChatbot = function (q) { openPanel(); return ask(q); };
+  var asks = document.querySelectorAll(".ask-ai-btn[data-ask]");
+  for (var k = 0; k < asks.length; k++) asks[k].addEventListener("click", function () {
+    var t = this.getAttribute("data-ask");
+    if (t) window.openChatbot("What evidence supports the finding: " + t + "? Cite the specific data sources and explain.");
+  });
+  window.ChatReader = { ask: ask, history: function () { return history.slice(); }, codes: function () { return Object.keys(MSG); } };
+})();
+/* === END CHAT READER === */
+</script>
+
+</body>
+</html>
