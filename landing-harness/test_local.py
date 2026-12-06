@@ -148,9 +148,24 @@ def main():
         "diagram_endpoints": diagram_endpoints,
         "diagram_tracks": DIAGRAM_TRACKS,
         "model_label": "claude opus 5.5",
+        # the hub's context keys added since this test was written (landing_harness.py builds each from a run's records;
+        # these are a hand run's: no run id, every track built, no curveball)
+        "contract_phrase": "$500K contract",
+        "ep_failed": [],
+        "muse_personas": "3",
+        "muse_channels": "6",
+        "preview": "Sample pitch.",
+        "cb_panel": None,
+        "track_lines": ["Business case — built", "Navigator — built", "Campaign — built"],
+        "run_id": "",
+        "built": {"oracle": True, "architect": True, "muse": True},
+        "invocations": "",
     }
-    env = Environment(loader=FileSystemLoader(str(script_dir)), autoescape=False)
-    tmpl = env.get_template("landing_template.html.j2")
+    ctx["line_of"] = dict(zip(("oracle", "architect", "muse"), ctx["track_lines"]))
+    import naipc_registry as REG, naipc_requirements as NR   # the hub's own environment, as landing_harness.py builds it
+    env = REG.page_env(Environment, FileSystemLoader(str(script_dir)), authored=False, build=NR.BUILD_ID)
+    env.globals["PB"] = {"python": REG.PY_BLOCK}
+    tmpl = REG.page_template(env, "landing_template.html.j2")
     html = tmpl.render(**ctx)
 
     out_path = out_dir / "index.html"

@@ -44,9 +44,9 @@ Language models write fluent analysis, and they also invent, round and misquote 
 | `tools/fixture_server.py` | Replays recorded API data on 127.0.0.1, so a run needs no network access to the challenge API |
 | `tools/fixtures/` | The recorded challenge data for Wichita, Kansas City and Chicago, before (`pre/`) and after (`post/`) each curveball |
 | `tools/` (other files) | Static checks, page scans, deployment and run-check scripts |
-| `examples/wichita-2026-04-18-block1/` | The four pages from a live Block 1 run on November 23, 2026 |
-| `examples/wichita-2026-04-18-block2/` | The four pages from a live Block 2 run on December 2, 2026, made by a later version of the code |
-| `*/test_local.py` | Each harness's local tests |
+| `examples/wichita-2026-04-18-block1/` | The four pages from a live Block 1 run on November 23, 2026, made by an earlier version of the code (commit `7ba285a`) |
+| `examples/wichita-2026-04-18-block2/` | The four pages from a live Block 2 run on December 2, 2026, made by this code |
+| `*/test_local.py` | Each harness's local tests, on sample data with no model call and no API key |
 
 The project's larger acceptance and regression suites ran in a separate build environment, and they are not part of this repository.
 
@@ -81,9 +81,9 @@ The default folder paths in `pipeline.py` are the author's Windows layout, so pa
 
 ## The example pages
 
-`examples/wichita-2026-04-18-block1/` holds the four pages of the live Block 1 run of November 23, 2026, before the curveball.
+`examples/wichita-2026-04-18-block1/` holds the four pages of the live Block 1 run of November 23, 2026, before the curveball. An earlier version of the pipeline made them: the code as of commit `7ba285a`.
 
-`examples/wichita-2026-04-18-block2/` holds the four pages of a later run's Block 2, on December 2, 2026, after the curveball. A later version of the pipeline than the code in this repository made them.
+`examples/wichita-2026-04-18-block2/` holds the four pages of a later run's Block 2, on December 2, 2026, after the curveball. The code in this repository made them. Afterwards their footers were edited to write out the championship's name and link this repository; nothing else in them changed.
 
 In either folder, open `hub/index.html` first. The hub's links point to the published sites.
 
@@ -91,7 +91,7 @@ In either folder, open `hub/index.html` first. The hub's links point to the publ
 
 **At the regional.** An earlier version of this pipeline took first place in the Oracle track at the National AI Prompt Championship's Wichita regional on April 18, 2026.
 
-**The December 2, 2026 run.** The latest version of the pipeline ran the Wichita challenge again on the recorded challenge data, replayed locally. Block 1 took 10 min 51 s with six model calls. Block 2, the curveball update, took 9 min 15 s with three. The coverage check mapped all 21 of the brief's deliverables to page sections: 9 on the Oracle, 6 on the Architect and 6 on the Muse. Of the brief's 33 requirements, 24 pass their checks, 5 call for a person's review and 4 fail (see Known limitations).
+**The December 2, 2026 run.** This version of the pipeline ran the Wichita challenge again on the recorded challenge data, replayed locally. Block 1 took 10 min 51 s with six model calls. Block 2, the curveball update, took 9 min 15 s with three. The coverage check mapped all 21 of the brief's deliverables to page sections: 9 on the Oracle, 6 on the Architect and 6 on the Muse. Of the brief's 33 requirements, 24 pass their checks, 5 call for a person's review and 4 fail (see Known limitations).
 
 **Where each page's numbers come from.** Each page counts the numbers a reader sees and says where each one comes from:
 
@@ -106,7 +106,6 @@ In either folder, open `hub/index.html` first. The hub's links point to the publ
 - **Unsourced numbers on the Muse page.** The Muse page's own count lists 31 numbers with no source found and 10 where sources disagree. The page reports them; the pipeline does not yet resolve them.
 - **Four requirements fail their checks.** The coverage check holds each of the brief's 33 requirements to a written condition, and four fail. The Oracle's prioritization names Maya and Denise, two of the people in the brief, but in no sentence with the needs they state: Maya's ID, health coverage and school, and the doors Denise is choosing between (211, the city, Family Promise). The Architect's case-manager dashboard neither names Jordan, the brief's case manager, nor mentions the doors, phone calls or spreadsheets of Jordan's quote.
 - **Assumptions are labeled, not checked.** Figures the model gives as its own assumptions (89 of the Oracle's 290) are not verified against outside data.
-- **The code here is older than the Block 2 pages.** A later version of the pipeline made them; this repository holds an earlier one.
 
 ## Data and third-party code
 

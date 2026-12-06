@@ -228,9 +228,8 @@ def main():
     ctx.update(build_muse_chat(ctx))
 
     # Render template
-    env = Environment(loader=FileSystemLoader(str(script_dir)))
-    tmpl = env.get_template("muse_template.html.j2")
-    html = tmpl.render(**ctx)
+    from muse_harness import render_html   # the harness's own environment: its page filters and finalize
+    html = render_html(ctx)
 
     out_path = out_dir / "index.html"
     out_path.write_text(html, encoding="utf-8")
