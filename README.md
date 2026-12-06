@@ -6,6 +6,8 @@ It was built for the National AI Prompt Championship (NAIPC) by Shane Waldrop, w
 
 Its main example is the Wichita regional's challenge, "No Wrong Door": a 90-day, $500,000 pilot to help people find the right door into Wichita's homeless services, including youth leaving foster care.
 
+A short technical report, [REPORT.md](REPORT.md), describes the design, the results of the December 2, 2026 run and the limits.
+
 ## See it live
 
 The four pages of the December 2, 2026 run are published. Start with the hub:
