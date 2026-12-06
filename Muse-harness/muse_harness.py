@@ -439,6 +439,17 @@ CONTRACTS = {
                     "rules": "the brief's answers: each {id, answer} checked by id (muse_brief_answers); an answer that fails is left out",
                     "rules_view": None, "view": lambda: {"call": "muse/repair", "schema": "sent", "number_paths": [], "text_paths": [],
                                                          "count_lists": [], "name_fields": [], "lists": {}, "typed_words": "fields"}},
+    # BUILD IC-10 (D6; IC-7's one contract per call): the deliverables call — its wire the schema of field names, its reply checked by
+    # Python item by item, its words by the unit rule; the Oracle's rules as they are (muse_rules_parts without a key: no view of its own)
+    "muse/deliverables": {"form": "schema", "page": None, "wire": lambda: deliverables_schema(),
+                          "rules": "each entry checked by Python (parse_deliverables): an item asked, once, with a title and a piece with "
+                                   "words; a user the brief does not name becomes \"\"; at most DELIV_PIECES_MAX pieces; an entry that "
+                                   "fails is left out, named; each text's words by the unit rule (resolve_muse_deliverables)",
+                          "rules_view": None,
+                          "view": lambda: {"call": "muse/deliverables", "schema": "sent",
+                                           "number_paths": _paths_of(deliverables_schema(), ("integer", "number")),
+                                           "text_paths": _paths_of(deliverables_schema(), ("string",)), "count_lists": [],
+                                           "name_fields": [], "lists": _bounds_of(deliverables_schema()), "typed_words": "fields"}},
 }
 
 
@@ -573,6 +584,7 @@ def load_oracle_checkpoints(oracle_dir: str) -> Dict[str, Any]:
         reg, rwhy = REG.read_oracle(oracle_path, NR.facts(_BRIEF["doc"]).get("challenge"))
         result["_reg"] = reg
         result["_reg_base"] = set(reg.entries) if reg is not None else None    # IC-4 Phase 7 (review b1): the Oracle's own figures
+        result["_oracle_dir"] = str(oracle_path)         # BUILD IC-10.1 (D1): the folder the check in the track reads
         if NR.ic4_prompt():         # BUILD IC-4 (D16): the request parts the Oracle built on that registry — the Muse's requests take them
             result["_parts"], pwhy = (REG.read_track_parts(oracle_path, NR.facts(_BRIEF["doc"]).get("challenge")) if reg is not None
                                       else (None, "no registry of this run"))
@@ -936,16 +948,24 @@ def _brief_contract():
 
 
 def muse_pipeline_facts(n_endpoints: int) -> list:
-    """What this harness really does: the only method facts an 'AI use' answer may state (D9). The model is named through MODEL."""
-    return [f"{n_endpoints} challenge API endpoint(s) fetched at run time from the challenge API and summarised for the model",
-            f"two structured calls to {MODEL} at effort medium: the strategy (personas, channels, calendar, KPIs, these answers), then the "
-            "creative (social posts, the bilingual flyer, the partner pitch), each validated against a schema",
-            "the reach calculator is fixed arithmetic on the channel plan, computed in Python and in the browser, not by the model",
-            "the page's chat answers questions from a context file built from this campaign, through a server-side proxy; no key is on the page"]
+    """What this harness really does: the only method facts an 'AI use' answer may state (D9). The model is named through MODEL.
+    BUILD IC-10 (D6): the deliverables call's fact only where the map links Muse items to its section — where the call is made."""
+    facts = [f"{n_endpoints} challenge API endpoint(s) fetched at run time from the challenge API and summarised for the model",
+             f"two structured calls to {MODEL} at effort medium: the strategy (personas, channels, calendar, KPIs, these answers), then the "
+             "creative (social posts, the bilingual flyer, the partner pitch), each validated against a schema",
+             "the reach calculator is fixed arithmetic on the channel plan, computed in Python and in the browser, not by the model"]
+    if REG.admit(NR.env_mapped_items("muse", DELIV_SECTION), "data", "contract"):     # the contract's words: the one way in (IC-5 D1)
+        facts.append("where the brief's coverage map links marketing items to the deliverables section, one more structured call writes "
+                     "them as finished assets (their pieces in full, with audience, channel, owner, cost and measure), each checked by "
+                     "Python against the brief")
+    return facts + ["the page's chat answers questions from a context file built from this campaign, through a server-side proxy; no key "
+                    "is on the page"]
 
 
 def _muse_summary(strategic, creative) -> str:
-    """A compact plain-text summary of the campaign for the repair request (no markup, at most 9,000 characters)."""
+    """A compact plain-text summary of the campaign for the repair request and the deliverables request (no markup). BUILD IC-10 (D6;
+    IC-8's request-list rule): whole — its 9,000-character cut gave no count of the lines it dropped, and the deliverables request
+    sends it on every Block 1 (8,785 characters on pair 2's replays)."""
     s = strategic.model_dump()
     c = creative.model_dump() if creative is not None else {}
     parts = [f"{k}: {NR.clean_text(s.get(k))}" for k in ("hero_title", "hero_lead", "persona_text", "short_tagline") if NR.clean_text(s.get(k))]
@@ -960,7 +980,7 @@ def _muse_summary(strategic, creative) -> str:
         parts.append(f"flyer: {c['flyer'].get('headline_en')} / {c['flyer'].get('headline_es')}")
     if c.get("partner_pitch"):
         parts.append(f"partner pitch: {c['partner_pitch'].get('headline')} — {'; '.join(map(str, c['partner_pitch'].get('benefits') or []))}")
-    return "\n".join(parts)[:9000]
+    return "\n".join(parts)
 
 
 def muse_brief_answers(api_key: str, strategic, creative) -> dict:
@@ -995,6 +1015,198 @@ def muse_brief_answers(api_key: str, strategic, creative) -> dict:
                 NR.say(f"    brief answers: repair failed — {type(e).__name__}: {str(e)[:200]}")
     NR.say(f"    brief answers: {len(answers)} of {len(ids)} (repair: {asked} asked, {filled} filled)")
     return answers
+
+
+# ═══ BUILD IC-10 (D6): the brief's Muse items the map links to the "deliverables" section, delivered as finished assets ═══
+# Generic: the items are the contract's (tracks.muse.items) the map links to the section (NR.env_mapped_items) — none at KC or Chicago,
+# so no call there. One call after Call 2 (profile muse/deliverables), Block 1 only; Block 2 keeps Block 1's entries, re-resolved on its
+# own registry and said on the page (BUILD_PROMPT_IC10 §9 cut 4, taken: ledger S9.cut-4). The schema holds no value from the data: an
+# item id and a user id are plain strings Python checks.
+DELIV_SECTION = "deliverables"
+DELIV_PIECES_MAX = 5
+DELIV_FIELDS = ("title", "audience", "channel", "owner", "cost", "measure")
+DELIV_SYSTEM = ("You are an expert civic marketing strategist. Output ONLY valid JSON matching the schema exactly — no markdown, no "
+                "explanation, no code fences.")
+DELIV_KEPT_NOTE = "Kept from the first build: the curveball update did not review these deliverables."
+_DELIV = {"items": [], "written": None, "shown": [], "shown_plain": [], "note": ""}     # shown: the page's variant; shown_plain: the words
+
+
+def deliverables_schema() -> dict:
+    """The structured-output schema of the deliverables call: field names only — no enum, no id, no example from the run."""
+    s_ = {"type": "string"}
+    piece = {"type": "object", "additionalProperties": False, "required": ["kind", "title", "text"],
+             "properties": {"kind": s_, "title": s_, "text": s_}}
+    item = {"type": "object", "additionalProperties": False,
+            "required": ["item", "title", "audience", "user", "channel", "owner", "cost", "measure", "pieces"],
+            "properties": {"item": s_, "title": s_, "audience": s_, "user": s_, "channel": s_, "owner": s_, "cost": s_, "measure": s_,
+                           "pieces": {"type": "array", "items": piece}}}
+    return {"type": "object", "additionalProperties": False, "required": ["deliverables"],
+            "properties": {"deliverables": {"type": "array", "items": item}}}
+
+
+def deliverables_prompt(items, doc, oracle_block, parts, summary) -> str:
+    """The request: each item by its id and the brief's words, the campaign so far, the brief's named users in their own words (marked
+    as the organizers'), the marketing reserve's sentence when the contract has one, the number rules, then the instruction."""
+    users = [u for u in (doc or {}).get("named_users") or [] if isinstance(u, dict) and u.get("id") and u.get("quote")]
+    res = ((doc or {}).get("constraints") or {}).get("reserved_marketing_usd")
+    lines = "\n".join(f'- "{i}": {t}' for i, t in items)
+    ulines = "\n".join(f'- "{u["id"]}" — {NR.clean_text(u.get("name"))}, {NR.clean_text(u.get("role"))}: "{NR.clean_text(u.get("quote"))}"' for u in users)
+    reserve = (f'\nThe brief on the marketing money (its words): "{NR.clean_text(res.get("quote"))}"\n'
+               if isinstance(res, dict) and res.get("quote") else "")
+    return f"""Deliver these items of the brief's marketing track as finished assets — the materials themselves, not a plan for them.
+{oracle_block}
+<campaign_so_far>
+{summary}
+</campaign_so_far>
+<brief_items>
+{lines}
+</brief_items>
+<named_users>
+The people the brief names, in the organizers' words:
+{ulines or "(none)"}
+</named_users>
+{reserve}{parts}<instructions>
+Return JSON with "deliverables": one object per item above, in the order listed, each with:
+- "item": the item's id exactly as listed above;
+- "title": the asset's name;
+- "audience": who it is for; where a person named above is this audience, name that person;
+- "user": the id of that named person as listed above, or "" when none is;
+- "channel": where it reaches them; "owner": who runs it;
+- "cost": what it costs out of the marketing money, as <number_rules> says;
+- "measure": how its effect is measured;
+- "pieces": 2 to {DELIV_PIECES_MAX} pieces, each with "kind" (a card, a one-page sheet, a script, a message, a rule list…), "title" and "text":
+  the words the reader of that piece gets, written out in full.
+Where a named person is the audience, the pieces answer what that person says they need, in their own terms, and say what the program
+does about each need. Write nothing the brief, the data and the campaign so far do not support; every number as <number_rules> says.
+</instructions>"""
+
+
+def parse_deliverables(raw, ids, user_ids):
+    """(entries as written, notes) — never raises. An entry stands when it names an item asked (once), has a title with words and at
+    least one piece with words (at most DELIV_PIECES_MAX kept); a user the brief does not name becomes ""; any other field not text,
+    "". The entries in the order the items were asked."""
+    rows = raw.get("deliverables") if isinstance(raw, dict) else raw
+    if not isinstance(rows, list):
+        return [], ["deliverables: the reply holds no list of deliverables"]
+    out, notes, seen = [], [], set()
+    for k, r in enumerate(rows, 1):
+        if not isinstance(r, dict):
+            notes.append(f"deliverables: entry {k} is not an object — left out")
+            continue
+        iid = r.get("item")
+        if iid not in ids or iid in seen:
+            notes.append(f"deliverables: entry {k} names no item that was asked, or one already given — left out")
+            continue
+        pieces = [p for p in r.get("pieces") or [] if isinstance(p, dict) and isinstance(p.get("text"), str) and p["text"].strip()]
+        if not pieces or not (isinstance(r.get("title"), str) and r["title"].strip()):
+            notes.append(f"deliverables: {iid} has no title or no piece with words — left out")
+            continue
+        if len(pieces) > DELIV_PIECES_MAX:
+            notes.append(f"deliverables: {iid} gave {len(pieces)} pieces; the first {DELIV_PIECES_MAX} are kept")
+        seen.add(iid)
+        out.append({"item": iid, **{f: (r.get(f) if isinstance(r.get(f), str) else "") for f in DELIV_FIELDS},
+                    "user": r.get("user") if r.get("user") in user_ids else "",
+                    "pieces": [{"kind": p.get("kind") if isinstance(p.get("kind"), str) else "", "title": p.get("title") if isinstance(p.get("title"), str) else "",
+                                "text": p["text"]} for p in pieces[:DELIV_PIECES_MAX]]})
+    out.sort(key=lambda e: ids.index(e["item"]))
+    return out, notes
+
+
+def muse_deliverables(api_key: str, oracle_ctx: Dict, domain_info: Dict, strategic, creative) -> list:
+    """BUILD IC-10 (D6): the deliverables call, Block 1 — only when the map links items to the deliverables section and the stage has
+    time for it (NR.start_check); never raises (a failed call leaves no section, said on the console). → the entries as written."""
+    items = REG.admit(NR.env_mapped_items("muse", DELIV_SECTION), "data", "contract")   # the contract's words: the one way in (IC-5 D1)
+    _DELIV["items"] = [i for i, _t in items]
+    if not items:
+        return []
+    if not api_key:
+        NR.say("    deliverables: not asked — no API key")
+        return []
+    ok_, note_, _need = NR.start_check("muse/deliverables", HARNESS_DIR / "checkpoints", MODEL, MUSE_RATE, left=_budget_left())
+    if not ok_:
+        NR.say(f"    deliverables: not asked — {note_}")
+        return []
+    doc = _BRIEF["doc"] or {}
+    users = [u.get("id") for u in doc.get("named_users") or [] if isinstance(u, dict) and u.get("id")]
+    prompt_ = deliverables_prompt(items, doc, oracle_context_block(oracle_ctx, domain_info), muse_rules_parts(oracle_ctx),
+                                  _muse_summary(strategic, creative))
+    raw = None
+    for attempt in range(2):            # one retry, for a failure an identical request can fix (the Block 1 calls' rule)
+        try:
+            raw = _extract_json(call_claude(api_key, DELIV_SYSTEM, prompt_, "muse/deliverables", fmt=deliverables_schema()))
+            break
+        except Exception as e:  # noqa: BLE001 — a failed call leaves the section out; the page is built regardless
+            if attempt == 0 and is_retryable(e):
+                w_ = _retry_wait(e, 1)
+                ok_r, note_r, _n = NR.start_check("muse/deliverables", HARNESS_DIR / "checkpoints", MODEL, MUSE_RATE, left=_budget_left(),
+                                                  wait=w_, retry=True)
+                if ok_r:
+                    NR.say(f"    deliverables: attempt 1 failed — {type(e).__name__}; retried after {w_:.0f} s")
+                    _sleep(w_)
+                    continue
+                NR.say(f"    deliverables: not retried — {note_r}")
+            NR.say(f"    deliverables: the call failed — {type(e).__name__}: {str(e)[:200]}")
+            return []
+    got, notes = parse_deliverables(raw, [i for i, _ in items], users)
+    for n in notes:
+        NR.say(f"    {n}")
+    NR.say(f"    deliverables: {len(got)} of {len(items)} item(s) delivered")
+    return got
+
+
+def resolve_muse_deliverables(oracle_ctx: Dict, written, base=None, sink=None):
+    """BUILD IC-10 (D6): each entry's words on this run's registry under THE unit rule (REG.resolve_track_units, each text by its path),
+    as the Muse's other texts (resolve_muse_text): the plain words decide — `sink` ({item: [...]}) receives each text's outcome — and the
+    page's variant follows them: the model's words through the markup rule (_MARKUP), its tokens as spans (printed | model_html). With
+    the switch off or no registry: the words as written, and the page's variant through the markup rule. Block 2: Block 1's entries,
+    each text's chain link Block 1's same text. A piece is shown whole (the call's limit bounds it).
+    → (the page's variant, the plain words): one entry each, in order."""
+    reg = oracle_ctx.get("_reg")
+    page, plain = [], []
+    for e in written or []:
+        b_ = next((x for x in base or [] if isinstance(x, dict) and x.get("item") == e.get("item")), None)
+
+        def base_of(html, b_=b_):
+            def get(p):
+                v = b_
+                for k in p:
+                    v = v.get(k) if isinstance(v, dict) else (v[k] if isinstance(v, list) and isinstance(k, int) and k < len(v) else None)
+                return (REG.outside_tokens(v, _MARKUP) if html else v) if isinstance(v, str) else None
+            return get if b_ else None
+        sk_ = []
+        if NR.ic4_prompt() and reg is not None:
+            pl = REG.resolve_track_units(reg, e, "muse", False, base_of(False), sk_, ())
+            pg = REG.resolve_track_units(reg, REG.outside_tokens(e, _MARKUP), "muse", True, base_of(True), None, (),
+                                         decided={x["path"]: x for x in sk_})
+        else:
+            pl, pg = e, REG.outside_tokens(e, _MARKUP)
+        page.append(pg)
+        plain.append(pl)
+        for x in sk_:
+            NR.say(f"    ⚠ the Muse's deliverable {e.get('item')}: " + (f"{x['n']} sentence(s) left out ({x['reason']})" if x.get("took") == "sentences"
+                   else {"base": "Block 1's words"}.get(x.get("took"), x["disposition"]) + f" ({x['reason']})"))
+        if isinstance(sink, dict) and sk_:
+            sink[e.get("item")] = sk_
+    return page, plain
+
+
+def deliverable_brief_words(item_id) -> str:
+    """BUILD IC-10.1 (D3): the brief item a deliverable answers, in the contract's words (tracks.muse.items) — its card's label, marked
+    as the organizers'; "" when the contract has no such item."""
+    for it in ((((_BRIEF["doc"] or {}).get("tracks") or {}).get("muse") or {}).get("items") or []):
+        if isinstance(it, dict) and it.get("id") == item_id:
+            return NR.clean_text(it.get("text") or "")
+    return ""
+
+
+def deliverables_chat_lines(ctx: dict) -> list:
+    """BUILD IC-10 (D6): the chat's lines for the deliverables the page shows."""
+    out = []
+    for d in ctx.get("deliverables") or []:
+        out.append(f"- {d.get('title', '')} (brief item {d.get('item', '')}): for {d.get('audience', '')}; channel {d.get('channel', '')}; "
+                   f"owner {d.get('owner', '')}; cost {d.get('cost', '')}; measured by {d.get('measure', '')}")
+        out += [f"  · {p.get('title', '')} ({p.get('kind', '')}): {NR.clean_text(p.get('text'))}" for p in d.get("pieces") or []]
+    return (["", "DELIVERABLES:"] + out) if out else []
 
 
 _SPAN = re.compile(r"\b(day|week|wk|month)s?\.?\s*(\d+)(?:\s*(?:-|–|—|to|through)\s*(?:(?:day|week|wk|month)s?\.?\s*)?(\d+))?", re.I)
@@ -1347,7 +1559,7 @@ MUSE_PROPERTY_NAMES = {
 _MUSE_ENTRY = re.compile(r"^(crisis_posts|what_changed|creative\.social_posts)\[(\d+)\]$")
 
 
-def write_muse_block1(strategic, creative, answers, raw_answers=None, item_ids=None) -> str:
+def write_muse_block1(strategic, creative, answers, raw_answers=None, item_ids=None, deliverables=None) -> str:
     """D7: Block 1's campaign for the curveball update — checkpoints/muse_block1.json {schema, challenge, run_id, written_at,
     strategic, creative, brief_answers} (temp file + os.replace); the pipeline's Block 1 archive moves it. Never raises (returns the
     line to print). BUILD IC-6 (D12): item_ids — each list item's id, Python's, in the stored order (REG.muse_item_ids)."""
@@ -1358,6 +1570,8 @@ def write_muse_block1(strategic, creative, answers, raw_answers=None, item_ids=N
     #                                       BUILD IC-8 (D2): finalize_muse's, a left-out item's gap kept (muse_item_ids keeps ids that fit)
     if raw_answers:      # IC-4 Phase 7 (review c4): the answers as written, their tokens kept — Block 2 resolves them on its own registry
         doc["brief_answers_written"] = dict(raw_answers)
+    if deliverables:     # BUILD IC-10 (D6): the deliverables as written, their tokens kept — Block 2 keeps them, re-resolved on its registry
+        doc["deliverables"] = [dict(x) for x in deliverables if isinstance(x, dict)]
     why = NR.write_json(HARNESS_DIR / "checkpoints" / MUSE_BLOCK1, doc)
     return (f"✓ Block 1 campaign: checkpoints/{MUSE_BLOCK1} (run {doc['run_id']}) — the curveball update starts from it" if why is None else
             f"⚠ Block 1 campaign not written ({why}) — at the curveball the two calls run again")
@@ -1396,7 +1610,9 @@ def load_muse_block1(challenge, want_run=None, detail=None):
     return {"strategic": s, "creative": c, "brief_answers": d.get("brief_answers") if isinstance(d.get("brief_answers"), dict) else {},
             "brief_answers_written": d.get("brief_answers_written") if isinstance(d.get("brief_answers_written"), dict) else None,
             "meta": {k: d.get(k) for k in ("challenge", "run_id", "written_at")},
-            "item_ids": ids_, "ids_source": "assigned at load" if assigned_ else "stored"}, None
+            "item_ids": ids_, "ids_source": "assigned at load" if assigned_ else "stored",
+            "deliverables": [x for x in d.get("deliverables") or [] if isinstance(x, dict)]   # BUILD IC-10 (D6): Block 1's, kept at Block 2
+            if isinstance(d.get("deliverables"), list) else []}, None
 
 
 def _safe_post(p: Dict[str, Any]) -> Dict[str, Any]:
@@ -2735,8 +2951,7 @@ def resolve_muse_text(oracle_ctx: Dict, strategic, creative, info=None, base=Non
         for p_ in (d_.get("social_posts") or []) if isinstance(d_, dict) else []:
             if isinstance(p_, dict):
                 p_.update(likes="", comments="", shares="")
-    _write_added(oracle_ctx)
-    try:
+    try:      # BUILD IC-10.1 (D1): the figure file is written at finalize_muse's end
         return _staged((MuseStrategic.model_validate(sh), MuseCreative.model_validate(ch),
                         (MuseStrategic.model_validate(sp), MuseCreative.model_validate(cp))))
     except Exception as e:  # noqa: BLE001 — the plain words then stand on the page too (no token is left raw)
@@ -2903,7 +3118,7 @@ def muse_whole_edits(base, strategic, creative, info=None):
     return {"status": status, "ids": ids, "tombstones": tomb, "form": "whole object"}
 
 
-def finalize_muse(oracle_ctx: Dict, strategic, creative, info=None, base=None, answers_of=None, program_name=None):
+def finalize_muse(oracle_ctx: Dict, strategic, creative, info=None, base=None, answers_of=None, program_name=None, deliverables_of=None):
     """BUILD IC-8 (D2, I1): the Muse's one finalization, the same for both blocks — (1) the counts from the final membership (the lists
     the page shows; the posts as published, MUSE_POSTS_SHOWN at most), (2) sealed, (3) every text resolved (resolve_muse_text), (4) the
     brief's answers, which read those counts: Block 2 (base) — Block 1's answers as written, re-resolved on this run's registry (else its
@@ -2955,6 +3170,14 @@ def finalize_muse(oracle_ctx: Dict, strategic, creative, info=None, base=None, a
         answers = resolve_muse_answers(oracle_ctx, raw, None, ans_units)
     else:
         answers = {}
+    deliv_units = {}                    # BUILD IC-10 (D6): the deliverables — Block 1 the call's (deliverables_of), Block 2 Block 1's kept
+    if base is not None:
+        dw_ = [x for x in base.get("deliverables") or [] if isinstance(x, dict)]
+        _DELIV.update(written=dw_, note=DELIV_KEPT_NOTE if dw_ else "")
+    else:
+        dw_ = deliverables_of(plain) if deliverables_of is not None else []
+        _DELIV.update(written=dw_, note="")
+    _DELIV["shown"], _DELIV["shown_plain"] = resolve_muse_deliverables(oracle_ctx, dw_, dw_ if base is not None else None, deliv_units)
     # 5. one outcome per unit (BUILD IC-8 D3, I3 — ids and paths only, never a text): the preview and the tagline one unit each, its
     # outcome its fit's when the fit changed the text, else its edit's (Block 1: added); every other item by the edit record's status
     # (Block 1: each item the campaign holds, added); each brief answer by its sentences (muse.brief.<id>.s<k>: Block 1 answered, Block 2
@@ -3046,12 +3269,26 @@ def finalize_muse(oracle_ctx: Dict, strategic, creative, info=None, base=None, a
             w["impact"] = f_[0]             # its resolved words (resolve_muse_text), fitted once — the page and the chat read them
             disp.expect(f"muse.what_changed.{k_}")
             disp.fit(f"muse.what_changed.{k_}", f_, "added_valid", "candidate", "add")
+    for e_ in _DELIV.get("shown_plain") or []:    # BUILD IC-10 (D6): one unit per deliverable; a sentence the rule let go, its own
+        u_ = f"muse.deliverables.{e_.get('item')}"
+        ch_ = next((x for x in deliv_units.get(e_.get("item")) or [] if x.get("took") != "sentences"), None)
+        gone_n = sum(x["n"] for x in deliv_units.get(e_.get("item")) or [] if x.get("took") == "sentences")
+        disp.expect(u_)
+        if ch_ is not None:
+            disp.add(u_, ch_["disposition"], ch_["reason"], "base" if ch_.get("took") == "base" else "default", item=e_.get("item"))
+        else:
+            disp.add(u_, *(("kept_valid", "block1_deliverable", "base") if base is not None else ("added_valid", "delivered", "candidate")),
+                     item=e_.get("item"))
+        for j_ in range(1, gone_n + 1):
+            disp.expect(f"{u_}.x{j_}")
+            disp.add(f"{u_}.x{j_}", "omitted", "token_names_nothing", "candidate", item=e_.get("item"))
     REG.fit_units(disp, "muse")
     rid_ = disp.run_id or "norun"
     why_ = disp.write(HARNESS_DIR / "checkpoints" / f"dispositions_{rid_}.jsonl", {"invocation": os.environ.get("NAIPC_INVOCATION_NUMBER")})
     NR.say(f"  {disp.content_line('Muse')}" + (f" (dispositions not written: {why_})" if why_ else ""))
     _MUSE_CONTENT.clear()
     _MUSE_CONTENT.update(disp.content())        # the status file's "content": counts only
+    _write_added(oracle_ctx)        # BUILD IC-10.1 (D1): once, after the process's last registration (the deliverables', :3171)
     return strategic, creative, plain, answers, raw
 
 
@@ -3072,7 +3309,9 @@ _MUSE_CONTENT = {}      # BUILD IC-8 (D3): this invocation's dispositions, count
 
 def _write_added(oracle_ctx: Dict):
     """IC-4 Phase 7 (review b1, D3): the figures the Muse registered beyond the Oracle's registry of this run (its counts, assumptions and
-    computed figures) → checkpoints/registry_added.json, for the pipeline's check across pages (REG.merge_added)."""
+    computed figures) → checkpoints/registry_added.json, for the pipeline's check across pages (REG.merge_added). BUILD IC-10.1 (D1):
+    called once, at finalize_muse's end — after the deliverables register theirs (it was called at resolve_muse_text's and
+    resolve_muse_answers' ends, before them: row 16 at R4)."""
     reg, base = oracle_ctx.get("_reg"), oracle_ctx.get("_reg_base")
     if reg is None or base is None:
         return
@@ -3100,8 +3339,7 @@ def resolve_muse_answers(oracle_ctx: Dict, answers, base_answers=None, sink=None
                    else {"base": "Block 1's answer", "default": "the answer's default"}.get(x.get("took"), x["disposition"]) + f" ({x['reason']})"))
         if isinstance(sink, dict) and sk_:
             sink[qid] = sk_
-    _write_added(oracle_ctx)         # IC-4 Phase 7 (review b1)
-    return out
+    return out          # BUILD IC-10.1 (D1): the figure file is written at finalize_muse's end
 
 
 def build_calculator_model(strategic: 'MuseStrategic') -> Dict[str, Any]:
@@ -3221,6 +3459,7 @@ def build_muse_chat_context(ctx: dict) -> str:
     lines += ["", "KPIs:"]
     for x in ctx.get("kpis") or []:
         lines.append(f"- {x.get('metric', '')}: {x.get('target', '')} ({x.get('timeframe', '')})")
+    lines += deliverables_chat_lines(ctx)       # BUILD IC-10 (D6)
     if _BRIEF["doc"]:  # P0.3 (D10): the brief's items and this page's answers, as the panel shows them
         lines += ["", NR.brief_chat_block(_BRIEF["doc"], "muse", _BRIEF["answers"])]
     if ctx.get("cb_chat"):   # P0.7 (D7): Block 2 — the announcement, the change summary, the alerts, what the update changed
@@ -3300,6 +3539,8 @@ def build_context(strategic: MuseStrategic, creative: MuseCreative,
         "channel_plan": [c.model_dump() for c in strategic.channel_plan],
         "calendar": [c.model_dump() for c in strategic.calendar],
         "kpis": [k.model_dump() for k in strategic.kpis],
+        "deliverables": [dict(d, brief=deliverable_brief_words(d.get("item"))) for d in _DELIV.get("shown") or []],   # IC-10 (D6);
+        "deliverables_note": _DELIV.get("note") or "",      # BUILD IC-10.1 (D3): each card names its brief item in the contract's words
         # Creative sections
         "social_posts": [s.model_dump() for s in creative.social_posts],
         "flyer": creative.flyer.model_dump(),
@@ -3328,7 +3569,7 @@ def build_context(strategic: MuseStrategic, creative: MuseCreative,
     }
     ps_ = (plain or (strategic, creative))[0]        # BUILD IC-4 (D16): the chat and its questions read plain words
     ctx.update(build_muse_chat(dict(ctx, personas=[p.model_dump() for p in ps_.personas], channel_plan=[c.model_dump() for c in ps_.channel_plan],
-                                    kpis=[k.model_dump() for k in ps_.kpis])))
+                                    kpis=[k.model_dump() for k in ps_.kpis], deliverables=list(_DELIV.get("shown_plain") or []))))   # IC-10 (D6)
     # BUILD IC-5 (D9, G14): the page's quick answer on success prints each KPI target as its card prints it — the page variant's fields
     # (resolve_muse_text: the model's words escaped, a target's token as its span), never the plain words again without their spans
     kq_ = [f"{k_.get('metric')} ({k_.get('target', '')}, {k_.get('timeframe', '')})" for k_ in ctx.get("kpis") or [] if k_.get("metric")]
@@ -3354,9 +3595,25 @@ def build_context(strategic: MuseStrategic, creative: MuseCreative,
     for sp_, spl_ in zip(ctx.get("social_posts") or [], (plain or (strategic, creative))[1].social_posts):
         if str(spl_.language or "").strip().lower() == "spanish":
             sp_["lang"] = "es"
-    ctx["cov"] = NR.page_context("muse", answers=_BRIEF["answers"])  # P0.3 (D4, D8): every Muse block renders unconditionally; BUILD IC-5 (D1 e): Python's, never admitted
+    # P0.3 (D4, D8); BUILD IC-10 (D6): the panel links only the sections on this page (page_sections) — D6's block renders only
+    # with deliverables to show, so IC-5's premise (every Muse block renders unconditionally) no longer holds; BUILD IC-5 (D1 e):
+    # Python's, never admitted
+    ctx["cov"] = NR.page_context("muse", answers=_BRIEF["answers"], present=page_sections(ctx))
     REG.write_admit_findings(HARNESS_DIR / "checkpoints", NR.run_id())   # BUILD IC-5 (D1): every finding of this run written before the page
     return ctx
+
+
+# BUILD IC-10 (D6; found by replays_ic8 RP-3): the Muse blocks the template renders only on a condition, each with the context key that
+# holds it (the template's {% if <key> %} around its data-sec section); every other Muse block renders unconditionally
+CONDITIONAL_SECTIONS = {"deliverables": "deliverables"}
+
+
+def page_sections(ctx):
+    """BUILD IC-10 (D6): the Muse's sections on this page — the catalogue's, but a conditional block whose context key is empty — for the
+    brief panel's links (NR.page_context's present), as the Architect and the Oracle give theirs: the panel never links a section the
+    page does not hold (a Block 1 whose deliverables call delivered none, or a Block 2 over a Block 1 without them, linked
+    #sec-deliverables with no target)."""
+    return [s for s in NR.catalogue("muse") if s not in CONDITIONAL_SECTIONS or (ctx or {}).get(CONDITIONAL_SECTIONS[s])]
 
 
 MUSE_SUMMARY = "muse_summary.json"   # P0.6 (D6): <Muse-harness>/checkpoints/muse_summary.json, read by the hub
@@ -3579,12 +3836,13 @@ def main():
         # BUILD IC-8 (D2): the one finalization — counts, seal, texts, then the brief's answers (P0.3b (D9): after Call 2)
         strategic, creative, plain, _ans, raw_answers = finalize_muse(
             oracle_ctx, strategic, creative, answers_of=(lambda pl: muse_brief_answers(args.api_key, *pl)) if _BRIEF["doc"] else None,
+            deliverables_of=(lambda pl: muse_deliverables(args.api_key, oracle_ctx, domain_info, *pl)) if _BRIEF["doc"] else None,   # IC-10 (D6)
             program_name=oracle_ctx.get("program_name", f"{domain_info['label']} Navigator"))
         NR.say(f"    {calendar_check(plain[0], NR.facts(_BRIEF['doc'])['pilot_days'])}")  # P0.6 (D1); BUILD IC-5 (D7): after its words resolve
         if _BRIEF["doc"]:
             _BRIEF["answers"] = _ans
         if not args.curveball:                                  # P0.7 (D7): Block 1's campaign, for the curveball update
-            NR.say(f"  {write_muse_block1(*written, _BRIEF['answers'], raw_answers if _BRIEF['doc'] and NR.ic4_prompt() else None, dict(_MUSE_ITEM_IDS) or None)}")
+            NR.say(f"  {write_muse_block1(*written, _BRIEF['answers'], raw_answers if _BRIEF['doc'] and NR.ic4_prompt() else None, dict(_MUSE_ITEM_IDS) or None, _DELIV.get('written'))}")
 
     # ── Step 5: Generate QR code ──
     qr_url = f"{args.architect_url}?utm_source=muse_flyer&utm_medium=qr"
@@ -3687,8 +3945,15 @@ def main():
         NR.say(f"  ⚠ checkpoints/{REG.NOTES_FILE} not written ({nw_})")
     out_path.write_text(REG.strip_build_notes(REG.unmark(html)), encoding="utf-8")   # IC-4 Phase 7 (review c21): no build note in
     #                                                     its scripts; BUILD IC-5 (D9): no mark leaves the process (as the Oracle's page)
+    if oracle_ctx.get("_reg") is not None and oracle_ctx.get("_oracle_dir"):     # BUILD IC-10.1 (D1): the page and its figure file
+        NR.say("  " + REG.registry_check("muse", out_path, oracle_ctx["_oracle_dir"], NR.records, HARNESS_DIR / "checkpoints", added=True,
+                                         contract=_BRIEF["doc"], challenge=NR.facts(_BRIEF["doc"]).get("challenge"),   # written: the
+                                         run_id=NR.run_id(), build=NR.BUILD_ID))          # page against the files the hub reads for it
+    cw_ = REG.write_cuts(HARNESS_DIR / "checkpoints", "muse", NR.run_id(), NR.BUILD_ID)    # BUILD IC-10 (D2): after the page
+    if cw_:
+        NR.say(f"  ⚠ checkpoints/cuts_<run id>.jsonl not written ({cw_})")
     write_chat_context(OUTPUT_DIR, ctx)  # P0.11b: the proxy's context file, uploaded with the page
-    console.print(f"  [green]✓ Written to {out_path} ({len(html):,} bytes)[/green]")
+    console.print(f"  [green]✓ Written to {out_path} ({out_path.stat().st_size:,} bytes)[/green]")      # BUILD IC-10 (D9): the file's size
     summary_line = write_muse_summary(strategic, creative, ctx, update=st or None,   # P0.6 (D6) + P0.7 (D8): this run's counts and update
                                       dropped=list((info or {}).get("dropped") or []) if args.curveball else None,   # P0.7 r2 (E3 d)
                                       reply_file=(info or {}).get("reply_file") if args.curveball else None,

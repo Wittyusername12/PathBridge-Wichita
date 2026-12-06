@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "_note": "Wichita coverage map (P0.3 build, 2026-10-29) from §7.6: a NONE row stays unmapped (a gap, by id); PARTIAL rows point at their partial section; the six named users stay unmapped (0/6, Gate C's measure). The deliverable sections are P2–P4's work. BUILD B1 (11/03): prioritization-model → prioritization, use-of-funds → financials + use-of-funds, oracle-m2 (the $100K marketing allocation) → use-of-funds; maya, denise and robert → the prioritization block's worked cases (Jordan, Tanya and Luis: builds 2 and 4). BUILD B3 (11/09, D13): the deliverables' own sections — bottleneck-dashboard → bottlenecks, evidence; youth-handoff-failures → youth-handoffs; pilot-kpi-framework → kpi-framework; renewal-case → renewal-gates, renewal; oracle-m1 → plan, kpi-framework. BUILD IC-4 (11/13, D15): each requirement's link type and acceptance condition, and the six winning lines' links — requirements met, not merely linked; jordan, luis and the three campaign deliverables stay unlinked (P4).",
+ "_note": "Wichita coverage map (P0.3 build, 2026-10-29) from §7.6: a NONE row stays unmapped (a gap, by id); PARTIAL rows point at their partial section; the six named users stay unmapped (0/6, Gate C's measure). The deliverable sections are P2–P4's work. BUILD B1 (11/03): prioritization-model → prioritization, use-of-funds → financials + use-of-funds, oracle-m2 (the $100K marketing allocation) → use-of-funds; maya, denise and robert → the prioritization block's worked cases (Jordan, Tanya and Luis: builds 2 and 4). BUILD B3 (11/09, D13): the deliverables' own sections — bottleneck-dashboard → bottlenecks, evidence; youth-handoff-failures → youth-handoffs; pilot-kpi-framework → kpi-framework; renewal-case → renewal-gates, renewal; oracle-m1 → plan, kpi-framework. BUILD IC-4 (11/13, D15): each requirement's link type and acceptance condition, and the six winning lines' links — requirements met, not merely linked; jordan, luis and the three campaign deliverables stay unlinked (P4). BUILD IC-10 (11/25, D6 and D7): youth-outreach-kit, landlord-trust-campaign and anti-stigma-comms → deliverables (the Muse's new section, each item delivered as its assets), each condition the item's own word; jordan → the Architect's dashboard and luis → the Muse's deliverables, each condition a sentence naming the user with a need of the user's own quote. BUILD IC-10.1 (11/26, D3): youth-outreach-kit, landlord-trust-campaign and anti-stigma-comms → each condition an asset (the item's entry in deliverables, its title, audience, channel, owner, cost and measure and each of its pieces with words): a delivered item judged by its delivery, not by a word of it; luis's stays a sentence naming him with a need of his own quote.",
  "challenge": "wichita-2026-04-18",
  "tracks": {
   "oracle": {
@@ -307,12 +307,26 @@
   },
   "muse": {
    "youth-outreach-kit": {
-    "sections": [],
-    "note": null
+    "sections": [
+     "deliverables"
+    ],
+    "note": null,
+    "link": "implements",
+    "condition": {
+     "kind": "asset",
+     "section": "deliverables"
+    }
    },
    "landlord-trust-campaign": {
-    "sections": [],
-    "note": null
+    "sections": [
+     "deliverables"
+    ],
+    "note": null,
+    "link": "implements",
+    "condition": {
+     "kind": "asset",
+     "section": "deliverables"
+    }
    },
    "bilingual-pathway-messaging": {
     "sections": [
@@ -330,8 +344,15 @@
     }
    },
    "anti-stigma-comms": {
-    "sections": [],
-    "note": null
+    "sections": [
+     "deliverables"
+    ],
+    "note": null,
+    "link": "implements",
+    "condition": {
+     "kind": "asset",
+     "section": "deliverables"
+    }
    },
    "brand-system": {
     "sections": [
@@ -469,6 +490,41 @@
        "follow-through"
       ]
      }
+    ]
+   }
+  },
+  "jordan": {
+   "track": "architect",
+   "sections": [
+    "dashboard"
+   ],
+   "link": "implements",
+   "condition": {
+    "kind": "sentence",
+    "section": "dashboard",
+    "user": "jordan",
+    "phrases": [
+     "doors",
+     "phone calls",
+     "spreadsheets"
+    ]
+   }
+  },
+  "luis": {
+   "track": "muse",
+   "sections": [
+    "deliverables"
+   ],
+   "link": "implements",
+   "condition": {
+    "kind": "sentence",
+    "section": "deliverables",
+    "user": "luis",
+    "phrases": [
+     "one clear contact",
+     "contact",
+     "risk",
+     "support"
     ]
    }
   }

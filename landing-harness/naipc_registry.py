@@ -1070,6 +1070,78 @@ def merge_added(reg, path):
     return n, None
 
 
+REGISTRY_CHECK_FILE = "registry_check.json"     # BUILD IC-10.1 (D1): a track's page against its registry files, after both are written
+
+
+def check_page_registry(track, page_path, oracle_dir, records, added_path=None, contract=None, challenge=None):
+    """BUILD IC-10.1 (D1; I2: every figure a page shows is in its track's file). After a track has written its page and its registry
+    record: every registry span of the page (spans) against the files the hub reads for that page (pipeline.integrity_check) — the
+    Oracle's registry of this run (read_oracle: its checkpoints/registry.json, of this challenge and run) with the data it was built on,
+    by grammar (oracle_raw), and the contract's authority and aliases; and this track's own additions (`added_path`, its
+    checkpoints/registry_added.json; None for the Oracle's own page), merged as the hub merges them (merge_added). A span whose entry does
+    not show its text (shows, the one test) is a miss. Returns {"track", "spans", "miss", "ids" (each missed id once, sorted), "read"
+    (None, or what could not be read: a fixed reason, ids and an error's type — the registry readers' words), "words" (an error's
+    words, for the console only: registry_check records no text)} — ids and counts only, never a value. Never raises."""
+    out = {"track": track, "spans": 0, "miss": 0, "ids": [], "read": None}
+    try:
+        reg, why = read_oracle(oracle_dir, challenge)
+        if reg is None:
+            out["read"] = f"the Oracle's registry: {why}"
+            return out
+        raw = oracle_raw(oracle_dir)
+        if isinstance(raw, dict):
+            reg.set_data(raw, records)
+        c_ = contract if isinstance(contract, dict) else {}
+        reg.set_facts(c_.get("authority"), c_.get("aliases"))
+        if added_path is not None:
+            _n, w_ = merge_added(reg, added_path)
+            if w_:
+                out["read"] = f"the page's additions: {w_}"
+        sp = spans(Path(page_path).read_text(encoding="utf-8", errors="replace"))
+        bad = [pid for pid, shown in sp if not shows(reg.get(pid), shown)]
+        out.update(spans=len(sp), miss=len(bad), ids=sorted(set(bad)))
+    except Exception as e:  # noqa: BLE001 — live, a new check never stops a track (IC-8's rule)
+        out["read"] = f"not readable ({type(e).__name__})"    # BUILD IC-10.1 (P3.D1-record): the record names the type, as read() does
+        out["words"] = f"{type(e).__name__}: {str(e)[:120]}"   # the error's words: the console line's only
+    return out
+
+
+def registry_check_line(rec):
+    """BUILD IC-10.1 (D1): the check's console line — counts and ids only."""
+    t = rec.get("track")
+    if rec.get("read") and not rec.get("spans"):
+        return f"⚠ registry check ({t}): not read — {rec.get('words') or rec['read']}"     # BUILD IC-10.1 (P3.D1-record): the words, said
+    if rec.get("miss"):
+        ids_ = list(rec.get("ids") or [])
+        return (f"⚠ registry check ({t}): {rec['miss']} of {rec['spans']} figure span(s) on the page not in its registry files — "
+                f"{len(ids_)} id(s): {', '.join(ids_[:6])}{' …' if len(ids_) > 6 else ''}" + (f"; {rec['read']}" if rec.get("read") else ""))
+    return f"registry check ({t}): {rec.get('spans', 0)} figure span(s) on the page, each in its registry files" + (
+        f"; ⚠ {rec['read']}" if rec.get("read") else "")
+
+
+def registry_check(track, page_path, oracle_dir, records, checkpoints_dir, added=True, contract=None, challenge=None, run_id=None,
+                   build=None):
+    """BUILD IC-10.1 (D1): the check in the track — check_page_registry on the page just written (the track's additions read from
+    <checkpoints_dir>/registry_added.json when `added`), its record written to <checkpoints_dir>/registry_check.json (schema 1: the track,
+    run, build and invocation, the spans, the misses and their ids — no value), and its console line returned: said, never a stop.
+    Never raises."""
+    rec = check_page_registry(track, page_path, oracle_dir, records, (Path(checkpoints_dir) / ADDED_FILE) if added else None, contract,
+                              challenge)
+    inv = str(os.environ.get("NAIPC_INVOCATION_NUMBER") or "").strip()
+    doc = {"schema": SCHEMA, "track": track, "run_id": run_id, "build": build, "invocation": int(inv) if inv.isdigit() else None,
+           **{k: rec[k] for k in ("spans", "miss", "ids", "read")}}
+    wwhy = None
+    try:
+        p = Path(checkpoints_dir) / REGISTRY_CHECK_FILE
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+        tmp.write_bytes((json.dumps(doc, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+        os.replace(tmp, p)
+    except Exception as e:  # noqa: BLE001
+        wwhy = f"{type(e).__name__}: {str(e)[:120]}"
+    return registry_check_line(rec) + (f" (checkpoints/{REGISTRY_CHECK_FILE} not written: {wwhy})" if wwhy else "")
+
+
 def fill_units(facts):
     """BUILD IC-4 (D3): a measure's unit in one form — facts {id → fact} grouped by their key with the unit set aside; in a group where
     every fact that names a unit names the same one, a fact that names none takes it, with the id that gave it (`unit_from`, the first
@@ -2845,7 +2917,7 @@ class Registry:
             place, now_ = self._place_text(where), None
             if st in ("changed", "ambiguous") and place:
                 now_ = _debracket(norm(place))
-                now_ = now_ if len(now_) <= 400 else now_[:399].rsplit(" ", 1)[0] + "…"
+                now_ = now_ if len(now_) <= 400 else record_cut(now_, now_[:399].rsplit(" ", 1)[0] + "…", 400, "stale_now")   # IC-10 (D2)
             d = {"id": k, "words": e.get("shown") or e.get("written") or "", "sentence": e.get("quote") or "", "where": where,
                  "label": e.get("source") or where, "status": st, "now": now_, "why": why}
             self.stale[k] = d
@@ -3488,7 +3560,10 @@ def _quote_rx(w):
 
 def _sentence_around(t, a, b, n=200):
     """The sentence of `t` that holds [a, b): from the last stop or line break before it to the first after it, cut to about n
-    characters at word boundaries."""
+    characters at word boundaries. BUILD IC-10 (D3): read from the text with the note links' text left out (_marker_free, as _ctx
+    reads it), [a, b) moved by the markers before them — a quoted window never holds "[note N]"."""
+    t, spans_ = _marker_free(t)
+    a, b = _moved(a, spans_), _moved(b, spans_)
     lo = max([t.rfind(c, 0, a) for c in ("\n", ". ", "! ", "? ", "; ")] + [-1])
     lo = lo + 1 if lo >= 0 else 0
     his = [x for x in (t.find(c, b) for c in ("\n", ". ", "! ", "? ", "; ")) if x >= 0]
@@ -4388,6 +4463,62 @@ DISPLAY_POLICY = {
 }
 POLICY_VERSION = "ic8.1"
 FITS = []          # every fit of this process: {policy, fit, reason, measure, dest, track, source} — the dispositions read them (D3)
+CUTS = []          # BUILD IC-10 (D2): every display cut of this process (record_cut) — its site, helper, limit and lengths; no text
+CUTS_SCHEMA = "naipc.cuts/1"
+_CUT_HELPERS = frozenset({"cut", "name_cut", "_fmt", "fmt_value", "_fmt_pair", "win", "first_sentence", "record_cut", "_rec_cut",
+                          "value_words", "change_words", "_value_parts", "_entry_label", "_field_words_of"})
+
+
+def record_cut(stored, shown, limit, fn, unit="chars"):
+    """BUILD IC-10 (D2): one display cut, recorded — the site (the first caller outside the cutting helpers, as file:function), the
+    helper, its limit and unit, the stored text's length, and the shown text's length and sha256 (16) with its white space collapsed —
+    never a text. write_cuts writes the process's records after its page; A1′ finds a page's "…" by the shown text. → shown."""
+    if not (isinstance(stored, str) and isinstance(shown, str)) or shown == stored:
+        return shown
+    f = sys._getframe(1)
+    while f is not None and (f.f_code.co_name in _CUT_HELPERS                       # a helper, a comprehension, a lambda (a module's
+                             or (f.f_code.co_name.startswith("<") and f.f_code.co_name != "<module>")):   # own frame is a site)
+        f = f.f_back
+    norm = " ".join(shown.split())
+    CUTS.append({"site": f"{Path(f.f_code.co_filename).name}:{f.f_code.co_name}" if f is not None else "?", "fn": fn, "limit": limit,
+                 "unit": unit, "stored_len": len(stored), "shown_len": len(norm),
+                 "shown_sha": hashlib.sha256(norm.encode("utf-8", "surrogatepass")).hexdigest()[:16]})
+    return shown
+
+
+def write_cuts(cp_dir, track, run_id_=None, build_id=None):
+    """BUILD IC-10 (D2): this process's display cuts to checkpoints/cuts_<run id>.jsonl, written right after the page (so every cut the
+    page shows is in it): a header, then one line per distinct cut with its count n — ids, lengths and hashes only. Each line carries the
+    invocation that wrote it, and the run's other invocations' lines are kept (Dispositions.write's rule). None, or why it was not
+    written. Never raises."""
+    try:
+        p = Path(cp_dir) / f"cuts_{re.sub(r'[^A-Za-z0-9_.-]', '_', str(run_id_ or 'norun'))}.jsonl"
+        inv_n = os.environ.get("NAIPC_INVOCATION_NUMBER", "").strip()
+        inv_ = {"invocation_id": os.environ.get("NAIPC_INVOCATION_ID", "").strip() or None, "invocation_number": int(inv_n) if inv_n.isdigit() else None}
+        by = {}
+        for c in CUTS:
+            k = (c["site"], c["fn"], c["limit"], c["unit"], c["shown_len"], c["shown_sha"])
+            by.setdefault(k, dict(c, n=0))["n"] += 1
+        keep, cur = [], None
+        if p.is_file():
+            for ln in p.read_text(encoding="utf-8").splitlines():
+                try:
+                    x = json.loads(ln)
+                except ValueError:
+                    continue
+                if isinstance(x, dict) and x.get("line") == "header":
+                    cur = x.get("invocation_id")
+                if isinstance(x, dict) and (x.get("invocation_id") or cur) != inv_["invocation_id"]:
+                    keep.append(ln)
+        head = {"line": "header", "schema": CUTS_SCHEMA, "build": build_id, "track": track, "run_id": run_id_, **inv_, "cuts": len(by)}
+        lines = [head] + [dict(v, line="cut", **inv_) for v in by.values()]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+        tmp.write_text("".join(k_ + "\n" for k_ in keep) + "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines), encoding="utf-8")
+        os.replace(tmp, p)
+        return None
+    except Exception as e:  # noqa: BLE001
+        return f"{type(e).__name__}: {e}"
 
 
 def _excerpt(stored, reg, track, hard):
@@ -4411,6 +4542,12 @@ def _whole_leading(stored, reg, track, hard):
             break
         keep = cand
     return keep.rstrip()
+
+
+def _has_words(text):
+    """BUILD IC-10 (D5): whether a shown text holds a word (a letter or a digit) — a link or a text whose shown words are none is not
+    taken (F-D11-2: Block 1's stored sentence whose token names nothing now showed an empty description)."""
+    return isinstance(text, str) and re.search(r"\w", text) is not None
 
 
 def _ends_whole(text):
@@ -4454,7 +4591,7 @@ def fit_shown(stored, reg, policy, dest=None, track=None, chain=None, count_boun
             t = _whole_leading(t, reg, track, hard) if t else ""
             if t:
                 return done(t, "trimmed", "base_incomplete", measure(shown_text(t, reg, track)))
-        else:
+        elif _has_words(shown_text(stored, reg, track)):    # BUILD IC-10 (D5): a text whose shown words are none is not taken
             n = measure(shown_text(stored, reg, track))
             if n <= hard:
                 return done(stored, "kept_valid", "over_target" if target and n > target else "within", n)
@@ -4472,13 +4609,15 @@ def fit_shown(stored, reg, policy, dest=None, track=None, chain=None, count_boun
             continue
         t, fit, reason = fit_shown(txt, reg, pol | {"key": key}, dest, track, None, count_bound, bool(opts.get("incomplete")), src_)
         FITS.pop()
-        if t:
+        if t and _has_words(shown_text(t, reg, track)):         # BUILD IC-10 (D5, F-D11-2): a link only when its shown text holds words
             return done(t, "rejected_kept_base" if src_ == "base" else "fallback_default", f"{src_}:{reason}", measure(shown_text(t, reg, track)))
     return done("", "omitted", "no_chain", 0)
 
 
-def _row(hard, const, excerpt=True, target=None, owner="D1: the site's own constant, now on the shown text"):
-    return {"dest": "body", "unit": "code points", "target": target, "target_src": None, "hard": hard, "owner": owner, "excerpt": excerpt,
+def _row(hard, const, excerpt=True, target=None, owner="D1: the site's own constant, now on the shown text", dest="body"):
+    """A policy row. BUILD IC-10.1 (D2): `dest` — where the site prints the text: "body" (the page's text), "title" (an element's title
+    attribute), "head", "header"; the acceptance reads an excerpt where its row says."""
+    return {"dest": dest, "unit": "code points", "target": target, "target_src": None, "hard": hard, "owner": owner, "excerpt": excerpt,
             "const": const, "version": POLICY_VERSION}
 
 
@@ -4494,7 +4633,8 @@ DISPLAY_POLICY.update({        # BUILD IC-8 (d1c): one row per kind of text; har
     "oracle.financial.why": _row(300, "oracle_harness.py stage_financial_model: a material outcome's why, cut at 300"),
     "oracle.financial.source_words": _row(200, "oracle_harness.py stage_financial_model: a proxy value's source words, cut at 200"),
     "oracle.financial.source": _row(400, "oracle_harness.py stage_financial_model: an outcome's source [:400]"),
-    "oracle.financial.partial": _row(600, "oracle_harness.py stage_financial_model: the partial note, cut at 600"),
+    "oracle.financial.partial": _row(600, "oracle_harness.py stage_financial_model: the partial note, cut at 600", dest="title"),   # IC-10.1
+    #                           (D2): printed in each "partial" marker's title (oracle template: title="{{ … .partial }}"), never the body
     "oracle.diagram.text": _row(None, "oracle_harness.py _dg_text: its caps (labels 60, edges 40, tips 240)"),
     "oracle.diagram.tip": _row(None, "oracle_harness.py DIAGRAM_TIP_CHARS"),
     "oracle.derived.label": _row(None, "oracle_harness.py DERIVED_LABEL_CHARS"),
@@ -4556,6 +4696,65 @@ def fit_cap(text, key, hard, reg=None, track=None, chain=None, dest=None, target
     if not (isinstance(text, str) and text.strip()) and not chain:
         return text if isinstance(text, str) else ""
     return fit_shown(text, reg, fit_row(key, hard, target), dest, track, chain)[0]
+
+
+# BUILD IC-10.1 (D2): a fit site whose text Python composes — its composer, a function of its stored parts (the harness's own: the site
+# calls it), and where a run keeps those parts (its track's checkpoints file, the path inside it). composed_text makes the text again
+# from a run's files; the acceptance finds the fit's key by it and keeps no copy of the composer. Found by script (P1.inv-D2): one site.
+# BUILD IC-10.1 (P3.D2-class): the inventory again by what each site's text is — a helper's text of one stored value counts too: the
+# source words (cite_words, which changes 33 of the 121 live sources on record) given a composer of one row; the others named.
+def partial_note(rows):
+    """BUILD IC-10.1 (D2): the SROI's partial note — "partial — counted on the valued outcomes only; material, not valued: <each outcome
+    (its why)>" over the materiality rows whose status is "material, not valued" (stage_financial_model's words, as it composed them
+    inline before IC-10.1)."""
+    nv_ = "; ".join(f"{r_['outcome']} ({r_['why']})" for r_ in rows or () if r_["status"] == "material, not valued")
+    return f"partial — counted on the valued outcomes only; material, not valued: {nv_}"
+
+
+def cite_words(text):
+    """BUILD IC-10.1 (P3.D2-class): the model's source tags in plain words — out_text's "entry" form over NR.clean_text (its tags as
+    words, its tokens kept for build_registry's resolver): oracle_harness.cite_words's body (BUILD IC-4 D7, IC-5 Phase 4), moved here so
+    that the composer of the site that fits it is the registry's, which the acceptance calls; oracle_harness.cite_words calls this.
+    Not text → as it is."""
+    if not isinstance(text, str):
+        return text
+    import naipc_requirements as _NR    # beside this module in every folder, as the requirements module imports this one
+    return out_text(_NR.clean_text(text), "entry")
+
+
+def source_words(row):
+    """BUILD IC-10.1 (P3.D2-class): a modeled proxy value's source in words, as stage_financial_model fits it
+    (oracle.financial.source_words): the outcome's source, "no source" when it has none, through cite_words — the site's composer, one
+    text per outcome row."""
+    return cite_words(str(row.get("source") or "no source"))
+
+
+FIT_COMPOSERS = {"oracle.financial.partial": {"composer": "partial_note", "file": "financial_model.json", "parts": ("data", "materiality")},
+                 # BUILD IC-10.1 (P3.D2-class): one text per row ("each") — every outcome of the master analysis the stage read (it fits
+                 # the modeled ones' source words: a text more matches no key)
+                 "oracle.financial.source_words": {"composer": "source_words", "file": "master_analysis.json",
+                                                   "parts": ("data", "sroi_outcomes"), "each": True}}
+
+
+def composed_text(policy, checkpoints_dir):
+    """BUILD IC-10.1 (D2): the text a composed fit site fitted, made again by its composer (FIT_COMPOSERS) from a run's stored parts in
+    `checkpoints_dir` — None when the policy has no composer or its parts are not there (a run whose stage did not compose it). Never
+    raises. BUILD IC-10.1 (P3.D2-class): a composer of one row ("each") gives one text per row of its parts (each a dict): a list."""
+    c = FIT_COMPOSERS.get(policy)
+    if not c:
+        return None
+    try:
+        v = json.loads((Path(checkpoints_dir) / c["file"]).read_text(encoding="utf-8"))
+        for k in c["parts"]:
+            v = v.get(k) if isinstance(v, dict) else None
+        if not isinstance(v, list):
+            return None
+        f_ = globals()[c["composer"]]
+        if c.get("each"):
+            return [t_ for t_ in (f_(r_) for r_ in v if isinstance(r_, dict)) if isinstance(t_, str)]
+        return f_(v)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def fit_text(text, policy, reg=None, track=None, chain=None, dest=None):
@@ -7088,13 +7287,26 @@ _NOTE_TEXT = re.compile(r" ?\[note \d+\]")      # BUILD IC-7 (D9): a note link's
 _CTX_TEXT = []                                   # (the page's text, its markers' spans, the text without them) — the last page read
 
 
-def _ctx(text, at, n=60):
-    """An excerpt: 60 characters each side of `at` in the page's text. BUILD IC-7 (D9, G11): cut from the text with the note links'
-    text left out ("[note N]"), so a quoted excerpt never holds a marker; `at` moved by the markers before it."""
+def _marker_free(text):
+    """BUILD IC-10 (D3): (the text without its note links' text, the markers' spans) — the one reading both window functions quote from
+    (_ctx since IC-7 D9, _sentence_around since IC-10), so no quoted window holds a marker. The last text read is kept."""
+    if not isinstance(text, str):
+        return text, []
     if not _CTX_TEXT or _CTX_TEXT[0][0] is not text:
         _CTX_TEXT[:] = [(text, [(m.start(), m.end()) for m in _NOTE_TEXT.finditer(text)], _NOTE_TEXT.sub("", text))]
-    _t, spans, clean = _CTX_TEXT[0]
-    at = max(0, at - sum(min(e, at) - s for s, e in spans if s < at))
+    return _CTX_TEXT[0][2], _CTX_TEXT[0][1]
+
+
+def _moved(at, spans):
+    """BUILD IC-10 (D3): a position of the text moved by the markers before it — the same place in _marker_free's text."""
+    return max(0, at - sum(min(e, at) - s for s, e in spans if s < at))
+
+
+def _ctx(text, at, n=60):
+    """An excerpt: 60 characters each side of `at` in the page's text. BUILD IC-7 (D9, G11): cut from the text with the note links'
+    text left out ("[note N]"), so a quoted excerpt never holds a marker; `at` moved by the markers before it (IC-10 D3: _marker_free)."""
+    clean, spans = _marker_free(text)
+    at = _moved(at, spans)
     a, b = max(0, at - n), min(len(clean), at + n)
     return ("…" if a else "") + re.sub(r"\s+", " ", clean[a:b]).strip() + ("…" if b < len(clean) else "")
 
@@ -7637,7 +7849,8 @@ def resolve_track_units(reg, value, track=None, html=False, base_of=None, sink=N
                 elif link == "generic" and generic:
                     return generic
             return ""
-        r = resolve_unit(reg, value, track, html)
+        b_ = base_of(path) if callable(base_of) else None      # BUILD IC-10 (D4): a StageError live takes Block 1's text, else the default
+        r = resolve_unit(reg, value, track, html, base=b_ if isinstance(b_, str) else None, default=dflt)
         if not r["chain"]:
             if r["omitted"] and isinstance(sink, list):
                 sink.append({"path": path, "disposition": "omitted", "reason": "token_names_nothing", "n": len(r["omitted"]),

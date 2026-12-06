@@ -751,6 +751,34 @@ details .inn{padding:16px;font-size:13px;color:var(--text-sec);line-height:1.7}
     </div>
   </section>
 
+  {% if deliverables %}
+  <!-- ═══ CAMPAIGN DELIVERABLES (BUILD IC-10, D6): the brief's items the map links here, delivered as finished assets ═══ -->
+  <section id="sec-deliverables" data-sec="deliverables" data-sec-items="{{ deliverables | length | py }}"{{ CA.get('deliverables', '') | built }}>
+    <div class="sec-label" data-cov-skip><span data-num-exempt="a section number">07</span> &middot; Campaign Deliverables</div>
+    <div class="sec-title" data-cov-skip>The brief's campaign items, delivered</div>
+    {% if deliverables_note %}<p class="deliv-note" style="font-size:.82rem;font-style:italic;color:var(--muted);margin:0 0 14px">{{ deliverables_note | py }}</p>{% endif %}
+    {% for d in deliverables %}
+    <article class="deliverable glass" data-deliverable="{{ d.item | py }}" style="padding:20px;margin:0 0 18px">
+      {# BUILD IC-10.1 (D3): the brief item it answers, in the contract's words (a reader's label, never a sentence the checker reads);
+         each field and piece marked for the asset condition (naipc_requirements: data-asset-field, data-asset-piece) #}
+      {% if d.brief %}<p class="deliv-brief" data-cov-skip style="font-size:.78rem;color:var(--muted);margin:0 0 6px">The brief's item: <span data-verbatim="the brief's own words">{{ d.brief | org }}</span></p>{% endif %}
+      <h3 style="font-size:17px;margin:0 0 8px" data-asset-field="title">{{ d.title | model_html }}</h3>
+      <p style="margin:0 0 10px;font-size:.9rem"><strong data-cov-skip>For:</strong> <span data-asset-field="audience">{{ d.audience | model_html }}</span>
+        · <strong data-cov-skip>Channel:</strong> <span data-asset-field="channel">{{ d.channel | model_html }}</span>
+        · <strong data-cov-skip>Owner:</strong> <span data-asset-field="owner">{{ d.owner | model_html }}</span>
+        · <strong data-cov-skip>Cost:</strong> <span data-asset-field="cost">{{ d.cost | model_html }}</span></p>
+      {% for p in d.pieces %}
+      <div class="deliv-piece" data-asset-piece style="border-left:3px solid var(--accent, #6a5acd);padding:6px 12px;margin:10px 0">
+        <h4 style="font-size:14px;margin:0 0 4px">{{ p.title | model_html }}{% if p.kind %} <span style="font-weight:400;color:var(--muted)">({{ p.kind | model_html }})</span>{% endif %}</h4>
+        <p style="margin:0;white-space:pre-line">{{ p.text | model_html }}</p>
+      </div>
+      {% endfor %}
+      <p style="margin:10px 0 0;font-size:.9rem"><strong data-cov-skip>How it is measured:</strong> <span data-asset-field="measure">{{ d.measure | model_html }}</span></p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
   <!-- ═══ CROSS-TRACK LINKS ═══ -->
   <section id="sec-synergy" data-sec="synergy"{{ CA.get('synergy', '') | built }}>
     <div class="sec-label" data-cov-skip>Full Stack Synergy</div>

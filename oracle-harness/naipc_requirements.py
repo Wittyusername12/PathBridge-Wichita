@@ -598,7 +598,10 @@ ANSWER_TRACKS = ("oracle", "muse")   # the model answers the brief on these page
 LINK_TYPES = ("implements", "supports", "verifies")
 CONDITION_KEYS = {"sentence": ("kind", "section", "user", "phrases"), "table": ("kind", "section", "columns"),
                   "figure": ("kind", "section", "figure"), "review": ("kind", "why"), "all": ("kind", "children"),
-                  "languages": ("kind", "section", "langs")}      # BUILD IC-5 (D10): a part of the section in each language named
+                  "languages": ("kind", "section", "langs"),      # BUILD IC-5 (D10): a part of the section in each language named
+                  "asset": ("kind", "section")}      # BUILD IC-10.1 (D3): the item delivered as an asset — its entry, fields and pieces
+ASSET_FIELDS = ("title", "audience", "channel", "owner", "cost", "measure")   # BUILD IC-10.1 (D3): an asset entry's fields (data-asset-field)
+_WORDY = re.compile(r"[^\W_]")     # BUILD IC-10.1 (D3): words — a letter or a digit of any script
 REQ_STATUS = ("PASS", "REVIEW", "FAIL")      # met · needs review (never green by itself) · not met
 FIGURE_KINDS = ("MEASURED", "DERIVED", "EXTERNAL", "MODELED")      # the registry's kinds (naipc_registry.KINDS)
 UNIT_TAGS = frozenset("p li td th dd dt div blockquote figcaption caption pre section article header footer main aside".split())
@@ -660,6 +663,8 @@ SECTIONS = {
         ("pitch", "sec-pitch", "Partner pitch", "the one-page partner recruitment pitch", "static"),
         ("kpis", "sec-kpis", "05 Success Metrics", "the campaign KPI targets", "static"),
         ("calculator", "sec-calculator", "06 Reach Calculator", "budget and partner sliders that recompute reach (drawn by the script)", "js"),
+        ("deliverables", "sec-deliverables", "07 Campaign Deliverables", "each brief item the map links here, delivered as its pieces with its "
+         "audience, channel, owner, cost and measure (BUILD IC-10, D6)", "static"),
         ("synergy", "sec-synergy", "Full-stack synergy", "the fixed links to the other two tracks", "fixed"),
         ("how-built", "sec-how-built", "How this campaign was built", "the fixed process description", "fixed"),
         ("who-serves", "sec-who-serves", "Who this serves", "one generated sentence naming the audience (inside how-built)", "static"),
@@ -837,7 +842,17 @@ def validate_map(m, doc):
                 P += _entry_problems(v, None, f"{key}.{k}", False)
                 if isinstance(_strip(v), dict):
                     P += _condition_entry_problems(v, _strip(v).get("track"), f"{key}.{k}", user_ids(doc))
+                    if "asset" in condition_kinds(_strip(v).get("condition")):        # BUILD IC-10.1 (D3)
+                        P.append(f"{key}.{k}.condition: an asset condition is an item's own (its entry is the item's data-deliverable) — "
+                                 f"a {label} has none")
     return P
+
+
+def condition_kinds(c):
+    """BUILD IC-10.1 (D3): the kinds an acceptance condition holds (an "all"'s children's too)."""
+    if not isinstance(c, dict):
+        return set()
+    return {c.get("kind")} | {k for x in (c.get("children") or [] if c.get("kind") == "all" else []) for k in condition_kinds(x)}
 
 
 def _condition_entry_problems(v, track, where, users):
@@ -866,7 +881,7 @@ def condition_problems(c, track, where, users, depth=0):
         return [f"{where}: an object whose kind is one of {', '.join(CONDITION_KEYS)}"]
     k, P = c["kind"], []
     P += [f"{where}.{x}: unknown key (a {k} condition has {', '.join(CONDITION_KEYS[k])})" for x in c if x not in CONDITION_KEYS[k]]
-    if k in ("sentence", "table", "figure", "languages"):
+    if k in ("sentence", "table", "figure", "languages", "asset"):
         names = [n for n, *_ in SECTIONS[track]]
         if c.get("section") not in names:
             P.append(f"{where}.section: a section of the {track} catalogue ({', '.join(names)}), got {c.get('section')!r}")
@@ -889,7 +904,7 @@ def condition_problems(c, track, where, users, depth=0):
     elif k == "review":
         if not _text(c.get("why")):
             P.append(f"{where}.why: what the operator reviews (non-empty text)")
-    else:
+    elif k == "all":         # BUILD IC-10.1 (D3): by name — a kind of its own (asset: its keys and section above) is no compound criterion
         ch = c.get("children")
         if not (isinstance(ch, list) and len(ch) >= 2):
             P.append(f"{where}.children: two or more conditions (a compound criterion, split into its parts)")
@@ -982,6 +997,24 @@ def run_id():
 
 def _attr(name, value):
     return f' {name}="{html.escape(value, quote=True)}"'
+
+
+def mapped_items(doc, cmap, track, section):
+    """BUILD IC-10 (D6): [(item id, its words)] of the track's items the map links to `section`, in the contract's order."""
+    return [(it["id"], clean_text(it["text"])) for it in (doc.get("tracks") or {}).get(track, {}).get("items") or []
+            if section in map_sections(cmap, track, it["id"])]
+
+
+def env_mapped_items(track, section):
+    """BUILD IC-10 (D6): mapped_items over the contract pipeline.py exported and the map beside it — [] without either. Never raises."""
+    try:
+        if not os.environ.get("NAIPC_REQUIREMENTS", "").strip():
+            return []
+        doc = from_env()
+        cmap, _p, _m = map_for_check(os.environ["NAIPC_REQUIREMENTS"].strip(), doc)
+        return mapped_items(doc, cmap, track, section) if cmap else []
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def section_attrs(doc, cmap, track):
@@ -1084,7 +1117,8 @@ class _Page(HTMLParser):
         if tag in VOID:
             return
         el = {"tag": tag, "sec": None, "skip": False, "row": None, "cell": None, "label": None, "table": None, "th": None, "uid": None,
-              "lang": (a.get("lang") or "").strip().lower() or None}          # BUILD IC-5 (D10): an element's own language
+              "lang": (a.get("lang") or "").strip().lower() or None,          # BUILD IC-5 (D10): an element's own language
+              "asset": None, "afield": None, "apiece": None}                  # BUILD IC-10.1 (D3): an asset entry, its field, its piece
         if tag == "a" and "data-brief-link" in a:                # a panel link: its words are one label of the row's "l" cell
             row, cell, _ = self._row_cell()
             if row is not None and cell == "l":
@@ -1094,7 +1128,7 @@ class _Page(HTMLParser):
             items = a.get("data-sec-items")
             self.secs.append({"name": a.get("data-sec", ""), "id": a.get("id", ""), "req": a.get("data-req", "").split(),
                               "user": a.get("data-user", "").split(), "items": int(items) if re.fullmatch(r"-?[0-9]+", (items or "").strip()) else None,
-                              "text": [], "units": {}, "tables": [], "provs": [], "kinds": [], "langs": {}})
+                              "text": [], "units": {}, "tables": [], "provs": [], "kinds": [], "langs": {}, "assets": []})
             el["sec"] = len(self.secs) - 1
         elif tag in EXCLUDED or "data-cov-skip" in a or "data-brief-panel" in a:
             el["skip"] = True
@@ -1115,6 +1149,15 @@ class _Page(HTMLParser):
             if tag in UNIT_TAGS:
                 self._uid += 1
                 el["uid"] = self._uid
+            if "data-deliverable" in a:        # BUILD IC-10.1 (D3): an item delivered as an asset — its entry, its fields, its pieces
+                self.secs[s_]["assets"].append({"id": a.get("data-deliverable", ""), "fields": {}, "pieces": []})
+                el["asset"] = (s_, len(self.secs[s_]["assets"]) - 1)
+            ent_ = next((x["asset"] for x in reversed(self.stack + [el]) if x.get("asset") is not None), None)
+            if ent_ is not None and a.get("data-asset-field"):
+                el["afield"] = (ent_, a["data-asset-field"])
+            elif ent_ is not None and "data-asset-piece" in a:
+                self.secs[ent_[0]]["assets"][ent_[1]]["pieces"].append([])
+                el["apiece"] = (ent_, len(self.secs[ent_[0]]["assets"][ent_[1]]["pieces"]) - 1)
         if "data-brief-row" in a:
             self.rows.append({"id": a.get("data-brief-row", ""), "answer_src": a.get("data-brief-answer", ""), "q": [], "a": [], "l": [], "labels": []})
             el["row"] = len(self.rows) - 1
@@ -1159,6 +1202,17 @@ class _Page(HTMLParser):
             self.secs[th[0]]["tables"][th[1]][th[2]].append(data)
         if data.strip().startswith(PENDING):
             return
+        for el in reversed(self.stack):          # BUILD IC-10.1 (D3): an asset's field owns its words (its own element a heading or
+            if el.get("afield") is not None:     # not); a piece its words, a skipped element inside it (its heading) apart
+                (s_, i_), f_ = el["afield"]
+                self.secs[s_]["assets"][i_]["fields"].setdefault(f_, []).append(data)
+                break
+            if el.get("apiece") is not None:
+                (s_, i_), j_ = el["apiece"]
+                self.secs[s_]["assets"][i_]["pieces"][j_].append(data)
+                break
+            if el["skip"] or el.get("asset") is not None or el["sec"] is not None:
+                break
         for el in reversed(self.stack):                          # the innermost block owns the text; an excluded element hides it
             if el["skip"]:
                 return
@@ -1202,7 +1256,8 @@ def parse_page(page_html):
     blocks = {}
     for s in pp.secs:
         b = blocks.setdefault(s["name"], {"name": s["name"], "count": 0, "ids": [], "req": [], "user": [], "items": None, "text": "",
-                                          "units": [], "tables": [], "provs": [], "kinds": [], "langs": {}})   # IC-4 (D15); IC-5 (D10)
+                                          "units": [], "tables": [], "provs": [], "kinds": [], "langs": {},     # IC-4 (D15); IC-5 (D10)
+                                          "assets": []})                      # BUILD IC-10.1 (D3): each asset entry, its fields and pieces
         b["count"] += 1
         b["ids"].append(s["id"])
         b["req"] += [x for x in s["req"] if x not in b["req"]]
@@ -1216,6 +1271,8 @@ def parse_page(page_html):
         b["kinds"] += [x for x in s["kinds"] if x not in b["kinds"]]
         for lg, parts in s["langs"].items():         # BUILD IC-5 (D10): each language's text in the section
             b["langs"][lg] = (b["langs"].get(lg, "") + " " + _collapse(parts)).strip()
+        b["assets"] += [{"id": x["id"], "fields": {f: _collapse(v) for f, v in x["fields"].items()},     # BUILD IC-10.1 (D3)
+                         "pieces": [_collapse(p_) for p_ in x["pieces"]]} for x in s.get("assets") or []]
     rows = [{"id": r["id"], "answer_src": r["answer_src"], "q": _collapse(r["q"]), "a": _collapse(r["a"]), "l": _links_cell(r)} for r in pp.rows]
     return {"blocks": blocks, "metas": pp.metas, "ids": pp.ids, "rows": rows, "links": pp.links, "error": err}
 
@@ -1414,7 +1471,9 @@ def evaluate_condition(c, blocks, names, carry=None, echoes=()):
     named column; figure: a registry figure of the named id, or of the named kind, in the section; review: never PASS; all: PASS only when
     every child passes, FAIL when one fails. carry: (attribute, id) — the section counts only when it carries the requirement's id (an
     item's data-req, a user's data-user); None for a winning line (its link is the map's sections). echoes: the brief's own words
-    (echo_words) — a run of ECHO_RUN or more of them, in order, is taken out of a unit before its sentences are read."""
+    (echo_words) — a run of ECHO_RUN or more of them, in order, is taken out of a unit before its sentences are read.
+    BUILD IC-10.1 (D3): asset — an item's own (carry ("req", id)): the section holds its entry (data-deliverable="<id>"), its fields
+    (ASSET_FIELDS) each with words, and one piece or more, each with words; a delivered item judged by its delivery."""
     k = c.get("kind") if isinstance(c, dict) else None
     if k == "review":
         return {"kind": k, "status": "REVIEW", "why": "needs review: " + str(c.get("why") or "")}
@@ -1423,7 +1482,7 @@ def evaluate_condition(c, blocks, names, carry=None, echoes=()):
         st = ("FAIL" if not ch or any(x["status"] == "FAIL" for x in ch) else "REVIEW" if any(x["status"] == "REVIEW" for x in ch) else "PASS")
         return {"kind": k, "status": st, "why": f"{sum(1 for x in ch if x['status'] == 'PASS')} of {len(ch)} parts met"
                 + "".join(f"; part {i + 1} {x['status']}: {x['why']}" for i, x in enumerate(ch) if x["status"] != "PASS"), "children": ch}
-    if k not in ("sentence", "table", "figure", "languages"):
+    if k not in ("sentence", "table", "figure", "languages", "asset"):
         return {"kind": k, "status": "FAIL", "why": "not a condition"}
     b = blocks.get(c.get("section"))
     if b is None:
@@ -1431,6 +1490,21 @@ def evaluate_condition(c, blocks, names, carry=None, echoes=()):
     if carry and carry[1] not in (b.get(carry[0]) or []):
         return {"kind": k, "status": "FAIL", "why": f"the section {c.get('section')!r} does not carry {carry[1]!r} (its data-{carry[0]}): "
                                                    "the page was built from another map"}
+    if k == "asset":            # BUILD IC-10.1 (D3): the item's entry, its fields and its pieces, each with words
+        if not carry or carry[0] != "req":
+            return {"kind": k, "status": "FAIL", "why": "an asset condition is an item's own: its entry is the item's data-deliverable"}
+        ents = [x for x in b.get("assets") or [] if x.get("id") == carry[1]]
+        if not ents:
+            return {"kind": k, "status": "FAIL", "why": f"the section {c['section']!r} holds no entry for {carry[1]!r} (data-deliverable)"}
+        e_ = ents[0]
+        empty = [f for f in ASSET_FIELDS if not _WORDY.search((e_.get("fields") or {}).get(f) or "")]
+        bad = [str(i) for i, p_ in enumerate(e_.get("pieces") or [], 1) if not _WORDY.search(p_ or "")]
+        miss = ([f"no words in its {', '.join(empty)}"] if empty else []) + ([] if e_.get("pieces") else ["no piece"]) + (
+            [f"no words in its piece {', '.join(bad)}"] if bad else [])
+        if miss:
+            return {"kind": k, "status": "FAIL", "why": f"the entry for {carry[1]!r} in {c['section']!r}: " + "; ".join(miss)}
+        return {"kind": k, "status": "PASS", "why": f"the entry for {carry[1]!r} in {c['section']!r}: its {', '.join(ASSET_FIELDS)} each "
+                                                   f"with words, and {len(e_['pieces'])} piece(s), each with words"}
     if k == "languages":        # BUILD IC-5 (D10): each language's part holds its own sentence (three words or more)
         parts = b.get("langs") or {}
         miss = [lg for lg in c.get("langs") or []
@@ -2757,12 +2831,92 @@ def _fmt(v, n=40):
         return str(_norm(round(v, 6)) if isinstance(v, float) else v)
     s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, separators=(",", ":"), default=str)
     s = " ".join(s.split())
-    return s if len(s) <= n else s[:n - 1] + "…"
+    return s if len(s) <= n else _rec_cut(s, s[:n - 1] + "…", n, "_fmt")      # BUILD IC-10 (D2): recorded
 
 
 def fmt_value(v, n=40):
     """A value as the change list prints it: text cut at `n` characters with "…", numbers plain, an absent side "(absent)"."""
     return _fmt(v, n)
+
+
+_REF_KEY = re.compile(r"(?:^|_)(?:ref|id|ids)$")       # BUILD IC-10 (D1): an internal reference's key (salary_ref): never shown
+
+
+def _field_words_of(k):
+    try:
+        import naipc_registry as _REG
+        return _REG.field_words(k)
+    except ImportError:
+        return str(k).replace("_", " ")
+
+
+def _entry_label(x):
+    """BUILD IC-10 (D1): an object's own label — its first text among name, label, role, title, channel and phase_name, else its first
+    text of any key that is not a reference; "" when it has none."""
+    if not isinstance(x, dict):
+        return ""
+    for k in ("name", "label", "role", "title", "channel", "phase_name", "persona", "headline"):
+        if isinstance(x.get(k), str) and x[k].strip():
+            return " ".join(x[k].split())
+    return next((" ".join(v.split()) for k, v in x.items() if isinstance(v, str) and v.strip() and not _REF_KEY.search(str(k))), "")
+
+
+def _num_words(v):
+    """A number as words show it: a whole number of five or more digits with its thousands marked (76,000), else as _fmt prints it."""
+    if isinstance(v, int) and not isinstance(v, bool) and abs(v) >= 10000:
+        return f"{v:,}"
+    return _fmt(v, 40)
+
+
+def value_words(v, n=80):
+    """BUILD IC-10 (D1): a value in a reader's words — never JSON, never a bracket, a brace or a quoted key. A number as _num_words shows
+    it; true and false as yes and no; None (or an absent side) as "none"; a text itself, cut at n by cut() (recorded, D2); a list of
+    texts or numbers joined in words; an object as "<field words> <value>; …" without its internal reference ids (keys ending ref or
+    id); a list of objects by each entry's own label in curly quotes. Plain text (the caller escapes it)."""
+    if v is None or (isinstance(v, dict) and v == ABSENT):
+        return "none"
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, (int, float)):
+        return _num_words(v)
+    if isinstance(v, str):
+        return cut(" ".join(v.split()), n)
+    if isinstance(v, dict):
+        parts = [f"{_field_words_of(k)}: " + (f"\u201c{value_words(x, n)}\u201d" if isinstance(x, str) else value_words(x, n))
+                 for k, x in v.items() if not _REF_KEY.search(str(k))]
+        return cut("; ".join(parts), n) if parts else "none"
+    if isinstance(v, (list, tuple)):
+        if not v:
+            return "none"
+        if all(isinstance(x, dict) for x in v):
+            return cut(", ".join(f"\u201c{_entry_label(x) or f'entry {k + 1}'}\u201d" for k, x in enumerate(v)), n)
+        ws = [value_words(x, n) for x in v]
+        return cut(ws[0] if len(ws) == 1 else ", ".join(ws[:-1]) + " and " + ws[-1], n)
+    return cut(" ".join(str(v).split()), n)
+
+
+def change_words(old, new, label, n=80):
+    """BUILD IC-10 (D1): a change of a value as rows a reader reads — [(row name, the old side's words, the new side's words)]. Two lists
+    of objects: one row per entry that differs, by its position and its own label ("<label>, entry 2 (“<its label>”)"), with only its
+    changed fields ("role “A”" → "role “B”"); an entry added or removed shows "none" on its missing side. Anything else: one row,
+    value_words on each side. Reference ids are never shown."""
+    def side(x, keys):
+        return "; ".join(f"{_field_words_of(k)} " + (f"\u201c{value_words(x.get(k), n)}\u201d" if isinstance(x.get(k), str) else value_words(x.get(k), n))
+                         for k in keys) or "none"
+    if isinstance(old, list) and isinstance(new, list) and all(isinstance(x, dict) for x in old + new) and (old or new):
+        rows = []
+        for k in range(max(len(old), len(new))):
+            a, b = (old[k] if k < len(old) else None), (new[k] if k < len(new) else None)
+            if a == b:
+                continue
+            name = f"{label}, entry {k + 1}" + (f" (\u201c{_entry_label(a or b)}\u201d)" if _entry_label(a or b) else "")
+            if a is None or b is None:
+                rows.append((name, "none" if a is None else value_words(a, n), "none" if b is None else value_words(b, n)))
+                continue
+            keys = [k_ for k_ in list(a) + [x for x in b if x not in a] if a.get(k_) != b.get(k_) and not _REF_KEY.search(str(k_))]
+            rows.append((name, side(a, keys), side(b, keys)))
+        return rows or [(label, value_words(old, n), value_words(new, n))]
+    return [(label, value_words(old, n), value_words(new, n))]
 
 
 def _counts(e):
@@ -3066,7 +3220,8 @@ def name_cut(values, quote=True, n=None):
     if not quote and len(vals) == 1 and isinstance(vals[0], str):
         s = vals[0]
     else:
-        s = ", ".join(json.dumps(v, ensure_ascii=False, default=str) for v in vals)
+        s = ", ".join(value_words(v, NAME_CHARS) if isinstance(v, (list, dict, tuple)) else json.dumps(v, ensure_ascii=False, default=str)
+                      for v in vals)          # BUILD IC-10 (D1): a list or an object in words, never as JSON
     return cut(" ".join(s.split()), n or NAME_CHARS)
 
 
@@ -3310,7 +3465,16 @@ def cut(text, n, what=None, unit="chars"):
         budget -= over
     if what:
         say(f"    {what} shortened: {size:,} → {_cut_len(res, unit):,} {'bytes' if unit == 'bytes' else 'characters'}")
-    return res
+    return _rec_cut(text, res, n, "cut", unit)      # BUILD IC-10 (D2): every cut recorded
+
+
+def _rec_cut(stored, shown, n, fn, unit="chars"):
+    """BUILD IC-10 (D2): a cut this module made, recorded in naipc_registry.CUTS (record_cut: no text). → shown."""
+    try:
+        import naipc_registry as _REG       # the registry sits beside this module in every folder (tests/install_module.py)
+    except ImportError:
+        return shown
+    return _REG.record_cut(stored, shown, n, fn, unit)
 
 
 _SCHEMA_NOTES = ("title", "description", "examples", "default")
@@ -3537,7 +3701,8 @@ def _fmt_pair(a, b, n):
         seg = " ".join(x[lo:hi].split())
         if len(seg) > n:
             seg, hi = seg[:n - 1], len(x) + 1          # cut here: the trailing "…" below marks it
-        return ("…" if lo > 0 else "") + seg + ("…" if hi < len(x) or hi == len(x) + 1 else "")
+        w_ = ("…" if lo > 0 else "") + seg + ("…" if hi < len(x) or hi == len(x) + 1 else "")
+        return _rec_cut(x, w_, n, "_fmt_pair") if w_ != x else w_      # BUILD IC-10 (D2): recorded
     return win(a), win(b)
 
 
@@ -3654,7 +3819,7 @@ def endpoint_text(row):
     if row.get("status") != "changed":
         return f"{ep}: {row.get('status')}"
     parts = [f"{n} {w}" for n, w in ((row.get("added"), "added"), (row.get("removed"), "removed"), (row.get("changed"), "changed")) if n]
-    env = "; ".join(f"{_REG.field_words(k)} {fmt_value(a)} → {fmt_value(b)}" for k, (a, b) in (row.get("envelope") or {}).items())
+    env = "; ".join(f"{_REG.field_words(k)} {value_words(a)} → {value_words(b)}" for k, (a, b) in (row.get("envelope") or {}).items())   # IC-10 (D1)
     return f"{ep}: " + (", ".join(parts) + " record(s)" if parts else "no record changes") + (f"; {env}" if env else "")
 
 
@@ -3813,7 +3978,7 @@ def first_sentence(text, limit=120):
             break
     s = s or t
     if len(s) > limit:
-        s = s[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+        s = _rec_cut(s, s[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…", limit, "first_sentence")    # BUILD IC-10 (D2): recorded
     return s
 
 
@@ -3981,77 +4146,87 @@ CALL_LOG = "call_log.jsonl"
 # lines. basis: the runs, the samples, the evidence file's hash. Every call site reads its profile (tests/t_profiles_ic6.py's lint), and
 # the start rule its plan, never max_tokens (D2). BLOCK_RESERVES_S: D3's reserves of the later tracks, from the same records;
 # BLOCK_TAIL_S: each calling track's own time outside its calls (×1.5, to the 10 s above), which its calls end before the reserves.
-CALL_PROFILES_EVIDENCE = {'file': 'evidence/call_samples_ic7.json', 'sha256_16': '6a948ca40dd35547', 'lines': 24, 'logs': 17, 'derived_by': 'tools/rederive_limits_ic7.py --literal'}
+# BUILD IC-10.1 (D5): written by tools/rederive_limits_ic8.py --literal from evidence/call_samples_ic10_1.json — every live call on record
+# with R4 (the tool's default roots: the 13 live fixtures), its reserve rule D5 (1)'s (a reserve its calls' plan plus its rounded tail),
+# the deliverables call's limit 128,000 (D5 (4)); each block's plan fits its clock under it (ic10_1_dev/p3/plan_fit_staged_ic10_1.py).
+# tests/t_table_ic10_1.py makes it again from the file and fails when it is stale. Was IC-7's (tools/rederive_limits_ic7.py --literal).
+CALL_PROFILES_EVIDENCE = {'file': 'evidence/call_samples_ic10_1.json', 'sha256_16': '9384a9d583d255d8', 'lines': 50, 'logs': 35, 'derived_by': 'tools/rederive_limits_ic8.py --literal'}
 CALL_PROFILES = {
     'oracle/master': {
         'track': 'oracle', 'label': 'master', 'stream': True, 'form': 'object', 'max_tokens': 128000, 'effort': 'high',
-        'stage': 'master analysis', 'planning_tokens': 57143, 'floor_rate': 110.63, 'floor_sample': [30832, 278.703],
-        'planning_s': 516.5, 'longest_s': 338.937, 'first_line_s': 153.2, 'largest_input': 43481, 'unmeasured': False,
-        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261116T235259Z'], 'completed': [33791, 38095, 30832], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'stage': 'master analysis', 'planning_tokens': 64871, 'floor_rate': 110.63, 'floor_sample': [30832, 278.703],
+        'planning_s': 586.4, 'longest_s': 371.422, 'first_line_s': 253.3, 'largest_input': 43481, 'unmeasured': False,
+        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261116T235259Z', '20261118T044817Z', '20261123T012811Z', '20261126T014404Z'], 'completed': [33791, 38095, 30832, 43247, 38620, 42816], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'oracle/master'},
     'oracle/deliverables': {
         'track': 'oracle', 'label': 'deliverables', 'stream': True, 'form': 'object', 'max_tokens': 128000, 'effort': 'medium',
-        'stage': "the Oracle's end", 'planning_tokens': 13881, 'floor_rate': 113.82, 'floor_sample': [9164, 80.516],
-        'planning_s': 122.0, 'longest_s': 80.516, 'first_line_s': 38.0, 'largest_input': 11771, 'unmeasured': False,
-        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261116T235259Z'], 'completed': [9164, 9254, 8492], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'stage': "the Oracle's end", 'planning_tokens': 16607, 'floor_rate': 113.52, 'floor_sample': [7382, 65.031],
+        'planning_s': 146.3, 'longest_s': 94.781, 'first_line_s': 57.8, 'largest_input': 11771, 'unmeasured': False,
+        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261116T235259Z', '20261118T044817Z', '20261123T012811Z', '20261126T014404Z'], 'completed': [9164, 9254, 8492, 11071, 7382, 7577], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'oracle/deliverables'},
     'oracle/update': {
         'track': 'oracle', 'label': 'update', 'stream': True, 'form': 'lines', 'max_tokens': 128000, 'effort': 'high',
-        'stage': 'curveball update', 'planning_tokens': 79199, 'floor_rate': 127.67, 'floor_sample': [52799, 413.563],
-        'planning_s': 620.3, 'longest_s': 413.563, 'first_line_s': 244.8, 'largest_input': 74203, 'unmeasured': False,
-        'basis': {'runs': ['20261116T015538Z', '20261116T231250Z'], 'completed': [43901, 52799], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'stage': 'curveball update', 'planning_tokens': 79199, 'floor_rate': 126.02, 'floor_sample': [46034, 365.297],
+        'planning_s': 628.5, 'longest_s': 413.563, 'first_line_s': 244.8, 'largest_input': 74203, 'unmeasured': False,
+        'basis': {'runs': ['20261116T015538Z', '20261116T231250Z', '20261118T055941Z', '20261125T071112Z'], 'completed': [43901, 52799, 46479, 46034], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': False, 'key': 'oracle/update'},
     'oracle/update_whole': {
         'track': 'oracle', 'label': 'update', 'stream': True, 'form': 'object', 'max_tokens': 128000, 'effort': 'high',
         'stage': 'curveball update', 'planning_tokens': 69576, 'floor_rate': 128.56, 'floor_sample': [46384, 360.796],
         'planning_s': 541.2, 'longest_s': 360.796, 'first_line_s': 252.0, 'largest_input': 59518, 'unmeasured': False,
-        'basis': {'runs': ['20261112T045318Z'], 'completed': [46384], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'basis': {'runs': ['20261112T045318Z'], 'completed': [46384], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'oracle/update_whole'},
     'oracle/repair': {
         'track': 'oracle', 'label': 'repair', 'stream': False, 'form': 'schema', 'max_tokens': 4000, 'effort': 'low',
         'stage': "the Oracle's end", 'planning_tokens': 4000, 'floor_rate': None, 'floor_sample': None, 'planning_s': None,
         'longest_s': None, 'first_line_s': None, 'largest_input': None, 'unmeasured': True,
-        'basis': {'runs': [], 'completed': [], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'}, 'all_or_nothing': True,
+        'basis': {'runs': [], 'completed': [], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'}, 'all_or_nothing': True,
         'key': 'oracle/repair'},
     'oracle/diagram_repair': {
         'track': 'oracle', 'label': 'call', 'stream': False, 'form': 'text', 'max_tokens': 4000, 'effort': 'low',
         'stage': "the Oracle's end", 'planning_tokens': 4000, 'floor_rate': None, 'floor_sample': None, 'planning_s': None,
         'longest_s': None, 'first_line_s': None, 'largest_input': None, 'unmeasured': True,
-        'basis': {'runs': [], 'completed': [], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'}, 'all_or_nothing': True,
+        'basis': {'runs': [], 'completed': [], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'}, 'all_or_nothing': True,
         'key': 'oracle/diagram_repair'},
     'muse/call1': {
         'track': 'muse', 'label': 'call1', 'stream': True, 'form': 'object', 'max_tokens': 128000, 'effort': 'medium',
-        'stage': "the Muse's stage", 'planning_tokens': 15366, 'floor_rate': 105.33, 'floor_sample': [6450, 61.235],
-        'planning_s': 145.9, 'longest_s': 92.36, 'first_line_s': 82.0, 'largest_input': 19583, 'unmeasured': False,
-        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261116T235259Z'], 'completed': [6450, 9227, 10244, 9055], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'stage': "the Muse's stage", 'planning_tokens': 16101, 'floor_rate': 105.33, 'floor_sample': [6450, 61.235],
+        'planning_s': 152.9, 'longest_s': 92.36, 'first_line_s': 82.0, 'largest_input': 21701, 'unmeasured': False,
+        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261116T235259Z', '20261118T044817Z', '20261123T012811Z', '20261126T014404Z'], 'completed': [6450, 9227, 10244, 9055, 9744, 6920, 8205, 8943, 10734], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'muse/call1'},
     'muse/call2': {
         'track': 'muse', 'label': 'call2', 'stream': True, 'form': 'object', 'max_tokens': 128000, 'effort': 'medium',
         'stage': "the Muse's stage", 'planning_tokens': 7481, 'floor_rate': 102.03, 'floor_sample': [3799, 37.234], 'planning_s': 73.3,
-        'longest_s': 45.672, 'first_line_s': 43.9, 'largest_input': 14730, 'unmeasured': False,
-        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z'], 'completed': [3799, 4987], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'longest_s': 46.375, 'first_line_s': 48.6, 'largest_input': 16253, 'unmeasured': False,
+        'basis': {'runs': ['20261112T041820Z', '20261114T045417Z', '20261118T044817Z', '20261123T012811Z', '20261126T014404Z'], 'completed': [3799, 4987, 4966, 4488, 4896, 4338, 4855], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'muse/call2'},
     'muse/update': {
         'track': 'muse', 'label': 'update', 'stream': True, 'form': 'object', 'max_tokens': 128000, 'effort': 'medium',
-        'stage': "the Muse's stage", 'planning_tokens': 30180, 'floor_rate': 124.77, 'floor_sample': [13097, 104.968],
-        'planning_s': 241.9, 'longest_s': 158.157, 'first_line_s': 84.2, 'largest_input': 38336, 'unmeasured': False,
-        'basis': {'runs': ['20261112T045318Z', '20261116T015538Z', '20261116T231250Z'], 'completed': [13097, 20120], 'censored': [16000], 'evidence_sha256': '6a948ca40dd35547'},
+        'stage': "the Muse's stage", 'planning_tokens': 33756, 'floor_rate': 123.8, 'floor_sample': [15722, 127.0], 'planning_s': 272.7,
+        'longest_s': 174.891, 'first_line_s': 89.1, 'largest_input': 38539, 'unmeasured': False,
+        'basis': {'runs': ['20261112T045318Z', '20261116T015538Z', '20261116T231250Z', '20261118T055941Z', '20261125T071112Z'], 'completed': [13097, 20120, 15722, 22504], 'censored': [16000], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'muse/update'},
     'muse/repair': {
         'track': 'muse', 'label': 'repair', 'stream': True, 'form': 'schema', 'max_tokens': 4000, 'effort': 'low',
         'stage': "the Muse's stage", 'planning_tokens': 4000, 'floor_rate': None, 'floor_sample': None, 'planning_s': None,
         'longest_s': None, 'first_line_s': None, 'largest_input': None, 'unmeasured': True,
-        'basis': {'runs': [], 'completed': [], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'}, 'all_or_nothing': True,
+        'basis': {'runs': [], 'completed': [], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'}, 'all_or_nothing': True,
         'key': 'muse/repair'},
+    'muse/deliverables': {
+        'track': 'muse', 'label': 'deliverables', 'stream': True, 'form': 'schema', 'max_tokens': 128000, 'effort': 'medium',
+        'stage': "the Muse's stage", 'planning_tokens': 9071, 'floor_rate': 103.23, 'floor_sample': [6047, 58.578], 'planning_s': 87.9,
+        'longest_s': 58.578, 'first_line_s': 46.9, 'largest_input': 17949, 'unmeasured': False,
+        'basis': {'runs': ['20261126T014404Z'], 'completed': [6047], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
+        'all_or_nothing': True, 'key': 'muse/deliverables'},
     'architect/rationale': {
         'track': 'architect', 'label': 'rationale', 'stream': True, 'form': 'schema', 'max_tokens': 4000, 'effort': 'low',
         'stage': "the rationale's deadline", 'planning_tokens': 1916, 'floor_rate': None, 'floor_sample': None, 'planning_s': 17.2,
-        'longest_s': 11.5, 'first_line_s': 32.3, 'largest_input': 3523, 'unmeasured': False,
-        'basis': {'runs': ['20261112T041820Z', '20261112T045318Z', '20261114T045417Z', '20261116T015538Z', '20261116T231250Z', '20261116T235259Z'], 'completed': [1045, 806, 1086, 1277, 1254, 1123], 'censored': [], 'evidence_sha256': '6a948ca40dd35547'},
+        'longest_s': 11.5, 'first_line_s': 32.4, 'largest_input': 3523, 'unmeasured': False,
+        'basis': {'runs': ['20261112T041820Z', '20261112T045318Z', '20261114T045417Z', '20261116T015538Z', '20261116T231250Z', '20261116T235259Z', '20261118T044817Z', '20261118T055941Z', '20261123T012811Z', '20261125T071112Z', '20261126T014404Z'], 'completed': [1045, 806, 1086, 1277, 1254, 1123, 1223, 1126, 1215, 1178, 1188], 'censored': [], 'evidence_sha256': '9384a9d583d255d8'},
         'all_or_nothing': True, 'key': 'architect/rationale'},
 }
-BLOCK_RESERVES_S = {1: {'architect': 30, 'muse': 230, 'landing': 10}, 2: {'architect': 30, 'muse': 260, 'landing': 10}}
-BLOCK_TAIL_S = {1: {'oracle': 40, 'architect': 10, 'muse': 10}, 2: {'oracle': 50, 'architect': 20, 'muse': 10}}
+BLOCK_RESERVES_S = {1: {'architect': 40, 'muse': 330, 'landing': 10}, 2: {'architect': 40, 'muse': 290, 'landing': 10}}
+BLOCK_TAIL_S = {1: {'oracle': 50, 'architect': 20, 'muse': 10}, 2: {'oracle': 60, 'architect': 20, 'muse': 10}}
 
 
 def profile(key):
@@ -4543,7 +4718,7 @@ def call_form(key):
 
 # ═══ BUILD IC-7 (D1–D5, D7, D10): one contract per call — the switch, the strict wire and its lint, the admission, the second attempt's
 # errors, the statement check, a failed track's page, the run's record. Standard library only (T1″): the harnesses hold pydantic. ═══
-BUILD_ID = "IC-8"           # BUILD IC-8 (d16c): the one build literal — BUILD_META is made from it, and each harness gives it to page_env,
+BUILD_ID = "IC-10.1"        # BUILD IC-8 (d16c): the one build literal — BUILD_META is made from it, and each harness gives it to page_env,
 #                             whose templates print {{ naipc_build | e }} (IC-7 wrote it in six places: these two lines and the four templates)
 BUILD_META = f'<meta name="naipc-build" content="{BUILD_ID}">'
 NOT_BUILT_META = '<meta name="naipc-page" content="not-built">'

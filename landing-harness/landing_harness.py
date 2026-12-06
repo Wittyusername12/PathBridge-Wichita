@@ -629,7 +629,10 @@ def main():
     if nw_:
         print(f"  ⚠ checkpoints/{REG.NOTES_FILE} not written ({nw_})")
     out_path.write_text(REG.strip_build_notes(html), encoding="utf-8")     # IC-4 Phase 7 (review c21): no build note in its scripts
-    print(f"  ✓ Written to {out_path} ({len(html):,} bytes)")
+    cw_ = REG.write_cuts(HARNESS_DIR / "checkpoints", "landing", NR.run_id(), NR.BUILD_ID)    # BUILD IC-10 (D2): after the page
+    if cw_:
+        print(f"  ⚠ checkpoints/cuts_<run id>.jsonl not written ({cw_})")
+    print(f"  ✓ Written to {out_path} ({out_path.stat().st_size:,} bytes)")      # BUILD IC-10 (D9): the file's size
 
     for ln_ in ctx["track_lines"]:
         print(f"  {ln_}")

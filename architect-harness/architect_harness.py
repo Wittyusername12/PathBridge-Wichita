@@ -948,7 +948,7 @@ def change_view(changes: Optional[Dict], resources: List[Dict], curveball_text: 
         st = e.get("status")
         if st == "changed":
             refs = {k: [str(r.get("ref")) for r in e.get(k) or []] for k in ("added", "removed", "changed")}
-            env = "; ".join(f"{k} {NR.fmt_value(a)} → {NR.fmt_value(b)}" for k, (a, b) in (e.get("envelope") or {}).items())
+            env = "; ".join(f"{k} {NR.value_words(a)} → {NR.value_words(b)}" for k, (a, b) in (e.get("envelope") or {}).items())   # IC-10 (D1)
             rows.append(dict(refs, endpoint=ep, status=st, envelope=env))
             changed |= {(ep, x) for x in refs["added"] + refs["changed"]}
         elif st in ("new endpoint", "unreadable"):
@@ -2043,8 +2043,11 @@ def main():
     if nw_:
         NR.say(f"  ⚠ checkpoints/{REG.NOTES_FILE} not written ({nw_})")
     out_path.write_text(REG.strip_build_notes(html), encoding="utf-8")     # IC-4 Phase 7 (review c21): no build note in its scripts
+    cw_ = REG.write_cuts(HARNESS_DIR / "checkpoints", "architect", NR.run_id(), NR.BUILD_ID)    # BUILD IC-10 (D2): after the page
+    if cw_:
+        NR.say(f"  ⚠ checkpoints/cuts_<run id>.jsonl not written ({cw_})")
     write_chat_context(OUTPUT_DIR, ctx)  # P0.11b: the proxy's context file, uploaded with the page
-    console.print(f"  [green]✓ Written to {out_path} ({len(html):,} bytes)[/green]")
+    console.print(f"  [green]✓ Written to {out_path} ({out_path.stat().st_size:,} bytes)[/green]")      # BUILD IC-10 (D9): the file's size
     NR.gate("architect", out_path, HARNESS_DIR / "coverage", fetch_errors=FETCH_ERRORS)  # P0.3 (D7): prints, never raises
 
     # Step 6: Write checkpoint for downstream tracks (Landing, Muse)
@@ -2076,6 +2079,9 @@ def main():
         awhy = REG.write_added(checkpoint_dir / REG.ADDED_FILE, reg, base_ids, "architect")
         NR.say(f"  Registry: {len(set(reg.entries) - base_ids)} figure(s) this page added → checkpoints/{REG.ADDED_FILE}" if awhy is None else
                f"  ⚠ Registry: the page's additions were not written ({awhy})")
+        NR.say("  " + REG.registry_check("architect", out_path, args.oracle_dir, NR.records, checkpoint_dir, added=True,   # BUILD IC-10.1
+                                         contract=_contract_doc(), challenge=os.environ.get("NAIPC_CHALLENGE", "").strip() or None,   # (D1)
+                                         run_id=NR.run_id(), build=NR.BUILD_ID))        # the page against the files the hub reads for it
 
     content_ = finalize_architect(checkpoint_dir)          # BUILD IC-8 (D3, D6): one outcome per unit, counted into the status
     NR.write_track_status(checkpoint_dir, "architect", "built", page_run=NR.page_run_of(out_path), block=2 if args.curveball else 1,   # IC-6 (D7)

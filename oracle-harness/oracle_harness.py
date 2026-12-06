@@ -3300,7 +3300,7 @@ def edits_to_update(base_ma, dlv1, items, order, res, problems, partial, how, no
             NR.say(f"    update: {len(followed)} item(s) follow the KPI the update amended: {', '.join(followed[:8])}")
         dlv = {"status": "edited", "reply": d_reply, "reply_file": (dlv1 or {}).get("reply_file"), "ids": d_ids, "risk_refs": d_refs}
     merged["item_ids"] = REG.item_ids_doc({"ids": new_ids, "tombstones": tombs})
-    words = {i: {"kind": items[i]["kind"], "words": NR.cut(" ".join(_texts(items[i]["value"])) or json.dumps(items[i]["value"], ensure_ascii=False), 80)}
+    words = {i: {"kind": items[i]["kind"], "words": NR.cut(" ".join(_texts(items[i]["value"])), 80) or NR.value_words(items[i]["value"], 80)}   # IC-10 (D1)
              for i in order}
     counts = {k: sum(1 for v in status.values() if v == k) for k in ("kept", "replaced", "removed", "added", "not applied", "not reviewed")}
     info = {"amended": [{"field": f, "because": list(dict.fromkeys(rs))} for f, rs in amended.items()], "assumption_changes": a_changes,
@@ -3316,7 +3316,7 @@ def _edits_unread(items, order, how) -> dict:
     return {"how": how, "review_set": len(order), "lines": 0, "applied": 0,
             "counts": {"kept": 0, "replaced": 0, "removed": 0, "added": 0, "not applied": 0, "not reviewed": len(order)},
             "status": {i: "not reviewed" for i in order}, "not_reviewed": list(order), "why_not": {},
-            "items": {i: {"kind": items[i]["kind"], "words": NR.cut(" ".join(_texts(items[i]["value"])) or json.dumps(items[i]["value"], ensure_ascii=False), 80)}
+            "items": {i: {"kind": items[i]["kind"], "words": NR.cut(" ".join(_texts(items[i]["value"])), 80) or NR.value_words(items[i]["value"], 80)}   # IC-10 (D1)
                       for i in order}}
 
 
@@ -4317,7 +4317,7 @@ def stage_financial_model(deps: dict) -> dict:
         else:
             if ref:
                 sroi_notes.append(f"outcome {i + 1} ({catw}): unit_value_ref {ref[:60]!r} is no benchmark — its own unit_value is used")
-            uv, uv_kind, uv_src = REG.parse_number(o.get("unit_value")), "MODELED", "the model's proxy value, citing: " + REG.fit_text(cite_words(str(o.get("source") or "no source")), "oracle.financial.source_words")   # IC-4 (D7)
+            uv, uv_kind, uv_src = REG.parse_number(o.get("unit_value")), "MODELED", "the model's proxy value, citing: " + REG.fit_text(REG.source_words(o), "oracle.financial.source_words")   # IC-4 (D7); BUILD IC-10.1 (P3.D2-class): its composer
         # B3 (Phase 4 fix): the outcome's rate is o_rate — named `rate` it overwrote the indirect cost rate set above, so the P&L's
         # label and the simulator showed the last outcome's rate as the indirect rate (KC: "Indirect (25%)" on costs computed at 15%)
         o_rate, how = rate_of(o.get("rate")), "a rate per person served (the model's)"      # IC-4 Phase 7 (review b12): a fraction read
@@ -4659,8 +4659,7 @@ def stage_financial_model(deps: dict) -> dict:
                           formula="the cost of inaction in Years 1, 2 and 3, summed", source="Python's cost of inaction"))
 
     if sroi_partial:     # BUILD IC-4 (D6): never shown as complete — the words name each material outcome not valued
-        nv_ = "; ".join(f"{r_['outcome']} ({r_['why']})" for r_ in mat_rows if r_["status"] == "material, not valued")
-        part_ = f"partial — counted on the valued outcomes only; material, not valued: {nv_}"
+        part_ = REG.partial_note(mat_rows)      # BUILD IC-10.1 (D2): the composer of its stored parts (its rows: data.materiality)
         pids_ = {"sroi", "sroi_per_dollar", "sroi_pv_benefits", "coi_y1", "coi_y2", "coi_y3", "coi_3yr"} | {s_["id"] for s_ in sroi_sens}
         for it in items:
             if it.get("id") in pids_:
@@ -5692,10 +5691,10 @@ def cite_words(text):
     the one form the pages print them (_plain_tags: REG.out_text — "(data: shelter inventory)", "(data)", "(estimate)", "(estimate, medium
     confidence)"). No tag of the request reaches the page as typed. BUILD IC-5 Phase 4 (the replays): a registry entry's words — out_text's
     "entry" form, its tags as words and its tokens kept for build_registry's resolver (its "plain" form drops a token no resolver has read:
-    run here, before the resolver, it dropped the figures the model cited — R6's "average single-adult benefit over the -month receipt")."""
-    if not isinstance(text, str):
-        return text
-    return REG.out_text(NR.clean_text(text), "entry")
+    run here, before the resolver, it dropped the figures the model cited — R6's "average single-adult benefit over the -month receipt").
+    BUILD IC-10.1 (P3.D2-class): its body is the registry's (REG.cite_words) — the composer of the source words' fit site, which the
+    acceptance calls."""
+    return REG.cite_words(text)
 
 
 def coi_text(total) -> str:
@@ -5805,9 +5804,15 @@ def headline_figures(fin) -> list:
 
 
 def _fin_quiet(ma: dict) -> dict:
-    """The existing financial stage on a copy of an analysis, its printing silenced — an attribution step, not the run's own model."""
-    with contextlib.redirect_stdout(io.StringIO()):
-        return stage_financial_model({"master_analysis": copy.deepcopy(ma)})
+    """The existing financial stage on a copy of an analysis, its printing silenced — an attribution step, not the run's own model.
+    BUILD IC-10.1 (P3.D2-class): it leaves no fit record — REG.fit_units makes each recorded fit that changed its text a unit of the run,
+    and a copy's text is no page's (an excerpt of it would be found nowhere: A1.excerpt)."""
+    n0_ = len(REG.FITS)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return stage_financial_model({"master_analysis": copy.deepcopy(ma)})
+    finally:
+        del REG.FITS[n0_:]
 
 
 def moved_figures(base, fin2, update: dict):
@@ -6304,6 +6309,17 @@ def edits_line(ed, st, rec=None, units=None) -> str:
     return out
 
 
+INCIDENT_REFS_SHOWN = 8           # BUILD IC-10 (D2): an endpoint's references the change-list line names; the rest are counted
+
+
+def incident_change_list(changed) -> str:
+    """BUILD IC-10 (D2): the actions log's change-list line — each changed endpoint with its first INCIDENT_REFS_SHOWN references and the
+    rest counted ("and N more"), never cut with "…" (IC-9's " …" past 8 references had no record). HTML (each part escaped)."""
+    return "The change list is compared with Block 1's snapshot — " + "; ".join(
+        f"{_esc(ep)}: {_esc(', '.join(list(refs.values())[:INCIDENT_REFS_SHOWN]))}"
+        + (f" and {len(refs) - INCIDENT_REFS_SHOWN} more" if len(refs) > INCIDENT_REFS_SHOWN else "") for ep, refs in (changed or {}).items())
+
+
 def item_name(i, ed, words=None, marked=True) -> str:
     """BUILD IC-4 (D11): an item of the update's review set as a reader is told it — by its place on the page and its first words (the
     model's, marked on a page), never by its id; a field by its page name; a line's own problem by its line number. `ed` is the record's
@@ -6406,7 +6422,24 @@ def _assumption_html(reg, rid, v):
     e = reg.get(rid) if reg is not None and isinstance(v, (int, float)) and not isinstance(v, bool) else None
     if e is not None and abs(float(e["value"]) - float(v)) <= max(1e-9, abs(float(v)) * 1e-9):
         return reg.span(e)
-    return _esc_model(NR.fmt_value(v, 80))
+    return _esc_model(NR.value_words(v, 80))      # BUILD IC-10 (D1): a value in a reader's words, never JSON
+
+
+def assumption_rows(rec, reg=None) -> list:
+    """BUILD IC-10 (D1): the curveball section's assumption rows — a change of a scalar one row (the registry figure when the run
+    registered it, else its words: _assumption_html); a change of a list of objects one row per entry that differs, by its position and
+    its own label, with only its changed fields (NR.change_words: R5's staffing plan reads its second role's rename), never JSON."""
+    out = []
+    for c in rec.get("assumption_changes") or []:
+        name = "assumption " + ASSUMPTION_LABELS.get(c["field"], NR.name_cut([c["field"]], quote=False))
+        common = {"field": c["field"], "because": ", ".join(c["because"]), "why": c.get("why") or ""}
+        if isinstance(c.get("old"), (list, dict)) or isinstance(c.get("new"), (list, dict)):
+            for nm, a, b in NR.change_words(c.get("old"), c.get("new"), name):
+                out.append(dict(common, name=nm, old_h=_esc_model(a), new_h=_esc_model(b), old=a, new=b))
+            continue
+        out.append(dict(common, name=name, old_h=_assumption_html(reg, "b1." + c["field"], c["old"]), new_h=_assumption_html(reg, c["field"], c["new"]),
+                        old=NR.value_words(c["old"], 80), new=NR.value_words(c["new"], 80)))
+    return out
 
 
 def curveball_section(rec, doc=None, reg=None, units=None):
@@ -6458,10 +6491,7 @@ def curveball_section(rec, doc=None, reg=None, units=None):
             "response": _plain_tags(rec.get("response_summary")),
             "what_changed": [{"ref": w["ref"], "impact": _plain_tags(w["impact"])} for w in rec.get("what_changed") or []],
             "amended": [{"name": SECTION_NAMES.get(a["field"], a["field"]), "because": ", ".join(a["because"])} for a in rec.get("amended") or []],
-            "assumptions": [{"field": c["field"], "name": "assumption " + ASSUMPTION_LABELS.get(c["field"], NR.name_cut([c["field"]], quote=False)),
-                             "old_h": _assumption_html(reg, "b1." + c["field"], c["old"]), "new_h": _assumption_html(reg, c["field"], c["new"]),
-                             "old": NR.fmt_value(c["old"], 80), "new": NR.fmt_value(c["new"], 80), "because": ", ".join(c["because"]),
-                             "why": c.get("why") or ""} for c in rec.get("assumption_changes") or []],   # Phase 5 (C1): its plain name
+            "assumptions": assumption_rows(rec, reg),   # BUILD IC-10 (D1): a structured change one row per changed entry, in words
             "replaced": replaced,
             "not_applied": not_applied,
             "not_applied_sentence": NOT_APPLIED_UPDATE if st == "applied" else NOT_APPLIED_FULL,
@@ -7527,7 +7557,15 @@ def render_html(ctx: dict):
         NR.say(f"    integrity: {summary['line']}; {len(summary['violations'])} violation(s)"
                + ("" if why is None else f" — ⚠ checkpoints/{REG.REGISTRY_FILE} not written ({why})"))
         if ic4_prompt():            # BUILD IC-4 (D16): the other tracks' request parts, built on this run's final registry
-            tw_ = REG.write_track_parts(CHECKPOINT_DIR, track_parts(reg, REG.oracle_raw(CHECKPOINT_DIR) or {}, NR.facts(_brief_contract())))
+            # BUILD IC-10.1 (D1): built on a copy of it — the parts' own reads (each example of number_rules resolved, the final block's
+            # data ids read by grammar) register on the copy, so the file written above stays the registry's last state in this render
+            # (12 registrations after it at R4's replay, none shown on a page); a copy that cannot be made: the registry itself, said
+            try:
+                preg_ = copy.deepcopy(reg)
+            except Exception as e_:  # noqa: BLE001
+                preg_ = reg
+                NR.say(f"    ⚠ the request parts: built on the registry itself — no copy ({type(e_).__name__}); its file may lack their reads")
+            tw_ = REG.write_track_parts(CHECKPOINT_DIR, track_parts(preg_, REG.oracle_raw(CHECKPOINT_DIR) or {}, NR.facts(_brief_contract())))
             if tw_ is not None:
                 NR.say(f"    ⚠ checkpoints/{REG.TRACK_PARTS_FILE} not written ({tw_}): the Muse's requests go without the registry's parts")
         sl_ = summary["slots"]
@@ -7558,6 +7596,12 @@ def render_html(ctx: dict):
         NR.say(f"    ⚠ checkpoints/{REG.NOTES_FILE} not written ({nw_})")
     out.write_text(REG.strip_build_notes(REG.unmark(html)), encoding="utf-8")       # BUILD IC (D1): no mark leaves the process
     # (IC-4 Phase 7, review c21: no build note in the page's scripts)
+    if reg is not None:     # BUILD IC-10.1 (D1): after the page and its registry file — the page against the file the hub reads for it
+        NR.say("    " + REG.registry_check("oracle", out, CHECKPOINT_DIR, NR.records, CHECKPOINT_DIR, added=False,
+                                           contract=_brief_contract(), run_id=NR.run_id(), build=NR.BUILD_ID))
+    cw_ = REG.write_cuts(CHECKPOINT_DIR, "oracle", NR.run_id(), NR.BUILD_ID)       # BUILD IC-10 (D2): the page's cuts, after the page
+    if cw_:
+        NR.say(f"    ⚠ checkpoints/cuts_<run id>.jsonl not written ({cw_})")
     write_chat_context(OUTPUT_DIR, ctx)  # P0.11b: the proxy's context file, uploaded with the page
     finalize_oracle(ctx)                 # BUILD IC-8 (D2, D3): one outcome per unit, once per run — after the page's every fit
     return out
@@ -8489,8 +8533,7 @@ def incident_section(reg, results: dict, cb_rec: dict, quiet=False) -> dict:
                                                                    if cb_rec.get("announcement") else "")}], 0
     if changed:
         k += 2
-        log.append({"t": stamp(k), "text": "The change list is compared with Block 1's snapshot — "
-                    + "; ".join(f"{_esc(ep)}: {_esc(', '.join(list(refs.values())[:8]))}" + (" …" if len(refs) > 8 else "") for ep, refs in changed.items())})
+        log.append({"t": stamp(k), "text": incident_change_list(changed)})      # BUILD IC-10 (D2): its count stated, no cut
     for g in groups.values():
         k += 1
         log.append({"t": stamp(k), "text": f"{_esc_org(g['name'])} is removed from every ranking ({_esc(', '.join(g['sets']))})"})   # IC (D1): a record's name is the organizers'
@@ -9257,7 +9300,16 @@ def headline_units(cand, base, reg, op=None, block2=False):
     for s in [x for x in HEADLINE_SECTIONS if x in cand or x in (base or {})]:
         u = f"oracle.headlines.{s}"
         t, fd, fr = fit(cand.get(s), u, ok_s)
-        why = "no_member" if s not in cand else ("empty_words" if not t else _headline_check(t, reg))
+        if s not in cand:
+            why = "no_member"
+        elif t:
+            why = _headline_check(t, reg)
+        else:       # BUILD IC-10 (D5): a fit that shows no words — when the member as written shows none itself (a token naming
+            # nothing: D5's fit no longer takes it), its own rule names why; a member with words whose fit left nothing (past the hard
+            # maximum, no whole sentence within it) is empty_words, as before D5 (Phase 5, p5_d5c: D5b had named its token rule too)
+            m_ = cand.get(s)
+            own_ = isinstance(m_, str) and bool(m_.strip()) and not REG._has_words(REG.shown_text(m_, reg, None))
+            why = (_headline_check(m_, reg) if own_ else None) or "empty_words"
         if why is None:
             shown[s] = t
             units.append({"unit": u, "disposition": fd if fd in ("trimmed",) else ok_d, "reason": fr if fd == "trimmed" else "rules_pass",
