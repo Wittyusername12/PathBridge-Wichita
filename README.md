@@ -2,11 +2,24 @@
 
 This pipeline turns a competition brief and a live JSON API into four published web pages, inside a timed competition block. The pages are a dashboard and business case, a working prototype, an outreach campaign and a hub. When the organizers change the data mid-day (the "curveball"), it compares the new data with the morning's snapshot. It then updates every page from that one list of changes.
 
-It was built for the National AI Prompt Championship (NAIPC) by Shane Waldrop, working with Claude (Anthropic) in iterative build-and-test rounds. Its main example is the Wichita practice challenge, "No Wrong Door": a 90-day, $500,000 pilot to help people find the right door into Wichita's homeless services, including youth leaving foster care.
+It was built for the National AI Prompt Championship (NAIPC) by Shane Waldrop, working with Claude (Anthropic) in iterative build-and-test rounds. An earlier version took first place in the Oracle track at the championship's Wichita regional on April 18, 2026.
+
+Its main example is the Wichita regional's challenge, "No Wrong Door": a 90-day, $500,000 pilot to help people find the right door into Wichita's homeless services, including youth leaving foster care.
+
+## See it live
+
+The four pages of the December 2, 2026 run are published. Start with the hub:
+
+- Hub: https://ctrl-alt-defeat-hub.netlify.app
+- Oracle, the dashboard and business case: https://ctrl-alt-defeat.netlify.app
+- Architect, the working prototype: https://ctrl-alt-defeat-arch.netlify.app
+- Muse, the outreach campaign: https://ctrl-alt-defeat-muse.netlify.app
+
+They are the pages in `examples/wichita-2026-04-18-block2/`. Their footers name the challenge they answer, the Wichita regional of April 18, 2026, and Ctrl Alt Defeat is the team name Shane competed under. The pages themselves were made on December 2, 2026.
 
 ## The idea: Python counts, the model writes
 
-Language models write fluent analysis, and they also invent, round and misquote numbers. This pipeline splits the work so that every number a judge reads has a known origin.
+Language models write fluent analysis, and they also invent, round and misquote numbers. This pipeline splits the work so that every number a reader sees has a known origin.
 
 - **Python fetches and checks the data.** Every API record is fetched, kept raw and compared against later. Nothing a model wrote is used as a data source.
 - **Every figure lives in a registry.** Each entry records its value, unit, kind (`MEASURED`, `DERIVED`, `EXTERNAL` or `MODELED`), source or formula, assumption, class, time window and cohort. A computed figure takes the kind of its weakest input.
@@ -73,6 +86,27 @@ The default folder paths in `pipeline.py` are the author's Windows layout, so pa
 `examples/wichita-2026-04-18-block2/` holds the four pages of a later run's Block 2, on December 2, 2026, after the curveball. A later version of the pipeline than the code in this repository made them.
 
 In either folder, open `hub/index.html` first. The hub's links point to the published sites.
+
+## Results
+
+**At the regional.** An earlier version of this pipeline took first place in the Oracle track at the National AI Prompt Championship's Wichita regional on April 18, 2026.
+
+**The December 2, 2026 run.** The latest version of the pipeline ran the Wichita challenge again on the recorded challenge data, replayed locally. Block 1 took 10 min 51 s with six model calls. Block 2, the curveball update, took 9 min 15 s with three. The coverage check mapped all 21 of the brief's deliverables to page sections: 9 on the Oracle, 6 on the Architect and 6 on the Muse. Of the brief's 33 requirements, 24 pass their checks, 5 call for a person's review and 4 fail (see Known limitations).
+
+**Where each page's numbers come from.** Each page counts the numbers a reader sees and says where each one comes from:
+
+- Oracle: of 290 quantities in the model's prose, 188 come from the data, the brief or Python's computation and 5 from outside sources; 89 are the model's own labeled assumptions, and 8 have no link.
+- Architect: of 269 numbers, 99 come from the data, 10 from the curveball announcement and 50 from Python's computation; 91 are the program's own design, and 19 are not quantities.
+- Muse: of 443 numbers, 106 come from the data, 1 from the announcement and 100 from Python's computation; 45 are the writer's assumptions, 3 the program's design and 2 a scenario's starting point; for 10 the sources disagree, for 31 no source was found, and 145 are not quantities.
+- Hub: of 88 numbers, 12 come from the data, 1 from the announcement and 66 from Python's computation; 7 are the writer's assumptions, and 2 are not quantities.
+
+## Known limitations
+
+- **Two Muse costs disagree.** Two of the Muse page's deliverable cards give costs that differ from the page's own budget split: the youth outreach kit ($30,000 on its card, $25,000 in the split) and the anti-stigma campaign ($20,000 on its card, $15,000 in the split). Two model calls write the same figure, and nothing compares them yet.
+- **Unsourced numbers on the Muse page.** The Muse page's own count lists 31 numbers with no source found and 10 where sources disagree. The page reports them; the pipeline does not yet resolve them.
+- **Four requirements fail their checks.** The coverage check holds each of the brief's 33 requirements to a written condition, and four fail. The Oracle's prioritization names Maya and Denise, two of the people in the brief, but in no sentence with the needs they state: Maya's ID, health coverage and school, and the doors Denise is choosing between (211, the city, Family Promise). The Architect's case-manager dashboard neither names Jordan, the brief's case manager, nor mentions the doors, phone calls or spreadsheets of Jordan's quote.
+- **Assumptions are labeled, not checked.** Figures the model gives as its own assumptions (89 of the Oracle's 290) are not verified against outside data.
+- **The code here is older than the Block 2 pages.** A later version of the pipeline made them; this repository holds an earlier one.
 
 ## Data and third-party code
 
